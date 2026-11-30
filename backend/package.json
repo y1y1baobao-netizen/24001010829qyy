@@ -1,0 +1,22 @@
+{
+  "name": "qi-campus-trade-backend",
+  "version": "1.0.0",
+  "description": "校园二手交易平台后端服务（Node.js + Express + MySQL）",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "keywords": [
+    "express",
+    "mysql",
+    "campus-trade"
+  ],
+  "author": "齐英伊 24001010829",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.0"
+  }
+}
