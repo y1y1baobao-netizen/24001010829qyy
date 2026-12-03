@@ -6,5 +6,19 @@
 # 依赖目录
 node_modules/
 
-# 环境变量（数据库凭据）
+# 环境变量（数据库凭据、LLM 密钥）
 .env
+
+# 含密钥/说明的本地文件，不提交
+其他说明.txt
+项目说明.txt
+*.docx
+*.doc
+
+# 本地运行时日志与进程文件
+backend/qi_server.pid
+backend/qi_server_out.log
+backend/qi_server_err.log
+
+# 编辑器/智能体运行目录
+.trae/
