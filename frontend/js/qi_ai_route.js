@@ -286,7 +286,7 @@
         ctx.font = '12px Microsoft YaHei';
         var textWidth = ctx.measureText(label).width;
         var boxX = Math.min(Math.max(p.x - textWidth / 2 - 7, 4), width - textWidth - 18);
-        var boxY = p.y + 18;
+        var boxY = p.y + 18 + (index % 2 === 0 ? 0 : 24);
         ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
         ctx.fillRect(boxX, boxY, textWidth + 14, 20);
         ctx.strokeStyle = 'rgba(255, 90, 31, 0.28)';

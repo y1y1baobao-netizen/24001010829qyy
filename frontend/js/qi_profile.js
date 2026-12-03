@@ -109,20 +109,22 @@
       var html = '';
       for (var i = 0; i < list.length; i++) {
         var f = list[i];
+        var shop = f.shop || {};
+        var shopId = f.shop_id || shop.id;
         html += '<article class="qi-fav-card">' +
-          '<a class="qi-fav-cover" href="shop-detail.html?id=' + encodeURIComponent(f.shop_id) + '">' +
-          '<img src="' + qiEscapeHtml(f.cover || 'images/placeholder.jpg') + '" alt="' + qiEscapeHtml(f.name) + '" onerror="qiImgFallback(this)" />' +
+          '<a class="qi-fav-cover" href="shop-detail.html?id=' + encodeURIComponent(shopId) + '">' +
+          '<img src="' + qiEscapeHtml(shop.cover || 'images/placeholder.jpg') + '" alt="' + qiEscapeHtml(shop.name) + '" onerror="qiImgFallback(this)" />' +
           '</a>' +
           '<div class="qi-fav-body">' +
-          '<a class="qi-fav-name" href="shop-detail.html?id=' + encodeURIComponent(f.shop_id) + '">' + qiEscapeHtml(f.name) + '</a>' +
+          '<a class="qi-fav-name" href="shop-detail.html?id=' + encodeURIComponent(shopId) + '">' + qiEscapeHtml(shop.name) + '</a>' +
           '<div class="qi-fav-meta">' +
-          '<span>' + qiRenderStars(f.rating) + '</span>' +
-          '<span>人均 ¥' + qiFormatMoney(f.avg_cost) + '</span>' +
+          '<span>' + qiRenderStars(shop.rating) + '</span>' +
+          '<span>人均 ¥' + qiFormatMoney(shop.avg_cost) + '</span>' +
           '</div>' +
-          '<p class="qi-fav-addr">' + qiEscapeHtml(f.category_name || '美食') + ' · ' + qiEscapeHtml(f.address || '') + '</p>' +
+          '<p class="qi-fav-addr">' + qiEscapeHtml(shop.category_name || '美食') + ' · ' + qiEscapeHtml(shop.address || '') + '</p>' +
           '<div class="qi-fav-foot">' +
           '<span class="qi-fav-time">收藏于 ' + qiFormatDate(f.created_at) + '</span>' +
-          '<button type="button" class="qi-fav-remove" data-shop-id="' + f.shop_id + '">取消收藏</button>' +
+          '<button type="button" class="qi-fav-remove" data-shop-id="' + shopId + '">取消收藏</button>' +
           '</div>' +
           '</div>' +
           '</article>';
