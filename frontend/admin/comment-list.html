@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>评论管理 | 食刻管理后台</title>
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻管理后台评论管理页，支持关键字搜索、分页、审核状态编辑与删除评论
+  -->
+  <link rel="stylesheet" href="../css/qi_common.css" />
+  <link rel="stylesheet" href="../css/qi_admin.css" />
+</head>
+<body class="qi-admin-body">
+  <div id="qi-admin-app">
+    <div class="qi-admin-page-head">
+      <div>
+        <h2 class="qi-admin-page-title">评论管理</h2>
+        <p class="qi-admin-page-desc">审核用户评论内容，维护评论的显示与隐藏状态</p>
+      </div>
+    </div>
+
+    <section class="qi-admin-panel">
+      <div class="qi-admin-toolbar">
+        <form class="qi-admin-search" id="qi-comment-search">
+          <input type="search" id="qi-comment-kw" placeholder="搜索评论内容 / 用户名 / 店铺名" />
+          <button type="submit" class="qi-btn qi-btn-primary">搜索</button>
+          <button type="button" class="qi-btn" id="qi-comment-reset">重置</button>
+        </form>
+      </div>
+
+      <div class="qi-admin-table-wrap">
+        <table class="qi-admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>评论用户</th>
+              <th>所属店铺</th>
+              <th>评论内容</th>
+              <th>评分</th>
+              <th>状态</th>
+              <th>评论时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="qi-comment-tbody"></tbody>
+        </table>
+        <div class="qi-admin-empty qi-hidden" id="qi-comment-empty">
+          <span class="qi-admin-empty-icon">✎</span>
+          <p class="qi-admin-empty-text">暂无评论数据</p>
+          <p class="qi-admin-empty-tip">可以调整搜索条件后重试</p>
+        </div>
+      </div>
+
+      <div id="qi-comment-paging"></div>
+    </section>
+  </div>
+
+  <div class="qi-modal" id="qi-comment-modal">
+    <div class="qi-modal-dialog qi-admin-modal-md">
+      <div class="qi-modal-header">
+        <h3 class="qi-modal-title" id="qi-comment-modal-title">审核评论</h3>
+        <span class="qi-modal-close" data-qi-modal-close>×</span>
+      </div>
+      <form id="qi-comment-form" novalidate>
+        <div class="qi-modal-body">
+          <p class="qi-admin-form-error qi-hidden" id="qi-comment-form-error"></p>
+          <input type="hidden" id="qi-comment-id" />
+          <div class="qi-admin-form-grid">
+            <div class="qi-form-item qi-admin-form-full">
+              <label>评论内容</label>
+              <div class="qi-admin-readonly" id="qi-comment-content">-</div>
+            </div>
+            <div class="qi-form-item qi-admin-form-full">
+              <label for="qi-comment-form-status">审核状态</label>
+              <select id="qi-comment-form-status">
+                <option value="1">正常显示</option>
+                <option value="0">隐藏评论</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="qi-admin-modal-footer">
+          <button type="button" class="qi-btn" data-qi-modal-close>取消</button>
+          <button type="submit" class="qi-btn qi-btn-primary" id="qi-comment-submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/qi_admin_common.js"></script>
+  <script src="../js/qi_admin_comment_list.js"></script>
+</body>
+</html>

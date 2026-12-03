@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>菜品管理 | 食刻管理后台</title>
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻管理后台菜品管理页，支持关键字搜索、分页、新增、编辑与删除菜品
+  -->
+  <link rel="stylesheet" href="../css/qi_common.css" />
+  <link rel="stylesheet" href="../css/qi_admin.css" />
+</head>
+<body class="qi-admin-body">
+  <div id="qi-admin-app">
+    <div class="qi-admin-page-head">
+      <div>
+        <h2 class="qi-admin-page-title">菜品管理</h2>
+        <p class="qi-admin-page-desc">维护各店铺的招牌菜品、价格、图片与推荐状态</p>
+      </div>
+    </div>
+
+    <section class="qi-admin-panel">
+      <div class="qi-admin-toolbar">
+        <form class="qi-admin-search" id="qi-dish-search">
+          <input type="search" id="qi-dish-kw" placeholder="搜索菜品名称" />
+          <button type="submit" class="qi-btn qi-btn-primary">搜索</button>
+          <button type="button" class="qi-btn" id="qi-dish-reset">重置</button>
+        </form>
+        <button type="button" class="qi-btn qi-btn-primary" id="qi-dish-add">+ 新增菜品</button>
+      </div>
+
+      <div class="qi-admin-table-wrap">
+        <table class="qi-admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>图片</th>
+              <th>菜品名称</th>
+              <th>所属店铺</th>
+              <th>价格</th>
+              <th>推荐</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="qi-dish-tbody"></tbody>
+        </table>
+        <div class="qi-admin-empty qi-hidden" id="qi-dish-empty">
+          <span class="qi-admin-empty-icon">◍</span>
+          <p class="qi-admin-empty-text">暂无菜品数据</p>
+          <p class="qi-admin-empty-tip">可以调整搜索条件，或点击右上角新增菜品</p>
+        </div>
+      </div>
+
+      <div id="qi-dish-paging"></div>
+    </section>
+  </div>
+
+  <div class="qi-modal" id="qi-dish-modal">
+    <div class="qi-modal-dialog qi-admin-modal-md">
+      <div class="qi-modal-header">
+        <h3 class="qi-modal-title" id="qi-dish-modal-title">新增菜品</h3>
+        <span class="qi-modal-close" data-qi-modal-close>×</span>
+      </div>
+      <form id="qi-dish-form" novalidate>
+        <div class="qi-modal-body">
+          <p class="qi-admin-form-error qi-hidden" id="qi-dish-form-error"></p>
+          <input type="hidden" id="qi-dish-id" />
+          <div class="qi-admin-form-grid">
+            <div class="qi-form-item qi-admin-form-full">
+              <label for="qi-dish-form-shop">所属店铺<span class="qi-required">*</span></label>
+              <select id="qi-dish-form-shop"></select>
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-dish-form-name">菜品名称<span class="qi-required">*</span></label>
+              <input type="text" id="qi-dish-form-name" maxlength="60" placeholder="请输入菜品名称" />
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-dish-form-price">价格（元）<span class="qi-required">*</span></label>
+              <input type="number" id="qi-dish-form-price" min="0" step="0.01" placeholder="请输入价格" />
+            </div>
+            <div class="qi-form-item qi-admin-form-full">
+              <label for="qi-dish-form-image">菜品图片</label>
+              <input type="text" id="qi-dish-form-image" placeholder="如 images/dish-1.jpg 或完整图片地址" />
+            </div>
+            <div class="qi-form-item qi-admin-form-full">
+              <label for="qi-dish-form-desc">菜品描述</label>
+              <textarea id="qi-dish-form-desc" placeholder="介绍菜品的口味、食材与推荐理由"></textarea>
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-dish-form-recommend">是否推荐</label>
+              <select id="qi-dish-form-recommend">
+                <option value="0">不推荐</option>
+                <option value="1">推荐</option>
+              </select>
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-dish-form-status">在售状态</label>
+              <select id="qi-dish-form-status">
+                <option value="1">在售</option>
+                <option value="0">下架</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="qi-admin-modal-footer">
+          <button type="button" class="qi-btn" data-qi-modal-close>取消</button>
+          <button type="submit" class="qi-btn qi-btn-primary" id="qi-dish-submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/qi_admin_common.js"></script>
+  <script src="../js/qi_admin_dish_list.js"></script>
+</body>
+</html>

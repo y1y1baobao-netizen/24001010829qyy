@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>仪表盘 | 食刻管理后台</title>
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻管理后台仪表盘，展示平台核心数据与三类统计图表
+  -->
+  <link rel="stylesheet" href="../css/qi_common.css" />
+  <link rel="stylesheet" href="../css/qi_admin.css" />
+</head>
+<body class="qi-admin-body">
+  <div id="qi-admin-app">
+    <div class="qi-admin-page-head">
+      <div>
+        <h2 class="qi-admin-page-title">数据总览</h2>
+        <p class="qi-admin-page-desc">实时查看食刻平台的店铺、菜品、用户与评论运营情况</p>
+      </div>
+    </div>
+
+    <div class="qi-admin-stat-grid">
+      <div class="qi-admin-stat-card">
+        <div>
+          <p class="qi-admin-stat-label">店铺总数</p>
+          <p class="qi-admin-stat-value" id="qi-stat-shops">--</p>
+        </div>
+        <span class="qi-admin-stat-icon">⌂</span>
+      </div>
+      <div class="qi-admin-stat-card qi-admin-stat-blue">
+        <div>
+          <p class="qi-admin-stat-label">菜品总数</p>
+          <p class="qi-admin-stat-value" id="qi-stat-dishes">--</p>
+        </div>
+        <span class="qi-admin-stat-icon">◍</span>
+      </div>
+      <div class="qi-admin-stat-card qi-admin-stat-green">
+        <div>
+          <p class="qi-admin-stat-label">注册用户</p>
+          <p class="qi-admin-stat-value" id="qi-stat-users">--</p>
+        </div>
+        <span class="qi-admin-stat-icon">☺</span>
+      </div>
+      <div class="qi-admin-stat-card qi-admin-stat-purple">
+        <div>
+          <p class="qi-admin-stat-label">评论总数</p>
+          <p class="qi-admin-stat-value" id="qi-stat-comments">--</p>
+        </div>
+        <span class="qi-admin-stat-icon">✎</span>
+      </div>
+    </div>
+
+    <div class="qi-admin-chart-grid">
+      <section class="qi-admin-chart-panel">
+        <div class="qi-admin-panel-head">
+          <h3 class="qi-admin-panel-title">品类分布</h3>
+          <span class="qi-admin-panel-sub">各品类店铺数量</span>
+        </div>
+        <div class="qi-admin-chart-box">
+          <div class="qi-admin-chart" id="qi-chart-category"></div>
+          <div class="qi-admin-chart-empty qi-hidden" id="qi-chart-category-empty">
+            <span class="qi-admin-chart-empty-icon">▤</span>
+            <span class="qi-admin-chart-empty-text">暂无品类数据</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="qi-admin-chart-panel">
+        <div class="qi-admin-panel-head">
+          <h3 class="qi-admin-panel-title">近 7 天评论趋势</h3>
+          <span class="qi-admin-panel-sub">按评论创建时间统计</span>
+        </div>
+        <div class="qi-admin-chart-box">
+          <div class="qi-admin-chart" id="qi-chart-comments"></div>
+          <div class="qi-admin-chart-empty qi-hidden" id="qi-chart-comments-empty">
+            <span class="qi-admin-chart-empty-icon">✎</span>
+            <span class="qi-admin-chart-empty-text">近 7 天暂无评论数据</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="qi-admin-chart-panel qi-admin-chart-wide">
+        <div class="qi-admin-panel-head">
+          <h3 class="qi-admin-panel-title">热门店铺 TOP5</h3>
+          <span class="qi-admin-panel-sub">按店铺评论数量排序</span>
+        </div>
+        <div class="qi-admin-chart-box">
+          <div class="qi-admin-chart" id="qi-chart-top-shops"></div>
+          <div class="qi-admin-chart-empty qi-hidden" id="qi-chart-top-shops-empty">
+            <span class="qi-admin-chart-empty-icon">⌂</span>
+            <span class="qi-admin-chart-empty-text">暂无店铺评论数据</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../js/qi_admin_common.js"></script>
+  <script src="../libs/echarts.min.js"></script>
+  <script src="../js/qi_admin_dashboard.js"></script>
+</body>
+</html>

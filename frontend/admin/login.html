@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理员登录 | 食刻管理后台</title>
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻管理后台登录页，管理员账号登录后进入仪表盘
+  -->
+  <link rel="stylesheet" href="../css/qi_common.css" />
+  <link rel="stylesheet" href="../css/qi_admin.css" />
+</head>
+<body class="qi-admin-login-body">
+  <div class="qi-admin-login-card">
+    <aside class="qi-admin-login-brand">
+      <div class="qi-admin-login-brand-mask"></div>
+      <div class="qi-admin-login-brand-inner">
+        <div class="qi-admin-login-logo">食刻<small>shike-food</small></div>
+        <h1 class="qi-admin-login-brand-title">管理后台<br />让每一家好店都在线</h1>
+        <p class="qi-admin-login-brand-desc">统一维护店铺、菜品、品类、用户与评论，实时掌握平台运营数据。</p>
+        <ul class="qi-admin-login-brand-list">
+          <li><span class="qi-admin-login-brand-dot"></span>店铺与菜品内容管理</li>
+          <li><span class="qi-admin-login-brand-dot"></span>品类与用户权限维护</li>
+          <li><span class="qi-admin-login-brand-dot"></span>评论审核与数据总览</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section class="qi-admin-login-panel">
+      <h2 class="qi-admin-login-title">管理员登录</h2>
+      <p class="qi-admin-login-sub">请使用管理员账号进入食刻管理后台</p>
+
+      <p class="qi-admin-login-alert qi-hidden" id="qi-admin-login-error"></p>
+
+      <form class="qi-form" id="qi-admin-login-form" novalidate>
+        <div class="qi-form-item">
+          <label for="qi-admin-username">管理员账号</label>
+          <input type="text" id="qi-admin-username" name="username" maxlength="20" autocomplete="username" placeholder="请输入管理员账号" />
+        </div>
+
+        <div class="qi-form-item">
+          <label for="qi-admin-password">登录密码</label>
+          <input type="password" id="qi-admin-password" name="password" maxlength="32" autocomplete="current-password" placeholder="请输入登录密码" />
+        </div>
+
+        <button type="submit" class="qi-admin-login-submit" id="qi-admin-login-submit">登 录</button>
+      </form>
+
+      <div class="qi-admin-login-demo">
+        <strong>演示账号</strong>
+        <span>admin / admin123</span>
+      </div>
+
+      <p class="qi-admin-login-back"><a href="../index.html">← 返回食刻前台</a></p>
+    </section>
+  </div>
+
+  <script src="../js/qi_admin_common.js"></script>
+  <script src="../js/qi_admin_login.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>店铺管理 | 食刻管理后台</title>
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻管理后台店铺管理页，支持关键字/品类搜索、分页、新增、编辑与删除店铺
+  -->
+  <link rel="stylesheet" href="../css/qi_common.css" />
+  <link rel="stylesheet" href="../css/qi_admin.css" />
+</head>
+<body class="qi-admin-body">
+  <div id="qi-admin-app">
+    <div class="qi-admin-page-head">
+      <div>
+        <h2 class="qi-admin-page-title">店铺管理</h2>
+        <p class="qi-admin-page-desc">维护平台收录的店铺信息、营业时间、坐标与上下架状态</p>
+      </div>
+    </div>
+
+    <section class="qi-admin-panel">
+      <div class="qi-admin-toolbar">
+        <form class="qi-admin-search" id="qi-shop-search">
+          <input type="search" id="qi-shop-kw" placeholder="搜索店铺名称 / 地址 / 标签" />
+          <select id="qi-shop-category">
+            <option value="">全部品类</option>
+          </select>
+          <button type="submit" class="qi-btn qi-btn-primary">搜索</button>
+          <button type="button" class="qi-btn" id="qi-shop-reset">重置</button>
+        </form>
+        <button type="button" class="qi-btn qi-btn-primary" id="qi-shop-add">+ 新增店铺</button>
+      </div>
+
+      <div class="qi-admin-table-wrap">
+        <table class="qi-admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>封面</th>
+              <th>店铺名称</th>
+              <th>品类</th>
+              <th>地址</th>
+              <th>人均</th>
+              <th>评分</th>
+              <th>营业时间</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="qi-shop-tbody"></tbody>
+        </table>
+        <div class="qi-admin-empty qi-hidden" id="qi-shop-empty">
+          <span class="qi-admin-empty-icon">⌂</span>
+          <p class="qi-admin-empty-text">暂无店铺数据</p>
+          <p class="qi-admin-empty-tip">可以调整搜索条件，或点击右上角新增店铺</p>
+        </div>
+      </div>
+
+      <div id="qi-shop-paging"></div>
+    </section>
+  </div>
+
+  <div class="qi-modal" id="qi-shop-modal">
+    <div class="qi-modal-dialog qi-admin-modal-lg">
+      <div class="qi-modal-header">
+        <h3 class="qi-modal-title" id="qi-shop-modal-title">新增店铺</h3>
+        <span class="qi-modal-close" data-qi-modal-close>×</span>
+      </div>
+      <form id="qi-shop-form" novalidate>
+        <div class="qi-modal-body">
+          <p class="qi-admin-form-error qi-hidden" id="qi-shop-form-error"></p>
+          <input type="hidden" id="qi-shop-id" />
+          <div class="qi-admin-form-grid">
+            <div class="qi-form-item">
+              <label for="qi-shop-form-category">所属品类<span class="qi-required">*</span></label>
+              <select id="qi-shop-form-category"></select>
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-shop-form-name">店铺名称<span class="qi-required">*</span></label>
+              <input type="text" id="qi-shop-form-name" maxlength="60" placeholder="请输入店铺名称" />
+            </div>
+            <div class="qi-form-item qi-admin-form-full">
+              <label for="qi-shop-form-summary">店铺简介</label>
+              <input type="text" id="qi-shop-form-summary" maxlength="120" placeholder="一句话介绍店铺特色" />
+            </div>
+            <div class="qi-form-item qi-admin-form-full">
+              <label for="qi-shop-form-cover">封面图片</label>
+              <input type="text" id="qi-shop-form-cover" placeholder="如 images/shop-1.jpg 或完整图片地址" />
+            </div>
+            <div class="qi-form-item qi-admin-form-full">
+              <label for="qi-shop-form-content">店铺详情</label>
+              <textarea id="qi-shop-form-content" placeholder="详细介绍店铺环境、招牌菜与推荐理由"></textarea>
+            </div>
+            <div class="qi-form-item qi-admin-form-full">
+              <label for="qi-shop-form-address">店铺地址</label>
+              <input type="text" id="qi-shop-form-address" maxlength="120" placeholder="请输入详细地址" />
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-shop-form-x">地图横坐标 X</label>
+              <input type="number" id="qi-shop-form-x" min="0" max="1000" step="0.01" placeholder="0 ~ 1000" />
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-shop-form-y">地图纵坐标 Y</label>
+              <input type="number" id="qi-shop-form-y" min="0" max="1000" step="0.01" placeholder="0 ~ 1000" />
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-shop-form-open">营业开始时间</label>
+              <input type="text" id="qi-shop-form-open" maxlength="5" placeholder="HH:mm，如 10:00" />
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-shop-form-close">营业结束时间</label>
+              <input type="text" id="qi-shop-form-close" maxlength="5" placeholder="HH:mm，如 22:00" />
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-shop-form-cost">人均消费（元）</label>
+              <input type="number" id="qi-shop-form-cost" min="0" step="1" placeholder="请输入人均消费" />
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-shop-form-rating">店铺评分</label>
+              <input type="number" id="qi-shop-form-rating" min="0" max="5" step="0.1" placeholder="0 ~ 5" />
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-shop-form-tags">标签</label>
+              <input type="text" id="qi-shop-form-tags" maxlength="80" placeholder="多个标签用英文逗号分隔" />
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-shop-form-stay">建议停留（分钟）</label>
+              <input type="number" id="qi-shop-form-stay" min="1" max="600" step="1" placeholder="1 ~ 600" />
+            </div>
+            <div class="qi-form-item">
+              <label for="qi-shop-form-status">上下架状态</label>
+              <select id="qi-shop-form-status">
+                <option value="1">上架</option>
+                <option value="0">下架</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="qi-admin-modal-footer">
+          <button type="button" class="qi-btn" data-qi-modal-close>取消</button>
+          <button type="submit" class="qi-btn qi-btn-primary" id="qi-shop-submit">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/qi_admin_common.js"></script>
+  <script src="../js/qi_admin_shop_list.js"></script>
+</body>
+</html>
