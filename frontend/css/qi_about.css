@@ -1,0 +1,234 @@
+@charset "utf-8";
+/*
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻关于页样式（项目介绍、算法步骤、技术架构与常见问题）
+*/
+
+.qi-about-hero {
+  padding: 46px 0 40px;
+  background: linear-gradient(120deg, #fff4ec 0%, #ffe9dc 60%, #ffddc9 100%);
+}
+
+.qi-about-hero-tag {
+  display: inline-block;
+  padding: 3px 12px;
+  font-size: 12px;
+  color: var(--qi-primary);
+  background: #fff;
+  border-radius: 12px;
+}
+
+.qi-about-hero-title {
+  margin-top: 16px;
+  font-size: 34px;
+  line-height: 1.4;
+  color: #3a2a22;
+  letter-spacing: 1px;
+}
+
+.qi-about-hero-sub {
+  width: 780px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #8a6f60;
+}
+
+.qi-about-hero-stats {
+  display: flex;
+  margin-top: 26px;
+}
+
+.qi-about-stat {
+  flex: 0 0 auto;
+  margin-right: 60px;
+}
+
+.qi-about-stat strong {
+  display: block;
+  font-size: 30px;
+  color: var(--qi-primary);
+}
+
+.qi-about-stat span {
+  font-size: 13px;
+  color: #9c8172;
+}
+
+.qi-section {
+  margin-top: 40px;
+}
+
+.qi-about-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.qi-about-card {
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qi-about-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--qi-shadow-hover);
+}
+
+.qi-about-no {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffd9c7;
+}
+
+.qi-about-card h3 {
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.qi-about-card p {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--qi-sub);
+}
+
+.qi-about-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.qi-about-step {
+  padding: 22px 20px;
+  background: #fff;
+  border-top: 3px solid var(--qi-primary);
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi-about-step-no {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--qi-primary);
+  letter-spacing: 1px;
+}
+
+.qi-about-step h3 {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.qi-about-step p {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--qi-sub);
+}
+
+.qi-about-tech {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.qi-about-tech-text {
+  flex: 1 1 auto;
+}
+
+.qi-about-tech-card {
+  flex: 0 0 320px;
+}
+
+.qi-about-tech-list li {
+  position: relative;
+  padding: 8px 0 8px 18px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+}
+
+.qi-about-tech-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 17px;
+  width: 6px;
+  height: 6px;
+  background: var(--qi-primary);
+  border-radius: 50%;
+}
+
+.qi-about-tech-list strong {
+  display: inline-block;
+  width: 66px;
+  color: var(--qi-text);
+}
+
+.qi-about-meta dt {
+  float: left;
+  width: 84px;
+  padding: 7px 0;
+  font-size: 13px;
+  color: var(--qi-sub);
+}
+
+.qi-about-meta dd {
+  padding: 7px 0 7px 90px;
+  font-size: 13px;
+  border-bottom: 1px dashed #f0f0f0;
+}
+
+.qi-about-faq {
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi-faq-item {
+  border-bottom: 1px solid var(--qi-border);
+}
+
+.qi-faq-item:last-child {
+  border-bottom: 0;
+}
+
+.qi-faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 17px 24px;
+  font-size: 15px;
+  text-align: left;
+  transition: color 0.3s ease;
+}
+
+.qi-faq-q:hover {
+  color: var(--qi-primary);
+}
+
+.qi-faq-arrow {
+  font-size: 20px;
+  color: #bbb;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.qi-faq-item.qi-open .qi-faq-arrow {
+  color: var(--qi-primary);
+  transform: rotate(45deg);
+}
+
+.qi-faq-a {
+  display: none;
+  padding: 0 24px 18px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--qi-sub);
+}
+
+.qi-faq-item.qi-open .qi-faq-a {
+  display: block;
+  animation: qi_fade_up 0.3s ease both;
+}

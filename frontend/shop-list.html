@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>店铺列表 | 食刻 · 城市美食探索</title>
+  <link rel="stylesheet" href="css/qi_common.css" />
+  <link rel="stylesheet" href="css/qi_shop_list.css" />
+</head>
+<!--
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻店铺列表页，支持分类、口味、排序筛选与分页浏览
+-->
+<body data-nav="shop-list">
+  <header id="qi-header"></header>
+
+  <main class="qi-main">
+    <div class="qi-container">
+      <div class="qi-breadcrumb">
+        <a href="index.html">首页</a>
+        <span class="qi-breadcrumb-sep">/</span>
+        <span class="qi-breadcrumb-current">店铺列表</span>
+      </div>
+
+      <div class="qi-list-head">
+        <div class="qi-list-head-text">
+          <h1 class="qi-list-title">全部店铺</h1>
+          <p class="qi-list-sub" id="qi-list-sub">按分类、口味与评分，挑出你今晚想去的那一家</p>
+        </div>
+        <div class="qi-list-count">共 <strong id="qi-list-total">--</strong> 家店铺</div>
+      </div>
+
+      <section class="qi-filter-card">
+        <div class="qi-filter-row">
+          <span class="qi-filter-label">分类</span>
+          <div class="qi-filter-items" id="qi-cat-tabs"></div>
+        </div>
+        <div class="qi-filter-row">
+          <span class="qi-filter-label">口味</span>
+          <div class="qi-filter-items" id="qi-taste-chips"></div>
+        </div>
+        <div class="qi-filter-row">
+          <span class="qi-filter-label">排序</span>
+          <div class="qi-filter-items" id="qi-sort-btns"></div>
+        </div>
+        <div class="qi-filter-foot">
+          <span class="qi-filter-summary" id="qi-filter-summary">当前：全部分类 · 全部口味 · 默认排序</span>
+          <button type="button" class="qi-filter-reset" id="qi-filter-reset">重置筛选</button>
+        </div>
+      </section>
+
+      <div class="qi-shop-grid" id="qi-shop-grid"></div>
+      <div id="qi-list-page"></div>
+    </div>
+  </main>
+
+  <footer id="qi-footer"></footer>
+
+  <script src="js/qi_common.js"></script>
+  <script src="js/qi_shop_list.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美食搜索 | 食刻 · 城市美食探索</title>
+  <link rel="stylesheet" href="css/qi_common.css" />
+  <link rel="stylesheet" href="css/qi_search.css" />
+</head>
+<!--
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻美食搜索页，支持关键词搜索、搜索历史与热门搜索推荐
+-->
+<body data-nav="search">
+  <header id="qi-header"></header>
+
+  <main class="qi-main">
+    <section class="qi-search-hero">
+      <div class="qi-container">
+        <h1 class="qi-search-hero-title">搜一搜，今天吃什么</h1>
+        <p class="qi-search-hero-sub">店铺名、招牌菜、口味偏好都可以是关键词</p>
+        <form class="qi-search-form" id="qi-search-form" autocomplete="off">
+          <span class="qi-search-form-icon">⌕</span>
+          <input type="text" id="qi-search-kw" placeholder="如：火锅、咖啡、玉林、冒菜" maxlength="30" />
+          <button type="submit" class="qi-btn qi-btn-primary" id="qi-search-btn">搜索</button>
+        </form>
+        <div class="qi-hot-row">
+          <span class="qi-hot-label">热门搜索</span>
+          <div class="qi-hot-list" id="qi-hot-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="qi-container">
+      <section class="qi-card qi-history-card" id="qi-history-card">
+        <div class="qi-history-head">
+          <h2 class="qi-card-title">搜索历史</h2>
+          <button type="button" class="qi-history-clear" id="qi-clear-history">清空历史</button>
+        </div>
+        <div class="qi-history-list" id="qi-history-list"></div>
+      </section>
+
+      <div class="qi-result-head" id="qi-result-head"></div>
+      <div class="qi-shop-grid" id="qi-search-grid"></div>
+      <div id="qi-search-page"></div>
+    </div>
+  </main>
+
+  <footer id="qi-footer"></footer>
+
+  <script src="js/qi_common.js"></script>
+  <script src="js/qi_search.js"></script>
+</body>
+</html>

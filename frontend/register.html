@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>注册 | 食刻 shike-food</title>
+  <link rel="stylesheet" href="css/qi_common.css" />
+  <link rel="stylesheet" href="css/qi_login.css" />
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻注册页，包含用户名、邮箱、密码、确认密码与图形验证码校验
+  -->
+</head>
+<body data-nav="">
+  <header id="qi-header"></header>
+
+  <main class="qi-main qi-login-main">
+    <div class="qi-container">
+      <div class="qi-login-card qi-register-card qi-fade-up">
+        <aside class="qi-login-brand" aria-hidden="true">
+          <div class="qi-login-brand-mask"></div>
+          <div class="qi-login-brand-content">
+            <div class="qi-login-brand-logo">食刻<small>shike-food</small></div>
+            <h1 class="qi-login-brand-title">注册食刻，<br />开始你的美食地图</h1>
+            <p class="qi-login-brand-desc">收藏想去的店，写下真实的评价，让 AI 把下一顿饭安排得刚刚好。</p>
+            <ul class="qi-login-brand-list">
+              <li><span class="qi-login-brand-dot"></span>收藏店铺，随时找回心动的那一家</li>
+              <li><span class="qi-login-brand-dot"></span>发表评论，记录每一次好吃</li>
+              <li><span class="qi-login-brand-dot"></span>保存 AI 探店路线，随时出发</li>
+            </ul>
+          </div>
+        </aside>
+
+        <section class="qi-login-form-panel qi-register-form-panel">
+          <div class="qi-login-head">
+            <h2 class="qi-login-title">创建账号</h2>
+            <p class="qi-login-sub">注册后即可收藏店铺、发表评论并生成专属探店路线</p>
+          </div>
+
+          <p class="qi-form-alert qi-hidden" id="qi-register-form-error"></p>
+
+          <form class="qi-form qi-register-form" id="qi-register-form" novalidate>
+            <div class="qi-form-item">
+              <label for="qi-register-username">用户名<span class="qi-required">*</span></label>
+              <input type="text" id="qi-register-username" name="username" maxlength="20" autocomplete="username" placeholder="4~20 位字母、数字或下划线" />
+              <p class="qi-form-tip">登录时使用，注册后不可修改</p>
+              <p class="qi-form-error qi-hidden" id="qi-register-username-error"></p>
+            </div>
+
+            <div class="qi-form-item">
+              <label for="qi-register-email">邮箱</label>
+              <input type="email" id="qi-register-email" name="email" maxlength="60" autocomplete="email" placeholder="选填，用于找回账号" />
+              <p class="qi-form-error qi-hidden" id="qi-register-email-error"></p>
+            </div>
+
+            <div class="qi-form-item">
+              <label for="qi-register-password">密码<span class="qi-required">*</span></label>
+              <input type="password" id="qi-register-password" name="password" maxlength="32" autocomplete="new-password" placeholder="不少于 6 位" />
+              <p class="qi-form-error qi-hidden" id="qi-register-password-error"></p>
+            </div>
+
+            <div class="qi-form-item">
+              <label for="qi-register-password2">确认密码<span class="qi-required">*</span></label>
+              <input type="password" id="qi-register-password2" name="password2" maxlength="32" autocomplete="new-password" placeholder="请再次输入密码" />
+              <p class="qi-form-error qi-hidden" id="qi-register-password2-error"></p>
+            </div>
+
+            <div class="qi-form-item">
+              <label for="qi-register-captcha">图形验证码<span class="qi-required">*</span></label>
+              <div class="qi-captcha-row">
+                <input type="text" id="qi-register-captcha" name="captcha" maxlength="4" autocomplete="off" placeholder="请输入 4 位数字" />
+                <canvas class="qi-captcha-canvas" id="qi-register-captcha-canvas" width="120" height="42" title="点击刷新验证码"></canvas>
+                <span class="qi-captcha-refresh" id="qi-register-captcha-refresh">看不清？换一张</span>
+              </div>
+              <p class="qi-form-error qi-hidden" id="qi-register-captcha-error"></p>
+            </div>
+
+            <button type="submit" class="qi-btn qi-btn-primary qi-btn-block qi-register-submit" id="qi-register-submit">注 册</button>
+          </form>
+
+          <div class="qi-login-extra">
+            <span>已有账号？<a class="qi-link" href="login.html">直接登录</a></span>
+            <a class="qi-link qi-link-sub" href="index.html">先随便逛逛</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="qi-footer"></footer>
+
+  <script src="js/qi_common.js"></script>
+  <script src="js/qi_register.js"></script>
+</body>
+</html>

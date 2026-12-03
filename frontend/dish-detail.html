@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻（shike-food）菜品详情页，展示菜品大图、价格、所属店铺与同店推荐
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>菜品详情 | 食刻</title>
+  <link rel="stylesheet" href="css/qi_common.css" />
+  <link rel="stylesheet" href="css/qi_dish_detail.css" />
+</head>
+<body data-nav="">
+  <header id="qi-header"></header>
+
+  <main class="qi-main">
+    <div class="qi-container">
+      <nav class="qi-breadcrumb" id="qi_dish_crumb">
+        <a href="index.html">首页</a>
+        <span class="qi-breadcrumb-sep">/</span>
+        <a href="shop-list.html">店铺列表</a>
+        <span class="qi-breadcrumb-sep">/</span>
+        <span class="qi-breadcrumb-current">菜品详情</span>
+      </nav>
+
+      <div id="qi_dish_root">
+        <div class="qi-loading qi_dish_loading"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="qi-footer"></footer>
+
+  <script src="js/qi_common.js"></script>
+  <script src="js/qi_dish_detail.js"></script>
+</body>
+</html>

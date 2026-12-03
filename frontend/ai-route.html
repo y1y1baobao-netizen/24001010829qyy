@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻（shike-food）AI 探店路线规划页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 探店管家 - 食刻</title>
+  <link rel="stylesheet" href="css/qi_common.css" />
+  <link rel="stylesheet" href="css/qi_ai_route.css" />
+</head>
+<body data-nav="ai-route">
+  <header id="qi-header"></header>
+
+  <main class="qi-main qi-ai-main">
+    <!-- 页头横幅 -->
+    <section class="qi-ai-hero">
+      <div class="qi-ai-hero-inner">
+        <div class="qi-ai-hero-icon">
+          <img src="images/icon-ai.svg" alt="AI" />
+        </div>
+        <div class="qi-ai-hero-text">
+          <h1 class="qi-ai-hero-title">AI 探店管家</h1>
+          <p class="qi-ai-hero-sub">算法决定路线，AI 负责解说</p>
+        </div>
+        <div class="qi-ai-hero-tags">
+          <span class="qi-ai-hero-tag">营业时间窗</span>
+          <span class="qi-ai-hero-tag">预算控制</span>
+          <span class="qi-ai-hero-tag">2-opt 优化</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="qi-container qi-ai-container">
+      <!-- 规划表单 -->
+      <section class="qi-card qi-ai-form">
+        <div class="qi-ai-form-head">
+          <h2 class="qi-ai-form-title">规划你的探店路线</h2>
+          <p class="qi-ai-form-sub">选好起点、时长与口味，算法会结合营业时间与预算排出顺路的探店顺序</p>
+        </div>
+
+        <form id="qi-ai-form" class="qi-ai-form-body" novalidate>
+          <div class="qi-ai-field">
+            <div class="qi-ai-field-label">
+              起点位置
+              <small>点击选择出发点</small>
+            </div>
+            <div class="qi-ai-starts" id="qi-ai-starts">
+              <button type="button" class="qi-ai-start qi-active" data-x="30" data-y="35">
+                <span class="qi-ai-start-name">春熙路</span>
+                <span class="qi-ai-start-meta">商圈中心</span>
+              </button>
+              <button type="button" class="qi-ai-start" data-x="45" data-y="30">
+                <span class="qi-ai-start-name">太古里</span>
+                <span class="qi-ai-start-meta">潮流街区</span>
+              </button>
+              <button type="button" class="qi-ai-start" data-x="20" data-y="60">
+                <span class="qi-ai-start-name">宽窄巷子</span>
+                <span class="qi-ai-start-meta">老城风情</span>
+              </button>
+              <button type="button" class="qi-ai-start" data-x="15" data-y="75">
+                <span class="qi-ai-start-name">玉林</span>
+                <span class="qi-ai-start-meta">市井美食</span>
+              </button>
+              <button type="button" class="qi-ai-start" data-x="80" data-y="40">
+                <span class="qi-ai-start-name">解放碑</span>
+                <span class="qi-ai-start-meta">山城地标</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="qi-ai-field-row">
+            <div class="qi-ai-field">
+              <div class="qi-ai-field-label">可用时长</div>
+              <div class="qi-ai-seg" id="qi-ai-duration">
+                <button type="button" class="qi-ai-seg-btn" data-value="120">2 小时</button>
+                <button type="button" class="qi-ai-seg-btn qi-active" data-value="240">4 小时</button>
+                <button type="button" class="qi-ai-seg-btn" data-value="360">6 小时</button>
+                <button type="button" class="qi-ai-seg-btn" data-value="480">8 小时</button>
+              </div>
+            </div>
+            <div class="qi-ai-field">
+              <div class="qi-ai-field-label">预算</div>
+              <div class="qi-ai-seg" id="qi-ai-budget">
+                <button type="button" class="qi-ai-seg-btn" data-value="100">100 元</button>
+                <button type="button" class="qi-ai-seg-btn" data-value="200">200 元</button>
+                <button type="button" class="qi-ai-seg-btn qi-active" data-value="300">300 元</button>
+                <button type="button" class="qi-ai-seg-btn" data-value="500">500 元</button>
+              </div>
+            </div>
+            <div class="qi-ai-field qi-ai-field-time">
+              <div class="qi-ai-field-label">开始时间</div>
+              <input type="time" class="qi-ai-time" id="qi-ai-start-time" value="10:00" />
+            </div>
+          </div>
+
+          <div class="qi-ai-field">
+            <div class="qi-ai-field-label">
+              口味偏好
+              <small>不选则不限口味，最多选 6 种</small>
+            </div>
+            <div class="qi-ai-chips" id="qi-ai-tastes">
+              <button type="button" class="qi-ai-chip" data-taste="火锅">火锅</button>
+              <button type="button" class="qi-ai-chip" data-taste="川菜">川菜</button>
+              <button type="button" class="qi-ai-chip" data-taste="咖啡">咖啡</button>
+              <button type="button" class="qi-ai-chip" data-taste="甜品">甜品</button>
+              <button type="button" class="qi-ai-chip" data-taste="日料">日料</button>
+              <button type="button" class="qi-ai-chip" data-taste="烧烤">烧烤</button>
+              <button type="button" class="qi-ai-chip" data-taste="面食">面食</button>
+              <button type="button" class="qi-ai-chip" data-taste="粤菜">粤菜</button>
+            </div>
+          </div>
+
+          <div class="qi-ai-actions">
+            <button type="submit" class="qi-ai-submit" id="qi-ai-submit">生成探店路线</button>
+            <span class="qi-ai-actions-tip">生成后会保存到个人中心「我的路线」，需要登录后使用</span>
+          </div>
+        </form>
+      </section>
+
+      <!-- 加载状态 -->
+      <div class="qi-ai-loading qi-hidden" id="qi-ai-loading">
+        <span class="qi-ai-spinner"></span>
+        <p class="qi-ai-loading-text">算法规划中，AI 正在撰写建议…</p>
+      </div>
+
+      <!-- 结果区 -->
+      <section class="qi-ai-result qi-hidden" id="qi-ai-result" aria-live="polite">
+        <div class="qi-ai-result-head">
+          <h2 class="qi-ai-result-title">为你规划的探店路线</h2>
+          <div class="qi-ai-badges" id="qi-ai-badges"></div>
+        </div>
+
+        <div id="qi-ai-result-content">
+          <div class="qi-ai-stats" id="qi-ai-stats"></div>
+
+          <div class="qi-ai-result-body">
+            <!-- 左：路线时间线 -->
+            <div class="qi-card qi-ai-col-left">
+              <h3 class="qi-ai-panel-title">路线时间线</h3>
+              <div class="qi-ai-timeline" id="qi-ai-timeline"></div>
+            </div>
+
+            <!-- 右：地图与 AI 建议 -->
+            <div class="qi-ai-col-right">
+              <div class="qi-ai-map-card">
+                <div class="qi-ai-map-head">
+                  <span>路线示意图</span>
+                  <span class="qi-ai-map-hint">按到店顺序连接</span>
+                </div>
+                <canvas id="qi-route-map" class="qi-ai-map" width="600" height="420"></canvas>
+                <div class="qi-ai-map-legend">
+                  <span class="qi-ai-legend-item"><i class="qi-ai-legend-dot qi-ai-legend-dot-start"></i>起点</span>
+                  <span class="qi-ai-legend-item"><i class="qi-ai-legend-dot qi-ai-legend-dot-stop"></i>途经站点</span>
+                  <span class="qi-ai-legend-item"><i class="qi-ai-legend-line"></i>推荐路线</span>
+                </div>
+              </div>
+
+              <div class="qi-card qi-ai-advice">
+                <div class="qi-ai-advice-head">
+                  <h3 class="qi-ai-advice-title">
+                    <img src="images/icon-ai.svg" alt="" />AI 探店建议
+                  </h3>
+                  <a class="qi-ai-advice-link" href="profile.html">我的路线 →</a>
+                </div>
+                <div class="qi-ai-advice-text" id="qi-ai-advice-text"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="qi-card qi-ai-empty qi-hidden" id="qi-ai-empty">
+          <div class="qi-empty">
+            <img class="qi-ai-empty-icon" src="images/icon-location.svg" alt="" />
+            <p class="qi-empty-text">未找到符合条件的店铺，请放宽预算或口味</p>
+            <p class="qi-empty-tip">可以尝试提高预算、延长可用时长，或减少口味限制后重新生成。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 底部提示 -->
+      <div class="qi-ai-note">
+        <img class="qi-ai-note-icon" src="images/icon-location.svg" alt="" />
+        <div class="qi-ai-note-body">
+          <p class="qi-ai-note-text"><strong>路线已自动保存</strong>到个人中心「我的路线」，随时可以回看或再次使用。</p>
+          <p class="qi-ai-algo">算法说明：先按营业时间窗、预算与口味偏好筛选候选店铺，再用加权评分贪心排序，最后通过 2-opt 缩短总路程。</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="qi-footer"></footer>
+
+  <script src="js/qi_common.js"></script>
+  <script src="js/qi_ai_route.js"></script>
+</body>
+</html>

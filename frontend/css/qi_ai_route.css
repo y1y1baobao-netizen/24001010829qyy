@@ -1,0 +1,665 @@
+@charset "utf-8";
+/*
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻 AI 探店路线页样式（参数表单、加载状态、路线时间线、Canvas 地图与 AI 建议）
+*/
+
+/* ==================== 1. 页头横幅 ==================== */
+.qi-ai-main {
+  padding-top: 0;
+}
+
+.qi-ai-hero {
+  padding: 34px 0;
+  background: linear-gradient(120deg, #2b2b2b 0%, #3a2b24 55%, #4a2c1b 100%);
+}
+
+.qi-ai-hero-inner {
+  display: flex;
+  align-items: center;
+  width: 1200px;
+  margin: 0 auto;
+}
+
+.qi-ai-hero-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  background: var(--qi-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 0 10px rgba(255, 90, 31, 0.16);
+}
+
+.qi-ai-hero-icon img {
+  width: 34px;
+  height: 34px;
+  filter: brightness(0) invert(1);
+}
+
+.qi-ai-hero-text {
+  margin-left: 22px;
+  color: #fff;
+}
+
+.qi-ai-hero-title {
+  font-size: 30px;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.qi-ai-hero-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.qi-ai-hero-tags {
+  display: flex;
+  margin-left: auto;
+}
+
+.qi-ai-hero-tag {
+  margin-left: 10px;
+  padding: 4px 12px;
+  font-size: 12px;
+  color: #ffd7c4;
+  background: rgba(255, 90, 31, 0.2);
+  border: 1px solid rgba(255, 90, 31, 0.45);
+  border-radius: 13px;
+}
+
+.qi-ai-container {
+  padding-top: 26px;
+}
+
+/* ==================== 2. 规划表单 ==================== */
+.qi-ai-form {
+  padding: 26px 30px 28px;
+}
+
+.qi-ai-form-title {
+  font-size: 20px;
+}
+
+.qi-ai-form-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--qi-sub);
+}
+
+.qi-ai-form-body {
+  margin-top: 20px;
+}
+
+.qi-ai-field {
+  margin-bottom: 20px;
+}
+
+.qi-ai-field-label {
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.qi-ai-field-label small {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #aaa;
+}
+
+.qi-ai-starts {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.qi-ai-start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 132px;
+  margin: 0 12px 10px 0;
+  padding: 10px 16px;
+  text-align: left;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.qi-ai-start:hover {
+  border-color: #ffc9ad;
+  background: #fffaf7;
+}
+
+.qi-ai-start.qi-active {
+  background: var(--qi-primary-light);
+  border-color: var(--qi-primary);
+}
+
+.qi-ai-start-name {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.qi-ai-start.qi-active .qi-ai-start-name {
+  color: var(--qi-primary);
+}
+
+.qi-ai-start-meta {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.qi-ai-field-row {
+  display: flex;
+  gap: 34px;
+}
+
+.qi-ai-field-row .qi-ai-field {
+  flex: 1 1 auto;
+}
+
+.qi-ai-field-row .qi-ai-field-time {
+  flex: 0 0 180px;
+}
+
+.qi-ai-seg {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.qi-ai-seg-btn {
+  height: 36px;
+  margin: 0 10px 10px 0;
+  padding: 0 18px;
+  font-size: 13px;
+  color: var(--qi-text);
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 18px;
+  transition: all 0.3s ease;
+}
+
+.qi-ai-seg-btn:hover {
+  color: var(--qi-primary);
+  border-color: #ffc9ad;
+}
+
+.qi-ai-seg-btn.qi-active {
+  color: #fff;
+  background: var(--qi-primary);
+  border-color: var(--qi-primary);
+}
+
+.qi-ai-time {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+
+.qi-ai-time:focus {
+  border-color: var(--qi-primary);
+  background: #fff;
+}
+
+.qi-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.qi-ai-chip {
+  height: 34px;
+  margin: 0 10px 10px 0;
+  padding: 0 18px;
+  font-size: 13px;
+  color: var(--qi-text);
+  background: #fafafa;
+  border: 1px solid #eee;
+  border-radius: 17px;
+  transition: all 0.3s ease;
+}
+
+.qi-ai-chip:hover {
+  color: var(--qi-primary);
+  border-color: #ffc9ad;
+}
+
+.qi-ai-chip.qi-active {
+  color: #fff;
+  background: var(--qi-primary);
+  border-color: var(--qi-primary);
+  animation: qi_ai_chip_pop 0.25s ease;
+}
+
+.qi-ai-actions {
+  display: flex;
+  align-items: center;
+  padding-top: 8px;
+}
+
+.qi-ai-submit {
+  height: 46px;
+  padding: 0 46px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(120deg, #ff7a3d, var(--qi-primary) 60%, var(--qi-primary-dark));
+  border-radius: 23px;
+  box-shadow: 0 8px 20px rgba(255, 90, 31, 0.32);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qi-ai-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(255, 90, 31, 0.42);
+}
+
+.qi-ai-submit[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.qi-ai-actions-tip {
+  margin-left: 18px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* ==================== 3. 加载状态 ==================== */
+.qi-ai-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  margin-top: 20px;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi-ai-spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #ffe3d5;
+  border-top-color: var(--qi-primary);
+  border-radius: 50%;
+  animation: qi_ai_spin 0.9s linear infinite;
+}
+
+.qi-ai-loading-text {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--qi-sub);
+}
+
+/* ==================== 4. 结果区 ==================== */
+.qi-ai-result {
+  margin-top: 24px;
+  animation: qi_fade_up 0.5s ease both;
+}
+
+.qi-ai-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.qi-ai-result-title {
+  position: relative;
+  padding-left: 12px;
+  font-size: 22px;
+}
+
+.qi-ai-result-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 4px;
+  height: 20px;
+  background: var(--qi-primary);
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+
+.qi-ai-badges {
+  display: flex;
+}
+
+.qi-ai-badge {
+  margin-left: 8px;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #8a5a42;
+  background: var(--qi-primary-light);
+  border: 1px solid #ffd9c7;
+  border-radius: 11px;
+}
+
+.qi-ai-badge.qi-ai-badge-gray {
+  color: #888;
+  background: #f5f5f5;
+  border-color: #eee;
+}
+
+.qi-ai-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.qi-ai-stat {
+  padding: 18px 20px;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi-ai-stat-label {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.qi-ai-stat-value {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--qi-primary);
+}
+
+.qi-ai-stat-value small {
+  margin-left: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--qi-sub);
+}
+
+.qi-ai-result-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.qi-ai-col-left {
+  flex: 0 0 440px;
+  padding: 22px 24px;
+}
+
+.qi-ai-col-right {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.qi-ai-panel-title {
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+/* 时间线 */
+.qi-ai-timeline {
+  position: relative;
+  padding-left: 22px;
+}
+
+.qi-ai-timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--qi-primary), #ffd9c7);
+}
+
+.qi-ai-stop {
+  position: relative;
+  padding-bottom: 22px;
+}
+
+.qi-ai-stop:last-child {
+  padding-bottom: 0;
+}
+
+.qi-ai-stop-dot {
+  position: absolute;
+  left: -22px;
+  top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--qi-primary);
+  border-radius: 50%;
+}
+
+.qi-ai-stop-time {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--qi-primary);
+}
+
+.qi-ai-stop-name {
+  margin-top: 2px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.qi-ai-stop-name:hover {
+  color: var(--qi-primary);
+}
+
+.qi-ai-stop-meta {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--qi-sub);
+}
+
+.qi-ai-stop-reason {
+  margin-top: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #7a6a60;
+  background: #fffaf7;
+  border-radius: 6px;
+}
+
+/* 地图 */
+.qi-ai-map-card {
+  overflow: hidden;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi-ai-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--qi-border);
+}
+
+.qi-ai-map-hint {
+  font-size: 12px;
+  font-weight: 400;
+  color: #aaa;
+}
+
+.qi-ai-map {
+  display: block;
+  width: 100%;
+  height: 360px;
+  background: #fbfaf8;
+}
+
+.qi-ai-map-legend {
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  font-size: 12px;
+  color: var(--qi-sub);
+  border-top: 1px solid var(--qi-border);
+}
+
+.qi-ai-legend-item {
+  display: flex;
+  align-items: center;
+  margin-right: 20px;
+}
+
+.qi-ai-legend-dot {
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+
+.qi-ai-legend-dot-start {
+  background: #2fae66;
+}
+
+.qi-ai-legend-dot-stop {
+  background: var(--qi-primary);
+}
+
+.qi-ai-legend-line {
+  width: 18px;
+  height: 3px;
+  margin-right: 6px;
+  background: var(--qi-primary);
+  border-radius: 2px;
+}
+
+/* AI 建议 */
+.qi-ai-advice {
+  margin-top: 18px;
+  padding: 22px 24px;
+}
+
+.qi-ai-advice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.qi-ai-advice-title {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+}
+
+.qi-ai-advice-title img {
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+}
+
+.qi-ai-advice-link {
+  font-size: 13px;
+  color: var(--qi-primary);
+}
+
+.qi-ai-advice-link:hover {
+  text-decoration: underline;
+}
+
+.qi-ai-advice-text {
+  font-size: 14px;
+  line-height: 2;
+  color: #555;
+  white-space: pre-wrap;
+}
+
+.qi-ai-advice-text::first-letter {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--qi-primary);
+}
+
+/* 空状态 */
+.qi-ai-empty {
+  padding: 10px;
+}
+
+.qi-ai-empty-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  opacity: 0.4;
+}
+
+/* 提示条 */
+.qi-ai-note {
+  display: flex;
+  align-items: flex-start;
+  margin: 22px 0 10px;
+  padding: 16px 20px;
+  background: #fff;
+  border-left: 3px solid var(--qi-primary);
+  border-radius: 6px;
+  box-shadow: var(--qi-shadow);
+}
+
+.qi-ai-note-icon {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  margin-right: 12px;
+  opacity: 0.5;
+}
+
+.qi-ai-note-text {
+  font-size: 13px;
+  color: #666;
+}
+
+.qi-ai-note-text strong {
+  color: var(--qi-primary);
+}
+
+.qi-ai-algo {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #aaa;
+}
+
+/* ==================== 5. 动画 ==================== */
+@keyframes qi_ai_spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes qi_ai_chip_pop {
+  0% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

@@ -1,0 +1,300 @@
+@charset "utf-8";
+/*
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻菜品详情页样式（菜品大图、价格与所属店铺信息、同店推荐，PC 定宽 1200px）
+*/
+
+/* ==================== 1. 骨架屏与错误状态 ==================== */
+.qi_dish_skeleton {
+  display: flex;
+  gap: 32px;
+  padding: 24px;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_dish_skeleton_media {
+  flex: 0 0 500px;
+  height: 420px;
+  border-radius: var(--qi-radius);
+}
+
+.qi_dish_skeleton_info {
+  flex: 1 1 auto;
+  padding-top: 8px;
+}
+
+.qi_dish_skeleton_info .qi-loading-line:first-child {
+  width: 55%;
+  height: 30px;
+}
+
+.qi_dish_skeleton_block {
+  margin-top: 20px;
+  padding: 24px;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_dish_w30 { width: 30%; }
+.qi_dish_w40 { width: 40%; }
+.qi_dish_w50 { width: 50%; }
+.qi_dish_w60 { width: 60%; }
+.qi_dish_w70 { width: 70%; }
+.qi_dish_w90 { width: 90%; }
+.qi_dish_w100 { width: 100%; }
+
+.qi_dish_error {
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_dish_error .qi-btn {
+  margin-top: 18px;
+}
+
+.qi_dish_empty_img {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  opacity: 0.45;
+}
+
+/* ==================== 2. 菜品主体 ==================== */
+.qi_dish_detail {
+  display: flex;
+  gap: 32px;
+  padding: 24px;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_dish_media {
+  position: relative;
+  flex: 0 0 500px;
+  height: 420px;
+  overflow: hidden;
+  border-radius: var(--qi-radius);
+  background: #ededed;
+}
+
+.qi_dish_media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.qi_dish_media:hover img {
+  transform: scale(1.04);
+}
+
+.qi_dish_media_badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 2px 12px;
+  font-size: 12px;
+  line-height: 20px;
+  color: #fff;
+  background: linear-gradient(120deg, #ff7a3d, var(--qi-primary));
+  border-radius: 12px;
+}
+
+.qi_dish_info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.qi_dish_title {
+  overflow: hidden;
+  font-size: 28px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.qi_dish_price_row {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.qi_dish_price {
+  font-size: 30px;
+}
+
+.qi_dish_price small {
+  font-size: 16px;
+}
+
+.qi_dish_badge {
+  margin-left: 14px;
+  padding: 2px 12px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--qi-primary);
+  background: var(--qi-primary-light);
+  border: 1px solid #ffd9c7;
+  border-radius: 10px;
+}
+
+.qi_dish_desc {
+  margin-top: 14px;
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #555;
+  background: #fafafa;
+  border-radius: var(--qi-radius);
+  word-break: break-word;
+}
+
+/* 所属店铺卡片 */
+.qi_dish_shop {
+  display: flex;
+  margin-top: 18px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--qi-border);
+  border-radius: var(--qi-radius);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qi_dish_shop:hover {
+  border-color: var(--qi-primary);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_dish_shop_cover {
+  flex: 0 0 84px;
+  display: block;
+  width: 84px;
+  height: 84px;
+  margin-right: 14px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #ededed;
+}
+
+.qi_dish_shop_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.qi_dish_shop:hover .qi_dish_shop_cover img {
+  transform: scale(1.06);
+}
+
+.qi_dish_shop_body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.qi_dish_shop_name {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.qi_dish_shop:hover .qi_dish_shop_name {
+  color: var(--qi-primary);
+}
+
+.qi_dish_shop_more {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: #aaa;
+}
+
+.qi_dish_shop_stars {
+  margin-top: 4px;
+}
+
+.qi_dish_shop_stars .qi-stars {
+  font-size: 13px;
+}
+
+.qi_dish_shop_stars .qi-stars-score {
+  font-size: 12px;
+}
+
+.qi_dish_shop_line {
+  margin-top: 3px;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--qi-sub);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.qi_dish_actions {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.qi_dish_actions .qi-btn {
+  min-width: 140px;
+  margin-right: 12px;
+}
+
+/* ==================== 3. 同店推荐 ==================== */
+.qi_dish_section {
+  margin-top: 20px;
+  padding: 24px;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_dish_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.qi_dish_card_badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 1px 9px;
+  font-size: 12px;
+  line-height: 20px;
+  color: #fff;
+  background: linear-gradient(120deg, #ff7a3d, var(--qi-primary));
+  border-radius: 4px;
+}
+
+.qi_dish_card_more {
+  font-size: 12px;
+  color: #aaa;
+  transition: color 0.3s ease;
+}
+
+.qi-dish-card:hover .qi_dish_card_more {
+  color: var(--qi-primary);
+}
+
+.qi_dish_empty {
+  padding: 30px 0;
+  font-size: 14px;
+  text-align: center;
+  color: #aaa;
+}

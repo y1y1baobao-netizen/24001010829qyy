@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据库连接 | 齐英伊 24001010829</title>
+  <link rel="stylesheet" href="css/qi_database.css" />
+</head>
+<body>
+  <div class="qi_db_page">
+    <a class="qi_back" href="index.html">← 返回首页</a>
+
+    <header class="qi_header">
+      <p class="qi_tag">MySQL</p>
+      <h1 class="qi_title">数据库连接</h1>
+      <p class="qi_slogan">输入用户名与密码，连接 MySQL 数据库</p>
+    </header>
+
+    <section class="qi_db_card">
+      <form id="qi_db_form" class="qi_form" autocomplete="off">
+        <div class="qi_field">
+          <label class="qi_label" for="qi_db_user">用户名</label>
+          <input class="qi_input" id="qi_db_user" name="user" type="text" value="root" placeholder="请输入数据库用户名" autocomplete="username" />
+        </div>
+
+        <div class="qi_field">
+          <label class="qi_label" for="qi_db_password">密码</label>
+          <input class="qi_input" id="qi_db_password" name="password" type="password" value="root" placeholder="请输入数据库密码" autocomplete="current-password" />
+        </div>
+
+        <button class="qi_btn" id="qi_db_submit" type="submit">连接数据库</button>
+        <p class="qi_tip">默认用户名与密码均为 root，连接信息仅用于本次连接，不会保存。</p>
+      </form>
+
+      <div class="qi_result" id="qi_db_result" role="status" aria-live="polite" hidden>
+        <p class="qi_result_title"></p>
+        <p class="qi_result_msg"></p>
+        <ul class="qi_result_detail"></ul>
+      </div>
+    </section>
+
+    <footer class="qi_footer">
+      <p>齐英伊 · 24001010829 · 2026</p>
+    </footer>
+  </div>
+
+  <script src="js/qi_database.js"></script>
+</body>
+</html>

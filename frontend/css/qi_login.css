@@ -1,0 +1,269 @@
+@charset "utf-8";
+/*
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+文件说明：登录页样式（左侧品牌图 + 右侧白色登录卡片，PC 定宽 1200px，不做响应式）
+*/
+
+/* ==================== 页面背景 ==================== */
+.qi-login-main {
+  padding: 44px 0 60px;
+  background: linear-gradient(180deg, #fff4ee 0%, #f5f5f5 320px);
+}
+
+/* ==================== 卡片主体 ==================== */
+.qi-login-card {
+  display: flex;
+  width: 1000px;
+  min-height: 580px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+}
+
+/* ==================== 左侧品牌区 ==================== */
+.qi-login-brand {
+  position: relative;
+  flex: 0 0 420px;
+  overflow: hidden;
+  background: #2b2b2b url("../images/banner-2.jpg") center / cover no-repeat;
+}
+
+.qi-login-brand-mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, rgba(43, 43, 43, 0.72) 0%, rgba(255, 90, 31, 0.62) 100%);
+}
+
+.qi-login-brand-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 44px 40px;
+  color: #fff;
+}
+
+.qi-login-brand-logo {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.qi-login-brand-logo small {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.qi-login-brand-title {
+  margin-top: 46px;
+  font-size: 34px;
+  line-height: 1.45;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.qi-login-brand-desc {
+  margin-top: 18px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.qi-login-brand-list {
+  margin-top: auto;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.qi-login-brand-list li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.qi-login-brand-dot {
+  width: 6px;
+  height: 6px;
+  margin-right: 10px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22);
+}
+
+/* ==================== 右侧表单区 ==================== */
+.qi-login-form-panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  padding: 46px 54px 38px;
+}
+
+.qi-login-head {
+  margin-bottom: 24px;
+}
+
+.qi-login-title {
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+.qi-login-sub {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--qi-sub);
+}
+
+.qi-login-form .qi-form-item {
+  margin-bottom: 16px;
+}
+
+.qi-login-form .qi-form-item label {
+  font-size: 13px;
+  color: #555;
+}
+
+.qi-login-submit {
+  height: 46px;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  border-radius: 23px;
+}
+
+/* 验证码行 */
+.qi-captcha-row {
+  display: flex;
+  align-items: center;
+}
+
+.qi-captcha-row input[type="text"] {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  margin-right: 10px;
+}
+
+.qi-captcha-canvas {
+  flex: 0 0 auto;
+  width: 120px;
+  height: 42px;
+  background: #fafafa;
+  border: 1px solid #ddd;
+  border-radius: var(--qi-radius);
+  cursor: pointer;
+}
+
+.qi-captcha-refresh {
+  flex: 0 0 auto;
+  margin-left: 10px;
+  font-size: 12px;
+  color: var(--qi-sub);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.qi-captcha-refresh:hover {
+  color: var(--qi-primary);
+}
+
+/* 表单级错误提示 */
+.qi-form-alert {
+  margin-bottom: 14px;
+  padding: 9px 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d9382a;
+  background: #fff1ef;
+  border: 1px solid #ffd2cc;
+  border-radius: 6px;
+}
+
+/* 底部链接 */
+.qi-login-extra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--qi-sub);
+}
+
+.qi-link {
+  color: var(--qi-primary);
+  transition: color 0.3s ease;
+}
+
+.qi-link:hover {
+  color: var(--qi-primary-dark);
+  text-decoration: underline;
+}
+
+.qi-link-sub {
+  color: var(--qi-sub);
+}
+
+.qi-link-sub:hover {
+  color: var(--qi-primary);
+}
+
+/* 测试账号提示 */
+.qi-login-demo {
+  display: flex;
+  align-items: center;
+  margin-top: 18px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #8a5a42;
+  background: var(--qi-primary-light);
+  border: 1px dashed #ffc9ad;
+  border-radius: 8px;
+}
+
+.qi-login-demo strong {
+  margin-right: 10px;
+  color: var(--qi-primary);
+}
+
+/* ==================== 注册页复用补充 ==================== */
+.qi-register-card {
+  min-height: 680px;
+}
+
+.qi-register-form-panel {
+  padding-top: 34px;
+  padding-bottom: 30px;
+}
+
+.qi-register-form .qi-form-item {
+  margin-bottom: 13px;
+}
+
+.qi-register-form .qi-form-tip {
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.qi-register-submit {
+  height: 44px;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  border-radius: 22px;
+}

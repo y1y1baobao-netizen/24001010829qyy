@@ -1,0 +1,528 @@
+@charset "utf-8";
+/*
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻店铺详情页样式（头部大图与信息、店铺介绍、招牌菜品、用户评价、相关推荐，PC 定宽 1200px）
+*/
+
+/* ==================== 1. 骨架屏与错误状态 ==================== */
+.qi_shop_skeleton {
+  display: flex;
+  gap: 26px;
+  padding: 24px;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_shop_skeleton_media {
+  flex: 0 0 520px;
+  height: 340px;
+  border-radius: var(--qi-radius);
+}
+
+.qi_shop_skeleton_info {
+  flex: 1 1 auto;
+  padding-top: 8px;
+}
+
+.qi_shop_skeleton_info .qi-loading-line:first-child {
+  width: 50%;
+  height: 30px;
+}
+
+.qi_shop_skeleton_block {
+  margin-top: 20px;
+  padding: 24px;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_shop_w30 { width: 30%; }
+.qi_shop_w40 { width: 40%; }
+.qi_shop_w50 { width: 50%; }
+.qi_shop_w60 { width: 60%; }
+.qi_shop_w70 { width: 70%; }
+.qi_shop_w90 { width: 90%; }
+
+.qi_shop_error {
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_shop_error .qi-btn {
+  margin-top: 18px;
+}
+
+.qi_empty_img {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  opacity: 0.45;
+}
+
+/* ==================== 2. 店铺头部信息 ==================== */
+.qi_shop_hero {
+  display: flex;
+  gap: 26px;
+  padding: 24px;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_shop_hero_media {
+  position: relative;
+  flex: 0 0 520px;
+  height: 340px;
+  overflow: hidden;
+  border-radius: var(--qi-radius);
+  background: #ededed;
+}
+
+.qi_shop_hero_media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.qi_shop_hero_media:hover img {
+  transform: scale(1.04);
+}
+
+.qi_shop_cat_badge {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 2px 12px;
+  font-size: 12px;
+  line-height: 20px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 12px;
+}
+
+.qi_shop_hero_info {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.qi_shop_title {
+  overflow: hidden;
+  font-size: 28px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.qi_shop_hero_meta {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.qi_shop_stars {
+  display: inline-flex;
+  align-items: center;
+}
+
+.qi_shop_hero_meta .qi-stars {
+  font-size: 16px;
+}
+
+.qi_shop_rating_tip {
+  margin-left: 12px;
+  font-size: 13px;
+  color: var(--qi-sub);
+}
+
+.qi_shop_meta_list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.qi_shop_meta_item {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  margin: 5px 0;
+  font-size: 13px;
+  color: var(--qi-sub);
+}
+
+.qi_shop_meta_item strong {
+  margin-left: 4px;
+  font-size: 16px;
+  color: var(--qi-primary);
+}
+
+.qi_shop_meta_icon {
+  flex: 0 0 18px;
+  margin-right: 6px;
+  font-size: 13px;
+  color: #b9b9b9;
+}
+
+.qi_shop_tags {
+  margin-top: 10px;
+}
+
+.qi_shop_summary {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+}
+
+.qi_shop_actions {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.qi_shop_actions .qi-btn {
+  min-width: 128px;
+  margin-right: 12px;
+}
+
+.qi_shop_fav_active {
+  color: #fff;
+  background: var(--qi-primary);
+  border-color: var(--qi-primary);
+}
+
+.qi_shop_fav_active:hover {
+  color: #fff;
+  background: var(--qi-primary-dark);
+  border-color: var(--qi-primary-dark);
+}
+
+/* ==================== 3. 通用区块卡片 ==================== */
+.qi_shop_section {
+  margin-top: 20px;
+  padding: 24px;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi_shop_content {
+  font-size: 14px;
+  line-height: 1.9;
+  color: #555;
+  word-break: break-word;
+}
+
+.qi_shop_empty_tip {
+  padding: 26px 0;
+  font-size: 14px;
+  text-align: center;
+  color: #aaa;
+}
+
+/* ==================== 4. 招牌菜品 ==================== */
+.qi_shop_dish_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.qi_shop_dish_badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 1px 9px;
+  font-size: 12px;
+  line-height: 20px;
+  color: #fff;
+  background: linear-gradient(120deg, #ff7a3d, var(--qi-primary));
+  border-radius: 4px;
+}
+
+.qi_shop_dish_more {
+  font-size: 12px;
+  color: #aaa;
+  transition: color 0.3s ease;
+}
+
+.qi-dish-card:hover .qi_shop_dish_more {
+  color: var(--qi-primary);
+}
+
+/* ==================== 5. 用户评价 ==================== */
+.qi_comment_total {
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--qi-sub);
+}
+
+.qi_comment_list {
+  margin-top: 4px;
+}
+
+.qi_comment_item {
+  display: flex;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--qi-border);
+}
+
+.qi_comment_item:last-child {
+  border-bottom: 0;
+}
+
+.qi_comment_avatar {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  margin-right: 14px;
+}
+
+.qi_comment_main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.qi_comment_head {
+  display: flex;
+  align-items: center;
+}
+
+.qi_comment_name {
+  max-width: 220px;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.qi_comment_stars {
+  margin-left: 10px;
+}
+
+.qi_comment_stars .qi-stars {
+  font-size: 13px;
+}
+
+.qi_comment_stars .qi-stars-score {
+  font-size: 12px;
+}
+
+.qi_comment_date {
+  margin-left: auto;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.qi_comment_text {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #555;
+  word-break: break-word;
+}
+
+.qi_comment_empty {
+  padding: 30px 0;
+  font-size: 14px;
+  text-align: center;
+  color: #aaa;
+}
+
+.qi_comment_more {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.qi_comment_form_area {
+  margin-top: 18px;
+}
+
+.qi_comment_login {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  font-size: 14px;
+  color: var(--qi-sub);
+  background: var(--qi-primary-light);
+  border-radius: var(--qi-radius);
+}
+
+.qi_comment_form {
+  padding: 18px 20px 20px;
+  background: #fafafa;
+  border: 1px solid var(--qi-border);
+  border-radius: var(--qi-radius);
+}
+
+.qi_comment_form_head {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--qi-sub);
+}
+
+.qi_comment_form_head .qi-avatar {
+  margin-right: 8px;
+}
+
+.qi_comment_form_head strong {
+  color: var(--qi-text);
+}
+
+.qi_star_picker {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.qi_star_picker_label {
+  margin-right: 10px;
+  font-size: 13px;
+  color: var(--qi-sub);
+}
+
+.qi_star_btn {
+  margin-right: 4px;
+  font-size: 24px;
+  line-height: 1;
+  color: #ddd;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.qi_star_btn:hover {
+  transform: scale(1.12);
+}
+
+.qi_star_btn.qi_star_on {
+  color: #ff9500;
+}
+
+.qi_star_picker_tip {
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--qi-primary);
+}
+
+.qi_comment_input {
+  display: block;
+  width: 100%;
+  height: 96px;
+  margin-top: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--qi-text);
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: var(--qi-radius);
+  resize: vertical;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qi_comment_input:focus {
+  border-color: var(--qi-primary);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.12);
+}
+
+.qi_comment_input::placeholder {
+  color: #bbb;
+}
+
+.qi_comment_form_foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.qi_comment_count {
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* ==================== 6. 相关推荐 ==================== */
+.qi_shop_related_grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.qi_shop_related_grid .qi-shop-card .qi-cover {
+  height: 150px;
+}
+
+.qi_shop_card_badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 1px 10px;
+  font-size: 12px;
+  line-height: 20px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+}
+
+.qi_shop_card_rank {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 1px 8px;
+  font-size: 12px;
+  color: #fff;
+  background: linear-gradient(120deg, #ff7a3d, var(--qi-primary));
+  border-radius: 4px;
+}
+
+.qi_shop_card_cost {
+  font-size: 13px;
+  color: var(--qi-sub);
+  white-space: nowrap;
+}
+
+.qi_shop_card_cost strong {
+  margin: 0 2px;
+  font-size: 16px;
+  color: var(--qi-primary);
+}
+
+.qi_shop_card_tags {
+  height: 22px;
+  margin-top: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.qi_shop_card_tags .qi-tag {
+  margin: 0 6px 0 0;
+}
+
+.qi_shop_card_info {
+  display: flex;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--qi-sub);
+}
+
+.qi_shop_card_info_icon {
+  flex: 0 0 14px;
+  margin-right: 6px;
+  color: #b9b9b9;
+}
+
+.qi_shop_card_info_text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

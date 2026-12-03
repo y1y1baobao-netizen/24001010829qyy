@@ -1,0 +1,255 @@
+@charset "utf-8";
+/*
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻搜索页样式（搜索横幅、热门搜索、搜索历史、结果列表，PC 定宽 1200px）
+*/
+
+/* ==================== 1. 搜索横幅 ==================== */
+.qi-search-hero {
+  padding: 40px 0 34px;
+  background: linear-gradient(120deg, #fff4ec 0%, #ffe9dc 60%, #ffddc9 100%);
+}
+
+.qi-search-hero-title {
+  font-size: 32px;
+  letter-spacing: 1px;
+  color: #3a2a22;
+}
+
+.qi-search-hero-sub {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #8a6f60;
+}
+
+.qi-search-form {
+  display: flex;
+  align-items: center;
+  width: 720px;
+  height: 56px;
+  margin-top: 22px;
+  padding: 0 8px 0 20px;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 10px 26px rgba(255, 90, 31, 0.16);
+}
+
+.qi-search-form-icon {
+  flex: 0 0 auto;
+  margin-right: 10px;
+  font-size: 20px;
+  color: #c7b3a8;
+}
+
+.qi-search-form input {
+  flex: 1 1 auto;
+  height: 100%;
+  font-size: 15px;
+  border: 0;
+  background: transparent;
+}
+
+.qi-search-form input::placeholder {
+  color: #bbb;
+}
+
+.qi-search-form .qi-btn {
+  flex: 0 0 auto;
+  width: 92px;
+  height: 42px;
+  border-radius: 21px;
+}
+
+.qi-hot-row {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #b09080;
+}
+
+.qi-hot-label {
+  margin-right: 8px;
+  font-weight: 700;
+}
+
+.qi-hot-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.qi-hot-item {
+  margin-right: 10px;
+  padding: 3px 12px;
+  color: #b45309;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 13px;
+  transition: all 0.3s ease;
+}
+
+.qi-hot-item:hover {
+  color: #fff;
+  background: var(--qi-primary);
+}
+
+/* ==================== 2. 搜索历史 ==================== */
+.qi-history-card {
+  margin-top: 22px;
+  padding: 18px 22px;
+}
+
+.qi-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.qi-history-head .qi-card-title {
+  margin-bottom: 0;
+  font-size: 16px;
+}
+
+.qi-history-clear {
+  font-size: 13px;
+  color: var(--qi-sub);
+  transition: color 0.3s ease;
+}
+
+.qi-history-clear:hover {
+  color: var(--qi-primary);
+}
+
+.qi-history-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.qi-history-item {
+  margin: 0 10px 10px 0;
+  padding: 5px 14px;
+  font-size: 13px;
+  color: var(--qi-text);
+  background: #f7f7f7;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.qi-history-item:hover {
+  color: var(--qi-primary);
+  background: var(--qi-primary-light);
+  border-color: #ffd9c7;
+}
+
+.qi-history-empty {
+  font-size: 13px;
+  color: #bbb;
+}
+
+/* ==================== 3. 结果区 ==================== */
+.qi-result-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 26px 0 16px;
+}
+
+.qi-result-title {
+  font-size: 20px;
+}
+
+.qi-result-title em {
+  font-style: normal;
+  color: var(--qi-primary);
+}
+
+.qi-result-count {
+  font-size: 13px;
+  color: var(--qi-sub);
+}
+
+.qi-search-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.qi-search-grid .qi-shop-card .qi-cover {
+  height: 150px;
+}
+
+.qi-search-badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 2px 9px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+}
+
+.qi-search-cost {
+  font-size: 13px;
+  color: var(--qi-sub);
+}
+
+.qi-search-cost strong {
+  margin-left: 2px;
+  color: var(--qi-primary);
+}
+
+.qi-search-info {
+  display: flex;
+  align-items: center;
+  margin-top: 7px;
+  font-size: 12px;
+  color: #999;
+}
+
+.qi-search-info span:first-child {
+  flex: 0 0 auto;
+  margin-right: 6px;
+  color: var(--qi-primary);
+}
+
+.qi-search-info span:last-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.qi-search-empty {
+  margin-top: 20px;
+  padding: 60px 20px;
+  text-align: center;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi-search-empty-img {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  opacity: 0.35;
+}
+
+.qi-search-empty-text {
+  font-size: 15px;
+  color: var(--qi-text);
+}
+
+.qi-search-empty-tip {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+.qi-search-empty-actions {
+  margin-top: 18px;
+}

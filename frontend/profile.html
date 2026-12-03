@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人中心 | 食刻 · 城市美食探索</title>
+  <link rel="stylesheet" href="css/qi_common.css" />
+  <link rel="stylesheet" href="css/qi_profile.css" />
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻个人中心，展示用户信息、我的收藏、我的评论、我的路线与设置，并提供管理端入口
+  -->
+</head>
+<body data-nav="profile">
+  <header id="qi-header"></header>
+
+  <main class="qi-main">
+    <div class="qi-container">
+      <nav class="qi-breadcrumb">
+        <a href="index.html">首页</a>
+        <span class="qi-breadcrumb-sep">/</span>
+        <span class="qi-breadcrumb-current">个人中心</span>
+      </nav>
+
+      <div class="qi-profile-layout">
+        <!-- 左侧个人信息 -->
+        <aside class="qi-profile-side">
+          <div class="qi-card qi-profile-user">
+            <div class="qi-profile-avatar" id="qi-profile-avatar">
+              <img src="images/icon-user.svg" alt="" />
+            </div>
+            <h1 class="qi-profile-name" id="qi-profile-name">加载中…</h1>
+            <p class="qi-profile-email" id="qi-profile-email">--</p>
+            <p class="qi-profile-joined" id="qi-profile-joined"></p>
+            <div class="qi-profile-stats">
+              <button type="button" class="qi-profile-stat" data-tab="favorites">
+                <strong id="qi-stat-favorites">0</strong><span>收藏</span>
+              </button>
+              <button type="button" class="qi-profile-stat" data-tab="comments">
+                <strong id="qi-stat-comments">0</strong><span>评论</span>
+              </button>
+              <button type="button" class="qi-profile-stat" data-tab="routes">
+                <strong id="qi-stat-routes">0</strong><span>路线</span>
+              </button>
+            </div>
+          </div>
+
+          <nav class="qi-card qi-profile-menu" id="qi-profile-menu">
+            <button type="button" class="qi-profile-menu-item qi-active" data-tab="favorites">我的收藏</button>
+            <button type="button" class="qi-profile-menu-item" data-tab="comments">我的评论</button>
+            <button type="button" class="qi-profile-menu-item" data-tab="routes">我的路线</button>
+            <button type="button" class="qi-profile-menu-item" data-tab="settings">账号设置</button>
+          </nav>
+
+          <!-- 管理端入口 -->
+          <div class="qi-profile-admin">
+            <p class="qi-profile-admin-title">管理端入口</p>
+            <p class="qi-profile-admin-desc">管理员账号登录后可进入后台，管理店铺、菜品、分类、用户与评论。</p>
+            <a class="qi-profile-admin-link" href="admin/index.html">进入管理端 →</a>
+          </div>
+        </aside>
+
+        <!-- 右侧内容 -->
+        <section class="qi-profile-main">
+          <div class="qi-profile-panel" id="qi-panel-favorites">
+            <div class="qi-profile-panel-head">
+              <h2 class="qi-profile-panel-title">我的收藏</h2>
+              <span class="qi-profile-panel-sub" id="qi-fav-count"></span>
+            </div>
+            <div class="qi-profile-shop-grid" id="qi-fav-list"></div>
+            <div id="qi-fav-page"></div>
+          </div>
+
+          <div class="qi-profile-panel qi-hidden" id="qi-panel-comments">
+            <div class="qi-profile-panel-head">
+              <h2 class="qi-profile-panel-title">我的评论</h2>
+              <span class="qi-profile-panel-sub" id="qi-comment-count"></span>
+            </div>
+            <div id="qi-comment-list"></div>
+            <div id="qi-comment-page"></div>
+          </div>
+
+          <div class="qi-profile-panel qi-hidden" id="qi-panel-routes">
+            <div class="qi-profile-panel-head">
+              <h2 class="qi-profile-panel-title">我的路线</h2>
+              <a class="qi-btn qi-btn-ghost qi-btn-sm" href="ai-route.html">生成新路线</a>
+            </div>
+            <div id="qi-route-list"></div>
+          </div>
+
+          <div class="qi-profile-panel qi-hidden" id="qi-panel-settings">
+            <div class="qi-profile-panel-head">
+              <h2 class="qi-profile-panel-title">账号设置</h2>
+            </div>
+            <div class="qi-card qi-settings-card">
+              <dl class="qi-settings-list">
+                <dt>用户名</dt><dd id="qi-settings-username">--</dd>
+                <dt>邮箱</dt><dd id="qi-settings-email">--</dd>
+                <dt>账号角色</dt><dd id="qi-settings-role">普通用户</dd>
+                <dt>注册时间</dt><dd id="qi-settings-joined">--</dd>
+              </dl>
+              <div class="qi-settings-actions">
+                <a class="qi-btn qi-btn-ghost" href="admin/index.html">进入管理端</a>
+                <button type="button" class="qi-btn" id="qi-settings-logout">退出登录</button>
+              </div>
+            </div>
+            <div class="qi-card qi-settings-tip">
+              <strong>小提示</strong>
+              <p>收藏、评论与路线都会保存到当前账号，换一台电脑登录后依然可以查看。</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="qi-footer"></footer>
+
+  <script src="js/qi_common.js"></script>
+  <script src="js/qi_profile.js"></script>
+</body>
+</html>

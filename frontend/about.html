@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻关于页，介绍项目定位、AI 路线算法、技术架构与常见问题
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>关于食刻 | 食刻 · 城市美食探索</title>
+  <link rel="stylesheet" href="css/qi_common.css" />
+  <link rel="stylesheet" href="css/qi_about.css" />
+</head>
+<body data-nav="about">
+  <header id="qi-header"></header>
+
+  <main class="qi-main">
+    <section class="qi-about-hero">
+      <div class="qi-container">
+        <p class="qi-about-hero-tag">关于我们</p>
+        <h1 class="qi-about-hero-title">食刻，把一座城的美食<br />安排得刚刚好</h1>
+        <p class="qi-about-hero-sub">食刻（shike-food）是一个面向 PC 端的城市美食探索与 AI 探店路线规划平台，目前收录成都、重庆两地的精选店铺，帮助你在有限的时间与预算里，吃得顺路、吃得明白。</p>
+        <div class="qi-about-hero-stats">
+          <div class="qi-about-stat"><strong id="qi-about-shops">--</strong><span>精选店铺</span></div>
+          <div class="qi-about-stat"><strong id="qi-about-dishes">--</strong><span>招牌菜品</span></div>
+          <div class="qi-about-stat"><strong>8</strong><span>美食分类</span></div>
+          <div class="qi-about-stat"><strong>AI</strong><span>路线解说</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="qi-container">
+      <section class="qi-section">
+        <h2 class="qi-section-title">我们解决什么问题</h2>
+        <p class="qi-section-sub">从「今天吃什么」到「怎么顺路吃」，一次讲清楚</p>
+        <div class="qi-about-grid">
+          <article class="qi-card qi-about-card">
+            <span class="qi-about-no">01</span>
+            <h3>选择太多，无从下手</h3>
+            <p>按分类、口味与评分筛选店铺，把选择范围收窄到你真正想吃的那一类。</p>
+          </article>
+          <article class="qi-card qi-about-card">
+            <span class="qi-about-no">02</span>
+            <h3>时间有限，来回折返</h3>
+            <p>按营业时间窗过滤候选店铺，再按地理位置排序，减少路上的无效奔波。</p>
+          </article>
+          <article class="qi-card qi-about-card">
+            <span class="qi-about-no">03</span>
+            <h3>预算不清，容易超支</h3>
+            <p>用预计人均消费控制总预算，路线生成时同步计算总消费与剩余预算。</p>
+          </article>
+          <article class="qi-card qi-about-card">
+            <span class="qi-about-no">04</span>
+            <h3>路线有了，缺少理由</h3>
+            <p>大模型根据算法结果撰写探店建议，说明每一站为什么值得去。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="qi-section">
+        <h2 class="qi-section-title">AI 路线是怎么生成的</h2>
+        <p class="qi-section-sub">算法负责事实，AI 负责表达</p>
+        <div class="qi-about-steps">
+          <div class="qi-about-step">
+            <span class="qi-about-step-no">STEP 1</span>
+            <h3>候选过滤</h3>
+            <p>按预算、可用时长、营业时间窗与口味标签，从全部店铺中筛出候选集合。</p>
+          </div>
+          <div class="qi-about-step">
+            <span class="qi-about-step-no">STEP 2</span>
+            <h3>评分排序</h3>
+            <p>综合评分、人均消费、口味匹配度与距离构造权重，用贪心最近邻排出初始顺序。</p>
+          </div>
+          <div class="qi-about-step">
+            <span class="qi-about-step-no">STEP 3</span>
+            <h3>2-opt 优化</h3>
+            <p>对初始路线做局部翻转，校验时间窗后保留总路程更短的方案。</p>
+          </div>
+          <div class="qi-about-step">
+            <span class="qi-about-step-no">STEP 4</span>
+            <h3>AI 解说</h3>
+            <p>把算法输出的站点、时间与消费交给大模型，生成自然语言的探店建议。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="qi-section qi-about-tech">
+        <div class="qi-about-tech-text">
+          <h2 class="qi-section-title">技术架构</h2>
+          <p class="qi-section-sub">原生前端 + Node.js + MySQL</p>
+          <ul class="qi-about-tech-list">
+            <li><strong>前端</strong>原生 HTML / CSS / JavaScript，PC 定宽 1200px，无第三方框架与 CDN</li>
+            <li><strong>可视化</strong>Canvas 绘制首屏背景与探店路线图，ECharts 用于后台统计图表</li>
+            <li><strong>后端</strong>Node.js + Express，RESTful + MVC，统一响应 { code, msg, data }</li>
+            <li><strong>数据库</strong>MySQL 7 张业务表，覆盖用户、分类、店铺、菜品、收藏、评论与路线</li>
+            <li><strong>AI</strong>路线算法结果交给大模型生成建议，接口异常时自动降级为模板解说</li>
+          </ul>
+        </div>
+        <div class="qi-about-tech-card qi-card">
+          <h3 class="qi-card-title">项目信息</h3>
+          <dl class="qi-about-meta">
+            <dt>项目名称</dt><dd>食刻 shike-food</dd>
+            <dt>项目类型</dt><dd>高级网页设计 I 三级项目</dd>
+            <dt>作者</dt><dd>齐英伊</dd>
+            <dt>学号</dt><dd>24001010829</dd>
+            <dt>完成时间</dt><dd>2026-12</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="qi-section">
+        <h2 class="qi-section-title">常见问题</h2>
+        <div class="qi-about-faq" id="qi-about-faq">
+          <div class="qi-faq-item">
+            <button type="button" class="qi-faq-q">使用 AI 探店需要登录吗？<span class="qi-faq-arrow">+</span></button>
+            <div class="qi-faq-a">需要。登录后生成的路线会保存到个人中心「我的路线」，方便随时回看。</div>
+          </div>
+          <div class="qi-faq-item">
+            <button type="button" class="qi-faq-q">没有合适的路线怎么办？<span class="qi-faq-arrow">+</span></button>
+            <div class="qi-faq-a">可以适当提高预算、延长可用时长，或减少口味限制，算法会重新筛选候选店铺。</div>
+          </div>
+          <div class="qi-faq-item">
+            <button type="button" class="qi-faq-q">店铺数据是真实的吗？<span class="qi-faq-arrow">+</span></button>
+            <div class="qi-faq-a">店铺、菜品与评论均为课程项目测试数据，仅用于功能演示，不代表真实商户。</div>
+          </div>
+          <div class="qi-faq-item">
+            <button type="button" class="qi-faq-q">如何进入后台管理端？<span class="qi-faq-arrow">+</span></button>
+            <div class="qi-faq-a">登录后进入「我的」页面，在页面右侧的管理入口点击「进入管理端」即可。</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="qi-footer"></footer>
+
+  <script src="js/qi_common.js"></script>
+  <script src="js/qi_about.js"></script>
+</body>
+</html>

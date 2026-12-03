@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 | 食刻 shike-food</title>
+  <link rel="stylesheet" href="css/qi_common.css" />
+  <link rel="stylesheet" href="css/qi_login.css" />
+</head>
+<!--
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<body data-nav="">
+  <header id="qi-header"></header>
+
+  <main class="qi-main qi-login-main">
+    <div class="qi-container">
+      <div class="qi-login-card qi-fade-up">
+        <!-- 左侧品牌图 -->
+        <aside class="qi-login-brand" aria-hidden="true">
+          <div class="qi-login-brand-mask"></div>
+          <div class="qi-login-brand-content">
+            <div class="qi-login-brand-logo">食刻<small>shike-food</small></div>
+            <h1 class="qi-login-brand-title">每一次探店，<br />都刚刚好</h1>
+            <p class="qi-login-brand-desc">成都 · 重庆 双城美食地图，AI 帮你把时间、预算与口味安排明白。</p>
+            <ul class="qi-login-brand-list">
+              <li><span class="qi-login-brand-dot"></span>AI 探店路线，一键生成</li>
+              <li><span class="qi-login-brand-dot"></span>真实评分与人均消费参考</li>
+              <li><span class="qi-login-brand-dot"></span>收藏店铺，记录每一次好吃</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- 右侧登录表单 -->
+        <section class="qi-login-form-panel">
+          <div class="qi-login-head">
+            <h2 class="qi-login-title">欢迎回来</h2>
+            <p class="qi-login-sub">登录后即可收藏店铺、发表评论、生成专属探店路线</p>
+          </div>
+
+          <p class="qi-form-alert qi-hidden" id="qi-login-form-error"></p>
+
+          <form class="qi-form qi-login-form" id="qi-login-form" novalidate>
+            <div class="qi-form-item">
+              <label for="qi-login-username">用户名</label>
+              <input type="text" id="qi-login-username" name="username" maxlength="20" autocomplete="username" placeholder="4~20 位字母、数字或下划线" />
+              <p class="qi-form-error qi-hidden" id="qi-login-username-error"></p>
+            </div>
+
+            <div class="qi-form-item">
+              <label for="qi-login-password">密码</label>
+              <input type="password" id="qi-login-password" name="password" maxlength="32" autocomplete="current-password" placeholder="请输入密码（不少于 6 位）" />
+              <p class="qi-form-error qi-hidden" id="qi-login-password-error"></p>
+            </div>
+
+            <div class="qi-form-item">
+              <label for="qi-login-captcha">图形验证码</label>
+              <div class="qi-captcha-row">
+                <input type="text" id="qi-login-captcha" name="captcha" maxlength="4" autocomplete="off" placeholder="请输入 4 位数字" />
+                <canvas class="qi-captcha-canvas" id="qi-login-captcha-canvas" width="120" height="42" title="点击刷新验证码"></canvas>
+                <span class="qi-captcha-refresh" id="qi-login-captcha-refresh">看不清？换一张</span>
+              </div>
+              <p class="qi-form-error qi-hidden" id="qi-login-captcha-error"></p>
+            </div>
+
+            <p class="qi-form-error qi-hidden" id="qi-login-error"></p>
+
+            <button type="submit" class="qi-btn qi-btn-primary qi-btn-block qi-login-submit" id="qi-login-submit">登 录</button>
+          </form>
+
+          <div class="qi-login-extra">
+            <span>还没有账号？<a class="qi-link" href="register.html">立即注册</a></span>
+            <a class="qi-link qi-link-sub" href="admin/login.html">管理员登录</a>
+          </div>
+
+          <div class="qi-login-demo">
+            <strong>测试账号</strong>
+            <span>foodie_lin / 123456</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="qi-footer"></footer>
+
+  <script src="js/qi_common.js"></script>
+  <script src="js/qi_login.js"></script>
+</body>
+</html>

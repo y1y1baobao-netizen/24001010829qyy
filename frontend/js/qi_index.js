@@ -1,131 +1,305 @@
 /*
- * 姓名：齐英伊 | 学号：24001010829
- * 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
- */
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻首页脚本，负责轮播、分类入口、推荐店铺、热门榜单与首屏 canvas 粒子背景
+*/
 
 (function () {
   'use strict';
 
-  var qi_canvas = document.getElementById('qi_bg_canvas');
-  var qi_ctx = qi_canvas.getContext('2d');
-  var qi_width = 0;
-  var qi_height = 0;
-  var qi_particles = [];
-  var qi_pointer = { x: -9999, y: -9999 };
-  var QI_LINK_DIST = 130;
-  var QI_POINTER_DIST = 170;
+  var qiBannerIndex = 0;
+  var qiBannerTimer = null;
+  var qiBannerCount = 0;
+  var qiSliderEl = null;
+  var qiDotsEl = null;
+  var qiAllShops = [];
+  var qiCategories = [];
 
-  // 根据视口尺寸重建画布与粒子
-  function qi_resize() {
-    var qi_ratio = window.devicePixelRatio || 1;
-    qi_width = window.innerWidth;
-    qi_height = window.innerHeight;
-    qi_canvas.width = Math.floor(qi_width * qi_ratio);
-    qi_canvas.height = Math.floor(qi_height * qi_ratio);
-    qi_canvas.style.width = qi_width + 'px';
-    qi_canvas.style.height = qi_height + 'px';
-    qi_ctx.setTransform(qi_ratio, 0, 0, qi_ratio, 0, 0);
-    qi_create_particles();
-  }
-
-  // 生成粒子
-  function qi_create_particles() {
-    var qi_total = Math.min(110, Math.max(36, Math.round((qi_width * qi_height) / 16000)));
-    qi_particles = [];
-    for (var qi_i = 0; qi_i < qi_total; qi_i++) {
-      qi_particles.push({
-        x: Math.random() * qi_width,
-        y: Math.random() * qi_height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        r: Math.random() * 1.6 + 0.9
-      });
+  /* ==================== 轮播 ==================== */
+  function qiShowSlide(index) {
+    if (!qiBannerCount) return;
+    qiBannerIndex = (index + qiBannerCount) % qiBannerCount;
+    var slides = document.querySelectorAll('#qi-banner-track .qi-banner-slide');
+    var dots = document.querySelectorAll('#qi-banner-dots .qi-banner-dot');
+    for (var i = 0; i < slides.length; i++) {
+      slides[i].classList.toggle('qi-active', i === qiBannerIndex);
+    }
+    for (var k = 0; k < dots.length; k++) {
+      dots[k].classList.toggle('qi-active', k === qiBannerIndex);
     }
   }
 
-  // 绘制一帧背景动画
-  function qi_render() {
-    qi_ctx.clearRect(0, 0, qi_width, qi_height);
+  function qiStartBannerTimer() {
+    if (qiBannerTimer) clearInterval(qiBannerTimer);
+    qiBannerTimer = setInterval(function () {
+      qiShowSlide(qiBannerIndex + 1);
+    }, 4500);
+  }
 
-    // 粒子位移并循环边界
-    for (var qi_i = 0; qi_i < qi_particles.length; qi_i++) {
-      var qi_p = qi_particles[qi_i];
-      qi_p.x += qi_p.vx;
-      qi_p.y += qi_p.vy;
-      if (qi_p.x < -20) {
-        qi_p.x = qi_width + 20;
-      } else if (qi_p.x > qi_width + 20) {
-        qi_p.x = -20;
+  function qiInitBanner() {
+    qiSliderEl = document.getElementById('qi-banner');
+    qiDotsEl = document.getElementById('qi-banner-dots');
+    if (!qiSliderEl) return;
+    qiBannerCount = document.querySelectorAll('#qi-banner-track .qi-banner-slide').length;
+
+    var prevBtn = document.getElementById('qi-banner-prev');
+    var nextBtn = document.getElementById('qi-banner-next');
+    if (prevBtn) {
+      prevBtn.onclick = function () {
+        qiShowSlide(qiBannerIndex - 1);
+        qiStartBannerTimer();
+      };
+    }
+    if (nextBtn) {
+      nextBtn.onclick = function () {
+        qiShowSlide(qiBannerIndex + 1);
+        qiStartBannerTimer();
+      };
+    }
+    if (qiDotsEl) {
+      qiDotsEl.onclick = function (e) {
+        var dot = e.target.closest('.qi-banner-dot');
+        if (!dot) return;
+        qiShowSlide(Number(dot.getAttribute('data-index')) || 0);
+        qiStartBannerTimer();
+      };
+    }
+    qiSliderEl.onmouseenter = function () {
+      if (qiBannerTimer) clearInterval(qiBannerTimer);
+    };
+    qiSliderEl.onmouseleave = qiStartBannerTimer;
+
+    qiShowSlide(0);
+    qiStartBannerTimer();
+  }
+
+  /* ==================== 首屏搜索 ==================== */
+  function qiInitSearch() {
+    var form = document.getElementById('qi-hero-search');
+    if (!form) return;
+    form.onsubmit = function (e) {
+      e.preventDefault();
+      var input = document.getElementById('qi-hero-kw');
+      var kw = input ? input.value.trim() : '';
+      if (!kw) {
+        qiToast('请输入要搜索的店铺或口味', 'info');
+        if (input) input.focus();
+        return;
       }
-      if (qi_p.y < -20) {
-        qi_p.y = qi_height + 20;
-      } else if (qi_p.y > qi_height + 20) {
-        qi_p.y = -20;
+      location.href = 'search.html?kw=' + encodeURIComponent(kw);
+    };
+  }
+
+  /* ==================== 数据渲染 ==================== */
+  function qiCategoryCount(categoryId) {
+    var count = 0;
+    for (var i = 0; i < qiAllShops.length; i++) {
+      if (String(qiAllShops[i].category_id) === String(categoryId)) count++;
+    }
+    return count;
+  }
+
+  function qiRenderCategories() {
+    var host = document.getElementById('qi-cat-grid');
+    if (!host) return;
+    if (!qiCategories.length) {
+      host.innerHTML = '<div class="qi-empty"><p class="qi-empty-text">分类加载失败</p></div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < qiCategories.length; i++) {
+      var c = qiCategories[i];
+      html += '<a class="qi-cat-card" href="shop-list.html?categoryId=' + encodeURIComponent(c.id) + '">' +
+        '<span class="qi-cat-badge">' + qiEscapeHtml(String(c.name).slice(0, 1)) + '</span>' +
+        '<span class="qi-cat-name">' + qiEscapeHtml(c.name) + '</span>' +
+        '<span class="qi-cat-count">' + qiCategoryCount(c.id) + ' 家精选</span>' +
+        '</a>';
+    }
+    host.innerHTML = html;
+  }
+
+  function qiShopCardHtml(shop) {
+    var tags = String(shop.tags || '').split(',').filter(function (t) {
+      return t !== '';
+    }).slice(0, 2);
+    var tagHtml = '';
+    for (var i = 0; i < tags.length; i++) {
+      tagHtml += '<span class="qi-tag">' + qiEscapeHtml(tags[i]) + '</span>';
+    }
+    return '<a class="qi-shop-card" href="shop-detail.html?id=' + encodeURIComponent(shop.id) + '">' +
+      '<div class="qi-cover">' +
+      '<img src="' + qiEscapeHtml(shop.cover || 'images/placeholder.jpg') + '" alt="' + qiEscapeHtml(shop.name) + '" onerror="qiImgFallback(this)" />' +
+      '<span class="qi-shop-card-badge">' + qiEscapeHtml(shop.category_name || '美食') + '</span>' +
+      (Number(shop.rating) >= 4.5 ? '<span class="qi-shop-card-rank">高分推荐</span>' : '') +
+      '</div>' +
+      '<div class="qi-shop-card-body">' +
+      '<h3 class="qi-shop-card-name">' + qiEscapeHtml(shop.name) + '</h3>' +
+      '<p class="qi-shop-card-summary">' + qiEscapeHtml(shop.summary || '') + '</p>' +
+      '<div class="qi-shop-card-meta">' +
+      '<span class="qi-shop-card-stars">' + qiRenderStars(shop.rating) + '</span>' +
+      '<span class="qi-shop-card-cost">人均<strong>¥' + qiFormatMoney(shop.avg_cost) + '</strong></span>' +
+      '</div>' +
+      '<div class="qi-shop-card-tags">' + tagHtml + '</div>' +
+      '<div class="qi-shop-info">' +
+      '<span class="qi-shop-info-icon">◎</span>' +
+      '<span class="qi-shop-info-text">' + qiEscapeHtml(shop.address || '') + '</span>' +
+      '</div>' +
+      '</div>' +
+      '</a>';
+  }
+
+  function qiRenderRecommend() {
+    var host = document.getElementById('qi-home-grid');
+    if (!host) return;
+    if (!qiAllShops.length) {
+      host.innerHTML = '<div class="qi-empty"><p class="qi-empty-text">暂无推荐店铺</p></div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < Math.min(6, qiAllShops.length); i++) {
+      html += qiShopCardHtml(qiAllShops[i]);
+    }
+    host.innerHTML = html;
+  }
+
+  function qiRenderRank() {
+    var host = document.getElementById('qi-rank-list');
+    if (!host) return;
+    if (!qiAllShops.length) {
+      host.innerHTML = '<li class="qi-empty"><p class="qi-empty-text">暂无榜单数据</p></li>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < Math.min(5, qiAllShops.length); i++) {
+      var s = qiAllShops[i];
+      html += '<li class="qi-rank-item">' +
+        '<span class="qi-rank-no">' + (i + 1) + '</span>' +
+        '<a class="qi-rank-body" href="shop-detail.html?id=' + encodeURIComponent(s.id) + '">' +
+        '<p class="qi-rank-name">' + qiEscapeHtml(s.name) + '</p>' +
+        '<p class="qi-rank-meta">' + qiEscapeHtml(s.category_name || '美食') +
+        ' · ' + Number(s.rating).toFixed(1) + ' 分 · 人均 ¥' + qiFormatMoney(s.avg_cost) + '</p>' +
+        '</a>' +
+        '</li>';
+    }
+    host.innerHTML = html;
+  }
+
+  function qiLoadData() {
+    var grid = document.getElementById('qi-home-grid');
+    if (grid) {
+      var skeleton = '';
+      for (var i = 0; i < 6; i++) skeleton += '<div class="qi-loading qi-home-skeleton"></div>';
+      grid.innerHTML = skeleton;
+    }
+
+    Promise.all([
+      qiApi('/categories'),
+      qiApi('/shops?page=1&size=100&sort=rating')
+    ]).then(function (results) {
+      var catRes = results[0];
+      var shopRes = results[1];
+
+      qiCategories = (catRes && catRes.code === 0 && catRes.data) ? catRes.data : [];
+      if (!qiCategories.length) console.error('[首页] 分类加载失败', catRes);
+
+      if (shopRes && shopRes.code === 0 && shopRes.data) {
+        qiAllShops = shopRes.data.list || [];
+      } else {
+        console.error('[首页] 店铺加载失败', shopRes);
+        qiToast((shopRes && shopRes.msg) || '店铺加载失败', 'error');
+      }
+
+      qiRenderCategories();
+      qiRenderRecommend();
+      qiRenderRank();
+    });
+  }
+
+  /* ==================== 首屏 canvas 粒子 ==================== */
+  function qiInitCanvas() {
+    var canvas = document.getElementById('qi-hero-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var width = 0;
+    var height = 0;
+    var particles = [];
+    var raf = window.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
+
+    function resize() {
+      var ratio = window.devicePixelRatio || 1;
+      var rect = canvas.parentNode.getBoundingClientRect();
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.floor(width * ratio);
+      canvas.height = Math.floor(height * ratio);
+      canvas.style.width = width + 'px';
+      canvas.style.height = height + 'px';
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      createParticles();
+    }
+
+    function createParticles() {
+      var total = Math.max(24, Math.round(width / 26));
+      particles = [];
+      for (var i = 0; i < total; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 2 + 1
+        });
       }
     }
 
-    // 粒子之间的连线
-    for (var qi_i2 = 0; qi_i2 < qi_particles.length; qi_i2++) {
-      for (var qi_j = qi_i2 + 1; qi_j < qi_particles.length; qi_j++) {
-        var qi_a = qi_particles[qi_i2];
-        var qi_b = qi_particles[qi_j];
-        var qi_dx = qi_a.x - qi_b.x;
-        var qi_dy = qi_a.y - qi_b.y;
-        var qi_dist = Math.sqrt(qi_dx * qi_dx + qi_dy * qi_dy);
-        if (qi_dist < QI_LINK_DIST) {
-          qi_ctx.beginPath();
-          qi_ctx.strokeStyle = 'rgba(111, 140, 255, ' + (0.22 * (1 - qi_dist / QI_LINK_DIST)).toFixed(3) + ')';
-          qi_ctx.lineWidth = 1;
-          qi_ctx.moveTo(qi_a.x, qi_a.y);
-          qi_ctx.lineTo(qi_b.x, qi_b.y);
-          qi_ctx.stroke();
+    function render() {
+      ctx.clearRect(0, 0, width, height);
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0 || p.x > width) p.vx = -p.vx;
+        if (p.y < 0 || p.y > height) p.vy = -p.vy;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 130, 70, 0.35)';
+        ctx.fill();
+
+        for (var j = i + 1; j < particles.length; j++) {
+          var q = particles[j];
+          var dx = p.x - q.x;
+          var dy = p.y - q.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = 'rgba(255, 120, 60, ' + (0.12 * (1 - dist / 130)).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
         }
       }
+      raf(render);
     }
 
-    // 鼠标与粒子的连线
-    for (var qi_k = 0; qi_k < qi_particles.length; qi_k++) {
-      var qi_c = qi_particles[qi_k];
-      var qi_mdx = qi_c.x - qi_pointer.x;
-      var qi_mdy = qi_c.y - qi_pointer.y;
-      var qi_mdist = Math.sqrt(qi_mdx * qi_mdx + qi_mdy * qi_mdy);
-      if (qi_mdist < QI_POINTER_DIST) {
-        qi_ctx.beginPath();
-        qi_ctx.strokeStyle = 'rgba(76, 225, 194, ' + (0.32 * (1 - qi_mdist / QI_POINTER_DIST)).toFixed(3) + ')';
-        qi_ctx.lineWidth = 1;
-        qi_ctx.moveTo(qi_c.x, qi_c.y);
-        qi_ctx.lineTo(qi_pointer.x, qi_pointer.y);
-        qi_ctx.stroke();
-      }
-    }
-
-    // 绘制粒子
-    for (var qi_m = 0; qi_m < qi_particles.length; qi_m++) {
-      var qi_dot = qi_particles[qi_m];
-      qi_ctx.beginPath();
-      qi_ctx.fillStyle = 'rgba(76, 225, 194, 0.78)';
-      qi_ctx.shadowColor = 'rgba(76, 225, 194, 0.65)';
-      qi_ctx.shadowBlur = 6;
-      qi_ctx.arc(qi_dot.x, qi_dot.y, qi_dot.r, 0, Math.PI * 2);
-      qi_ctx.fill();
-      qi_ctx.shadowBlur = 0;
-    }
-
-    window.requestAnimationFrame(qi_render);
+    resize();
+    window.addEventListener('resize', resize);
+    render();
   }
 
-  window.addEventListener('resize', qi_resize);
+  /* ==================== 初始化 ==================== */
+  function qiInit() {
+    qiInitBanner();
+    qiInitSearch();
+    qiInitCanvas();
+    qiLoadData();
+  }
 
-  window.addEventListener('mousemove', function (qi_event) {
-    qi_pointer.x = qi_event.clientX;
-    qi_pointer.y = qi_event.clientY;
-  });
-
-  window.addEventListener('mouseout', function () {
-    qi_pointer.x = -9999;
-    qi_pointer.y = -9999;
-  });
-
-  qi_resize();
-  qi_render();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', qiInit);
+  } else {
+    qiInit();
+  }
 })();
