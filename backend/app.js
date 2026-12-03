@@ -21,6 +21,18 @@ qi_app.use(express.urlencoded({ extended: true }));
 // 托管前端静态资源
 qi_app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
+// 数据库相关接口
+qi_app.use('/api/db', require('./routes/qi_database_route'));
+
+// 后台管理接口（/api/admin）
+qi_app.use('/api/admin', require('./routes/qi_admin_route'));
+
+// 前台业务接口（分类、店铺、菜品、评论、用户、收藏）
+qi_app.use('/api', require('./routes/qi_front_route'));
+
+// AI 路线规划与我的路线
+qi_app.use('/api', require('./routes/qi_ai_route'));
+
 // 统一 JSON 响应格式：{ code: 0, msg: '提示信息', data: {...} }，code=0 表示成功
 qi_app.use('/api', (qi_req, qi_res, qi_next) => {
   qi_res.status(404).json({ code: 404, msg: '接口不存在', data: null });
