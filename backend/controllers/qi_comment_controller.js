@@ -1,8 +1,8 @@
 /*
- * 姓名：齐英伊 | 学号：24001010829
- * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 说明：评论列表、发表评论、删除评论控制器
- */
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+说明：评论列表、发表评论、删除评论控制器——2026-12-07 新增首页 feed 与单帖详情接口
+*/
 
 const { qiOk, qiFail } = require('../utils/qi_response');
 const { qiPageParams } = require('../utils/qi_paging');
@@ -13,6 +13,22 @@ function qiParseId(qi_value) {
   if (!/^\d+$/.test(String(qi_value))) return null;
   const qi_id = parseInt(qi_value, 10);
   return qi_id > 0 ? qi_id : null;
+}
+
+// GET /api/feed?size=10  首页热门帖子（按 like_count DESC）
+async function qiGetFeed(qi_req, qi_res) {
+  const qi_size = Number(qi_req.query.size) || 10;
+  const qi_list = await qi_comment_model.qiFeedList(qi_size);
+  return qiOk(qi_res, { total: qi_list.length, list: qi_list });
+}
+
+// GET /api/feed/:id  单帖详情
+async function qiGetFeedDetail(qi_req, qi_res) {
+  const qi_id = qiParseId(qi_req.params.id);
+  if (!qi_id) return qiFail(qi_res, 404, '帖子不存在');
+  const qi_post = await qi_comment_model.qiFeedDetail(qi_id);
+  if (!qi_post) return qiFail(qi_res, 404, '帖子不存在');
+  return qiOk(qi_res, qi_post);
 }
 
 // GET /api/shops/:id/comments?page=1&size=10
@@ -79,4 +95,4 @@ async function qiDeleteComment(qi_req, qi_res) {
   return qiOk(qi_res, { id: qi_id }, '删除成功');
 }
 
-module.exports = { qiGetShopComments, qiCreateShopComment, qiDeleteComment };
+module.exports = { qiGetFeed, qiGetFeedDetail, qiGetShopComments, qiCreateShopComment, qiDeleteComment };

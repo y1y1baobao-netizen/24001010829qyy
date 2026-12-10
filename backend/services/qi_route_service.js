@@ -62,14 +62,28 @@ function qiInWindow(qi_shop, qi_arrive, qi_leave) {
   return qi_in_same_day || qi_in_next_day;
 }
 
-// 店铺标签与口味偏好交集
+// 店铺标签与口味/类型偏好交集
+// 匹配顺序：tags 精确包含 → category_name 包含（兜底）
 function qiTasteMatch(qi_shop, qi_taste_tags) {
   if (!qi_taste_tags.length) return { matched: [], ratio: 1 };
   const qi_shop_tags = String(qi_shop.tags || '')
     .split(',')
     .map((qi_tag) => qi_tag.trim())
     .filter(Boolean);
-  const qi_matched = qi_taste_tags.filter((qi_tag) => qi_shop_tags.includes(qi_tag));
+  const qi_category_name = String(qi_shop.category_name || '').trim();
+
+  const qi_matched = qi_taste_tags.filter((qi_tag) => {
+    // 1. tags 精确匹配
+    if (qi_shop_tags.includes(qi_tag)) return true;
+    // 2. category_name 包含兜底（如用户选"电影"，店铺分类"猫眼电影"命中；选"足疗"，分类"按摩/足疗"命中）
+    if (qi_category_name && qi_category_name.indexOf(qi_tag) > -1) return true;
+    // 3. 反向兜底：标签包含分类（如用户选"按摩"，店铺 tags "按摩,足道,推拿" 已覆盖；此处用于选"足道"命中 tags 已覆盖的情况）
+    for (const qi_st of qi_shop_tags) {
+      if (qi_st.indexOf(qi_tag) > -1) return true;
+    }
+    return false;
+  });
+
   return { matched: qi_matched, ratio: qi_matched.length / qi_taste_tags.length };
 }
 
@@ -181,7 +195,12 @@ async function qiPlanRoute(qi_params = {}) {
 
   let qi_shops = Array.isArray(qi_params.shops) ? qi_params.shops : null;
   if (!qi_shops) {
-    qi_shops = await qiQuery('SELECT * FROM qi_shop WHERE status = 1');
+    qi_shops = await qiQuery(
+      `SELECT s.*, c.name AS category_name
+         FROM qi_shop s
+         LEFT JOIN qi_category c ON c.id = s.category_id
+         WHERE s.status = 1`
+    );
   }
 
   // 候选过滤：预算、口味交集

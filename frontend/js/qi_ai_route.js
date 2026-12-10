@@ -52,25 +52,27 @@
   }
 
   function qiBindTastes() {
-    var host = document.getElementById('qi-ai-tastes');
-    if (!host) return;
-    host.onclick = function (e) {
-      var btn = e.target.closest('.qi-ai-chip');
-      if (!btn) return;
-      var taste = btn.getAttribute('data-taste');
-      var index = qiState.tasteTags.indexOf(taste);
-      if (index > -1) {
-        qiState.tasteTags.splice(index, 1);
-        btn.classList.remove('qi-active');
-        return;
-      }
-      if (qiState.tasteTags.length >= QI_MAX_TASTE) {
-        qiToast('最多选择 ' + QI_MAX_TASTE + ' 种口味', 'info');
-        return;
-      }
-      qiState.tasteTags.push(taste);
-      btn.classList.add('qi-active');
-    };
+    var hosts = document.querySelectorAll('.qi-ai-chips');
+    if (!hosts || !hosts.length) return;
+    for (var hi = 0; hi < hosts.length; hi++) {
+      hosts[hi].onclick = function (e) {
+        var btn = e.target.closest('.qi-ai-chip');
+        if (!btn) return;
+        var taste = btn.getAttribute('data-taste');
+        var index = qiState.tasteTags.indexOf(taste);
+        if (index > -1) {
+          qiState.tasteTags.splice(index, 1);
+          btn.classList.remove('qi-active');
+          return;
+        }
+        if (qiState.tasteTags.length >= QI_MAX_TASTE) {
+          qiToast('最多选择 ' + QI_MAX_TASTE + ' 种偏好', 'info');
+          return;
+        }
+        qiState.tasteTags.push(taste);
+        btn.classList.add('qi-active');
+      };
+    }
   }
 
   /* ==================== 渲染 ==================== */

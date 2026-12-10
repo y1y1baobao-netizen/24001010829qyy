@@ -61,9 +61,15 @@ async function qiRouteDetail(qi_user_id, qi_id) {
   return qi_rows[0] || null;
 }
 
-// 参与规划的上架店铺
+// 参与规划的上架店铺（带 category_name，用于口味/类型兜底匹配）
 async function qiRouteActiveShops() {
-  return qiQuery('SELECT * FROM qi_shop WHERE status = 1 ORDER BY id ASC');
+  return qiQuery(
+    `SELECT s.*, c.name AS category_name
+       FROM qi_shop s
+       LEFT JOIN qi_category c ON c.id = s.category_id
+       WHERE s.status = 1
+       ORDER BY s.id ASC`
+  );
 }
 
 // 路线各站可推荐菜品（招牌菜）

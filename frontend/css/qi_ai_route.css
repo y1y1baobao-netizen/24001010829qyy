@@ -210,6 +210,14 @@
   background: #fff;
 }
 
+.qi-ai-chip-group-title {
+  margin: 14px 0 6px;
+  color: #999;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
 .qi-ai-chips {
   display: flex;
   flex-wrap: wrap;

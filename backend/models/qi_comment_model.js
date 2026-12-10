@@ -1,8 +1,8 @@
 /*
- * 姓名：齐英伊 | 学号：24001010829
- * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
- * 说明：评论相关数据访问
- */
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+说明：评论相关数据访问——2026-12-07 新增 feed 列表、单帖详情，用于首页大众点评风格 feed 与帖子详情页
+*/
 
 const { qiQuery } = require('../db');
 
@@ -31,6 +31,44 @@ async function qiCommentDetail(qi_id) {
             u.username, u.avatar
        FROM qi_comment c LEFT JOIN qi_user u ON u.id = c.user_id
        WHERE c.id = ? LIMIT 1`,
+    [qi_id]
+  );
+  return qi_rows[0] || null;
+}
+
+// 首页 feed：热门帖子（按 like_count DESC），联店铺/用户
+async function qiFeedList(qi_limit) {
+  qi_limit = Math.max(1, Math.min(Number(qi_limit) || 10, 20));
+  return qiQuery(
+    `SELECT c.id, c.content, c.rating, c.like_count, c.created_at,
+            u.id AS user_id, u.username, u.avatar,
+            s.id AS shop_id, s.name AS shop_name, s.cover AS shop_cover,
+            s.category_id, s.avg_cost, s.rating AS shop_rating,
+            cat.name AS category_name
+       FROM qi_comment c
+       LEFT JOIN qi_user u ON u.id = c.user_id
+       LEFT JOIN qi_shop s ON s.id = c.shop_id
+       LEFT JOIN qi_category cat ON cat.id = s.category_id
+      WHERE c.status = 1 AND c.content IS NOT NULL AND CHAR_LENGTH(c.content) >= 4
+      ORDER BY c.like_count DESC, c.created_at DESC
+      LIMIT ?`,
+    [qi_limit]
+  );
+}
+
+// feed 单帖详情（与 qiCommentDetail 类似，多带店铺封面/名称方便详情页跳转）
+async function qiFeedDetail(qi_id) {
+  const qi_rows = await qiQuery(
+    `SELECT c.id, c.content, c.rating, c.like_count, c.created_at, c.shop_id, c.user_id,
+            u.username, u.avatar,
+            s.name AS shop_name, s.cover AS shop_cover, s.address, s.avg_cost, s.rating AS shop_rating,
+            cat.name AS category_name
+       FROM qi_comment c
+       LEFT JOIN qi_user u ON u.id = c.user_id
+       LEFT JOIN qi_shop s ON s.id = c.shop_id
+       LEFT JOIN qi_category cat ON cat.id = s.category_id
+      WHERE c.id = ? AND c.status = 1
+      LIMIT 1`,
     [qi_id]
   );
   return qi_rows[0] || null;
@@ -67,5 +105,7 @@ module.exports = {
   qiCommentDetail,
   qiCommentDelete,
   qiCommentListByUser,
-  qiCommentCountByUser
+  qiCommentCountByUser,
+  qiFeedList,
+  qiFeedDetail
 };

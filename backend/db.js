@@ -17,6 +17,8 @@ const qi_pool = mysql.createPool({
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'qi_shike_food',
   charset: 'utf8mb4',
+  // MySQL 8 默认使用 caching_sha2_password 认证，需允许获取服务端公钥才能连接
+  allowPublicKeyRetrieval: true,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,

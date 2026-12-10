@@ -402,3 +402,47 @@ kw=火锅&page=1&size=8
 
 - 说明：个人中心“我的评论”分页列表，需登录
 - 修改时间：2026-12-03 18:00:00
+
+## GET /api/feed
+
+- 接口路径：`/api/feed`
+- HTTP 方法：GET
+- 请求参数（query）：`size`（可选，默认 10，返回帖子条数）
+- 响应格式：
+
+```json
+{"code":0,"msg":"ok","data":{"total":20,"list":[{"id":5,"content":"寿星看这里 大连5家自助免单汇总...","rating":4.2,"like_count":215,"created_at":"2026-12-07T07:56:29.000Z","user_id":5,"username":"mao_duoduo","avatar":"images/avatar-5.jpg","shop_id":23,"shop_name":"美团外卖·品质工作餐","shop_cover":"images/cat-takeout1.jpg","category_id":7,"category_name":"美团外卖","avg_cost":28,"shop_rating":4.2}]}}
+```
+
+## GET /api/feed/:id
+
+- 接口路径：`/api/feed/:id`
+- HTTP 方法：GET
+- 请求参数（path）：`id` 帖子 ID（整型）
+- 响应格式：
+
+```json
+{"code":0,"msg":"ok","data":{"id":1,"content":"大连仙品！！！！...","rating":5,"like_count":102,"created_at":"2026-12-07T06:03:29.000Z","shop_id":1,"user_id":1,"username":"admin","avatar":"images/avatar-1.jpg","shop_name":"蜀九香老火锅","shop_cover":"images/shop-1.jpg","address":"成都市武侯区玉林西路 36 号","avg_cost":128,"shop_rating":4.8,"category_name":"美食"}}
+```
+
+
+## POST /api/ai/route（改造：支持 10 大分类混合规划）
+
+- 接口路径：`/api/ai/route`
+- HTTP 方法：POST
+- 请求体：`{ startX, startY, totalMinutes, budget, startTime, tasteTags: string[] }`
+- tasteTags 支持十一大类（美食/景点/酒店/休闲/电影/丽人/外卖/KTV/健身/足疗）+ 美食细项（火锅/川菜/咖啡/甜品/日料/烧烤/面食/粤菜等）
+- tasteTags 匹配逻辑：先按 shop.tags 精确匹配，再按 category_name 包含兜底（如 "电影" 匹配 "猫眼电影"）
+- 不选 tasteTags 时全部店铺（30 家）进入候选池，可跨类型混合规划
+- 店铺数据 LEFT JOIN qi_category 获取 category_name（原 qiRouteActiveShops 仅查 qi_shop）
+
+## 影响文件清单（2026-12-07 改造）
+
+| 文件 | 改动 |
+|------|------|
+| backend/models/qi_route_model.js | qiRouteActiveShops 加 LEFT JOIN 返回 category_name |
+| backend/services/qi_route_service.js | qiTasteMatch 加 category_name 兜底；主函数 fallback 查询也 LEFT JOIN |
+| backend/services/qi_llm_service.js | system prompt 从"美食探店路线讲解助手"改为通用"城市探店行程讲解助手" |
+| frontend/ai-route.html | 口味 chip 从 8 个美食扩为"十一大类 + 美食细项"共 ~22 个 |
+| frontend/js/qi_ai_route.js | qiBindTastes 从单 host 改为批量绑定所有 .qi-ai-chips |
+| frontend/css/qi_ai_route.css | 新增 .qi-ai-chip-group-title 样式 |
