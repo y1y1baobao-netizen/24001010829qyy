@@ -1,7 +1,5 @@
-<!--
-姓名：齐英伊 | 学号：24001010829
-时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
--->
+# 姓名：齐英伊 | 学号：24001010829
+# 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
 
 # 依赖目录
 node_modules/
@@ -16,9 +14,9 @@ node_modules/
 *.doc
 
 # 本地运行时日志与进程文件
-backend/qi_server.pid
-backend/qi_server_out.log
-backend/qi_server_err.log
+*.log
+*.pid
+backend/debug_out.txt
 
 # 编辑器/智能体运行目录
 .trae/
