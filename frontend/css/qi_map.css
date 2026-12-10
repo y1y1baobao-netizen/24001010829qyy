@@ -271,6 +271,11 @@
   background: rgba(255, 255, 255, 0.86);
 }
 
+/* hidden 属性需要显式覆盖 display:flex，否则空态层会一直盖在画布上 */
+.qi-map-empty[hidden] {
+  display: none;
+}
+
 .qi-map-hint {
   margin-top: 10px;
   font-size: 12px;

@@ -244,7 +244,7 @@
         shop: shop,
         x: padX + (Number(shop.x) / 100) * innerW,
         y: padY + (Number(shop.y) / 100) * innerH,
-        r: 4 + Math.max(0, Math.min(1, (Number(shop.rating) - 4) / 1)) * 6,
+        r: 6 + Math.max(0, Math.min(1, (Number(shop.rating) - 4) / 1)) * 6,
         idx: idx
       };
     });
@@ -327,18 +327,18 @@
       // 外光晕
       ctx.beginPath();
       ctx.arc(p.x, p.y, r + (isHover ? 9 : 5), 0, Math.PI * 2);
-      ctx.fillStyle = color + (isHover ? '38' : '1f');
+      ctx.fillStyle = color + (isHover ? '46' : '2e');
       ctx.fill();
 
       // 主体
       ctx.beginPath();
       ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
       ctx.fillStyle = color;
-      ctx.globalAlpha = 0.35 + 0.65 * k;
+      ctx.globalAlpha = 0.6 + 0.4 * k;
       ctx.fill();
       ctx.globalAlpha = 1;
-      ctx.lineWidth = isHover ? 2.5 : 1.6;
-      ctx.strokeStyle = isHover ? '#fff' : 'rgba(255,255,255,0.92)';
+      ctx.lineWidth = isHover ? 2.5 : 1.8;
+      ctx.strokeStyle = isHover ? '#fff' : 'rgba(255,255,255,0.95)';
       ctx.stroke();
 
       if (isHover) hover = p;
