@@ -417,6 +417,82 @@
     });
   }
 
+  /* ==================== 语音播报（Web Speech API） ==================== */
+  var qiSpeech = { utterance: null, speaking: false };
+
+  function qiSpeechSupported() {
+    return typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined';
+  }
+
+  // 把路线站点与 AI 建议拼成一段可朗读的解说词
+  function qiBuildSpeechText() {
+    var route = qiState.route || {};
+    var stops = route.stops || [];
+    if (!stops.length) return '';
+    var parts = ['为你规划的探店路线如下。'];
+    for (var i = 0; i < stops.length; i++) {
+      var s = stops[i];
+      parts.push('第' + (i + 1) + '站，' + s.shopName + '，预计' + s.arriveTime + '到达，人均' +
+        s.cost + '元，评分' + Number(s.rating).toFixed(1) + '分。' + (s.reason || ''));
+    }
+    parts.push('全程预计' + (Number(route.totalDistance) || 0) + '公里。');
+    if (qiState.aiAdvice) parts.push(qiState.aiAdvice);
+    return parts.join('');
+  }
+
+  function qiSetSpeakBtn(speaking) {
+    var btn = document.getElementById('qi-ai-speak');
+    if (!btn) return;
+    btn.textContent = speaking ? '停止朗读' : '语音朗读';
+    if (speaking) {
+      btn.classList.add('qi-ai-speak-on');
+    } else {
+      btn.classList.remove('qi-ai-speak-on');
+    }
+  }
+
+  function qiToggleSpeech() {
+    if (!qiSpeechSupported()) {
+      qiToast('当前浏览器不支持语音合成，建议使用 Chrome 或 Edge', 'info');
+      return;
+    }
+    if (qiSpeech.speaking) {
+      window.speechSynthesis.cancel();
+      qiSpeech.speaking = false;
+      qiSetSpeakBtn(false);
+      console.log('[语音播报] 已手动停止');
+      return;
+    }
+    var text = qiBuildSpeechText();
+    if (!text) {
+      qiToast('请先生成探店路线', 'info');
+      return;
+    }
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = 1;
+    u.pitch = 1;
+    u.volume = 1;
+    u.onstart = function () {
+      console.log('[语音播报] 开始朗读，字数：' + text.length);
+    };
+    u.onend = function () {
+      console.log('[语音播报] 朗读结束');
+      qiSpeech.speaking = false;
+      qiSetSpeakBtn(false);
+    };
+    u.onerror = function (err) {
+      console.error('[语音播报] 朗读出错', err);
+      qiSpeech.speaking = false;
+      qiSetSpeakBtn(false);
+    };
+    qiSpeech.utterance = u;
+    qiSpeech.speaking = true;
+    qiSetSpeakBtn(true);
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+
   /* ==================== 初始化 ==================== */
   function qiInit() {
     qiBindStarts();
@@ -430,6 +506,15 @@
 
     var form = document.getElementById('qi-ai-form');
     if (form) form.onsubmit = qiSubmitRoute;
+
+    var speakBtn = document.getElementById('qi-ai-speak');
+    if (speakBtn) {
+      speakBtn.onclick = qiToggleSpeech;
+      if (!qiSpeechSupported()) {
+        speakBtn.disabled = true;
+        speakBtn.title = '当前浏览器不支持语音合成';
+      }
+    }
 
     // 首次进入绘制空地图底图
     qiDrawMap({ stops: [] }, false);

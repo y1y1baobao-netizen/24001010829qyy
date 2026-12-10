@@ -252,6 +252,18 @@
     qiInitBanner();
     qiApplyZoom();
     qiLoadHomeData();
+    qiIndexRegisterSW();
+  }
+
+  // 首页不引用 qi_common.js，这里单独注册 Service Worker，使首页也支持离线访问
+  function qiIndexRegisterSW() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+    navigator.serviceWorker.register('/sw.js').then(function (reg) {
+      console.log('[PWA] 首页 Service Worker 注册成功，作用域：' + reg.scope);
+    }).catch(function (err) {
+      console.error('[PWA] 首页 Service Worker 注册失败', err);
+    });
   }
 
   if (document.readyState === 'loading') {

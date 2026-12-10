@@ -571,6 +571,46 @@
   margin-bottom: 12px;
 }
 
+/* 语音朗读按钮 */
+.qi-ai-advice-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qi-ai-speak {
+  padding: 5px 12px;
+  border: 1px solid var(--qi-primary);
+  border-radius: 14px;
+  background: var(--qi-primary-light);
+  color: var(--qi-primary);
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.qi-ai-speak:hover {
+  background: var(--qi-primary);
+  color: #fff;
+}
+
+.qi-ai-speak:disabled {
+  border-color: #ddd;
+  background: #f5f5f5;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.qi-ai-speak-on {
+  background: var(--qi-primary);
+  color: #fff;
+  animation: qi-speak-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes qi-speak-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(255, 90, 31, 0); }
+}
+
 .qi-ai-advice-title {
   display: flex;
   align-items: center;

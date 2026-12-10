@@ -1,0 +1,19 @@
+{
+  "name": "食刻 · 城市美食探索与 AI 探店路线规划",
+  "short_name": "食刻",
+  "description": "PC 端城市美食探索平台，提供店铺地图、AI 探店路线、收藏与后台管理",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff5a1f",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "images/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
