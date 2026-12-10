@@ -21,7 +21,7 @@
 
 | 层次 | 技术 |
 | --- | --- |
-| 前端 | 原生 HTML、CSS、JavaScript、Canvas 动画、本地 ECharts |
+| 前端 | 原生 HTML、CSS、JavaScript、Canvas 2D、本地 ECharts、Web Speech API、Service Worker（PWA） |
 | 后端 | Node.js + Express（RESTful + MVC，接口前缀 `/api/`，端口 9829） |
 | 数据库 | MySQL（库名 `qi_shike_food`） |
 | AI | DashScope OpenAI 兼容接口（qwen-turbo），密钥仅存后端 `.env` |
@@ -29,7 +29,7 @@
 
 ## 核心功能
 
-- 前台 12 页：首页、店铺列表、店铺详情、菜品详情、帖子详情、搜索、AI 探店路线、登录、注册、个人中心、关于、数据库说明
+- 前台 13 页：首页、店铺列表、**城市美食地图**、店铺详情、菜品详情、帖子详情、搜索、AI 探店路线、登录、注册、个人中心、关于、数据库说明
 - 后台 8 页：管理端首页、登录、仪表盘、店铺/菜品/分类/用户/评论管理
 - 路线算法：时间窗 + 预算 + 口味偏好约束下的贪心最近邻 + 2-opt 局部优化
 - 仪表盘：3 个 ECharts 图表，全部由 SQL 聚合接口驱动
@@ -109,6 +109,7 @@ npm start
 | 10 | ai-route.html | AI 探店路线 | — | 参数选择、路线生成、Canvas 地图 |
 | 11 | about.html | 关于我们 | — | 静态内容、项目信息 |
 | 12 | database.html | 数据说明 | — | 数据库表与统计信息 |
+| 13 | map.html | 城市美食地图 | — | Canvas 自绘店铺分布、分类/价位/评分筛选联动、悬浮提示 |
 
 ## JavaScript 效果与动画一览
 
@@ -122,7 +123,10 @@ npm start
 | 6 | JS | 收藏切换 | 店铺详情与个人中心 | 点击爱心按钮 |
 | 7 | 动画 | transition | 卡片 hover、轮播滑动、按钮反馈 | 0.25s ~ 0.45s ease |
 | 8 | 动画 | animation | 轮播指示点呼吸 | 1.6s ease-in-out infinite |
-| 9 | 动画 | Canvas | AI 路线地图与登录图形验证码 | requestAnimationFrame / 绘制 |
+| 9 | 动画 | Canvas | AI 路线地图、登录图形验证码、城市美食地图散点与入场动画 | requestAnimationFrame / 绘制 |
+| 10 | 扩展 | Canvas 2D 自绘地图 | 28 家店铺按 x/y 坐标映射成散点，分类着色、评分决定半径，支持悬浮高亮与点击跳转 | 自定义坐标系 + 命中检测 |
+| 11 | 扩展 | Service Worker | 全站离线缓存（stale-while-revalidate），断网仍可打开已访问页面 | manifest.json + sw.js 注册 |
+| 12 | 扩展 | Web Speech API | AI 路线页"语音朗读"，把站点顺序与 AI 建议合成为中文语音播报 | speechSynthesis + SpeechSynthesisUtterance |
 
 ## 接口清单（摘要，详见 backend/qi_interface.md）
 
