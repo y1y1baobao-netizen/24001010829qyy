@@ -166,67 +166,6 @@
     qiWrap.innerHTML = qiHtml;
   }
 
-  // ---------- 首页轮播（3 张海报，自动播放 + 箭头 + 呼吸指示点） ----------
-  var QI_BANNER_LIST = [
-    { qiImg: 'images/banner-1.jpg', qiTag: '限时活动', qiTitle: '秋冬暖锅季', qiDesc: '精选川渝火锅 · 人均 5 折起', qiHref: 'shop-list.html?categoryId=1' },
-    { qiImg: 'images/banner-2.jpg', qiTag: '城市漫游', qiTitle: '周末好去处', qiDesc: '景点 · 民宿 · 咖啡一次逛够', qiHref: 'shop-list.html?categoryId=2' },
-    { qiImg: 'images/banner-3.jpg', qiTag: 'AI 探店', qiTitle: '一键生成探店路线', qiDesc: '选好口味和预算，AI 帮你排好时间线', qiHref: 'ai-route.html' }
-  ];
-
-  function qiInitBanner() {
-    var qiBox = document.getElementById('qi-dp-banner');
-    var qiTrack = document.getElementById('qi-dp-banner-track');
-    var qiDots = document.getElementById('qi-dp-banner-dots');
-    var qiPrev = document.getElementById('qi-dp-banner-prev');
-    var qiNext = document.getElementById('qi-dp-banner-next');
-    if (!qiBox || !qiTrack || !qiDots) return;
-
-    var qiSlides = '';
-    var qiDotHtml = '';
-    QI_BANNER_LIST.forEach(function (qiItem, qiIdx) {
-      qiSlides += '<a class="qi-dp-banner-item" href="' + qiItem.qiHref + '">';
-      qiSlides += '  <img src="' + qiItem.qiImg + '" alt="' + qiItem.qiTitle + '" />';
-      qiSlides += '  <span class="qi-dp-banner-mask"></span>';
-      qiSlides += '  <span class="qi-dp-banner-text">';
-      qiSlides += '    <em>' + qiItem.qiTag + '</em>';
-      qiSlides += '    <strong>' + qiItem.qiTitle + '</strong>';
-      qiSlides += '    <small>' + qiItem.qiDesc + '</small>';
-      qiSlides += '  </span>';
-      qiSlides += '</a>';
-      qiDotHtml += '<button class="qi-dp-banner-dot' + (qiIdx === 0 ? ' qi-dp-banner-dot-on' : '') + '" type="button" data-index="' + qiIdx + '" aria-label="第 ' + (qiIdx + 1) + ' 张"></button>';
-    });
-    qiTrack.innerHTML = qiSlides;
-    qiDots.innerHTML = qiDotHtml;
-
-    var qiTotal = QI_BANNER_LIST.length;
-    var qiCur = 0;
-    var qiTimer = null;
-
-    function qiGoTo(qiTarget) {
-      qiCur = ((qiTarget % qiTotal) + qiTotal) % qiTotal;
-      qiTrack.style.transform = 'translateX(-' + (qiCur * 100) + '%)';
-      var qiDotNodes = qiDots.querySelectorAll('.qi-dp-banner-dot');
-      for (var qiI = 0; qiI < qiDotNodes.length; qiI++) {
-        if (qiI === qiCur) qiDotNodes[qiI].classList.add('qi-dp-banner-dot-on');
-        else qiDotNodes[qiI].classList.remove('qi-dp-banner-dot-on');
-      }
-    }
-    function qiStop() { if (qiTimer) { clearInterval(qiTimer); qiTimer = null; } }
-    function qiPlay() { qiStop(); qiTimer = setInterval(function () { qiGoTo(qiCur + 1); }, 4000); }
-
-    qiDots.addEventListener('click', function (qiEvent) {
-      var qiDot = qiEvent.target;
-      while (qiDot && qiDot !== qiDots && !qiDot.getAttribute('data-index')) qiDot = qiDot.parentNode;
-      if (!qiDot || qiDot === qiDots) return;
-      qiGoTo(Number(qiDot.getAttribute('data-index')) || 0);
-    });
-    if (qiPrev) qiPrev.addEventListener('click', function () { qiGoTo(qiCur - 1); });
-    if (qiNext) qiNext.addEventListener('click', function () { qiGoTo(qiCur + 1); });
-    qiBox.addEventListener('mouseenter', qiStop);
-    qiBox.addEventListener('mouseleave', qiPlay);
-    qiPlay();
-  }
-
   // ---------- 拉取数据 ----------
   function qiLoadHomeData() {
     fetch('/api/categories')
@@ -249,7 +188,6 @@
   function qiInit() {
     qiInitDpSearch();
     qiInitCityMenu();
-    qiInitBanner();
     qiApplyZoom();
     qiLoadHomeData();
     qiIndexRegisterSW();
