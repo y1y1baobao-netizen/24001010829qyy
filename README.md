@@ -40,7 +40,7 @@
 ```
 .
 ├── frontend/               # 前端（express.static 托管）
-│   ├── index.html          # 首页（大众点评风格：轮播 + 分类 + 帖子 feed）
+│   ├─ index.html          # 首页（大众点评风格：分类 + 帖子 feed）
 │   ├── shop-list.html      # 店铺列表
 │   ├── shop-detail.html    # 店铺详情
 │   ├── dish-detail.html    # 菜品详情
@@ -97,7 +97,7 @@ npm start
 
 | 序号 | 页面文件 | 页面名称 | 层级 | 主要功能 |
 | --- | --- | --- | --- | --- |
-| 1 | index.html | 首页 | 一级 | 轮播、分类入口、帖子 feed、城市切换、搜索 |
+| 1 | index.html | 首页 | 一级 | 分类入口、帖子 feed、城市切换、搜索 |
 | 2 | shop-list.html | 店铺列表 | 二级 | 分类筛选、关键词、排序、分页 |
 | 3 | shop-detail.html | 店铺详情 | 三级 | URL 传参 id、店铺信息、菜品、评论、收藏 |
 | 4 | dish-detail.html | 菜品详情 | 三级 | URL 传参 id、菜品详情与所属店铺 |
@@ -115,14 +115,14 @@ npm start
 
 | 编号 | 类型 | 效果 | 用途 | 触发方式 |
 | --- | --- | --- | --- | --- |
-| 1 | JS | 轮播图 | 首页精选海报自动切换 | 自动 4s + 箭头/指示点点击，hover 暂停 |
+| 1 | JS | 城市下拉切换 | 首页城市选择，选中后写入 localStorage 记忆 | 点击城市按钮展开 / 选择 |
 | 2 | JS | 本地存储 | 记住城市、搜索历史、收藏状态 | localStorage 读写 |
 | 3 | JS | 搜索过滤 | 搜索页与列表页关键词筛选 | 输入框 input / 回车 |
 | 4 | JS | 表单校验 | 登录、注册、后台表单 | submit 事件 + 正则 |
 | 5 | JS | 列表分页 | 前台列表与后台列表 | 点击页码 |
 | 6 | JS | 收藏切换 | 店铺详情与个人中心 | 点击爱心按钮 |
-| 7 | 动画 | transition | 卡片 hover、轮播滑动、按钮反馈 | 0.25s ~ 0.45s ease |
-| 8 | 动画 | animation | 轮播指示点呼吸 | 1.6s ease-in-out infinite |
+| 7 | 动画 | transition | 卡片 hover、筛选高亮、按钮反馈 | 0.25s ~ 0.45s ease |
+| 8 | 动画 | animation | 骨架屏、卡片入场、语音按钮脉冲 | 1.6s ease-in-out infinite |
 | 9 | 动画 | Canvas | AI 路线地图、登录图形验证码、城市美食地图散点与入场动画 | requestAnimationFrame / 绘制 |
 | 10 | 扩展 | Canvas 2D 自绘地图 | 28 家店铺按 x/y 坐标映射成散点，分类着色、评分决定半径，支持悬浮高亮与点击跳转 | 自定义坐标系 + 命中检测 |
 | 11 | 扩展 | Service Worker | 全站离线缓存（stale-while-revalidate），断网仍可打开已访问页面 | manifest.json + sw.js 注册 |

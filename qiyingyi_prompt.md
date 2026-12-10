@@ -206,3 +206,14 @@
 2. PWA 离线缓存：manifest.json + sw.js，静态资源采用 stale-while-revalidate 策略，断网可打开已访问页面；
 3. AI 路线语音播报：ai-route.html 增加"语音朗读"按钮，用 Web Speech API 合成中文解说。）
 ```
+## 2026-12-10（十一次） | 大模型：DeepSeek-V4.1-Flash
+
+```text
+把图1这部分删掉，图2这个不管怎么筛选都没有具体店铺啊，
+
+（处理：
+1. 首页 index.html 删除顶部轮播海报整块，qi_index.js 移除 QI_BANNER_LIST 与 qiInitBanner()，qi_index.css 清理已失效的 banner 样式与 qiBannerDotPulse 关键帧；
+2. 修复 map.html 筛选后仍显示空态遮罩的问题：.qi-map-empty 的 display:flex 覆盖了 hidden 属性，补充 .qi-map-empty[hidden]{display:none}；同时放大散点圆点与光晕，提升可读性；
+3. 用无头 Edge 与 CDP 实测：首页 banner 已消失、feed 10 条正常，地图选“丽人/美发”后统计“共 2 家”、列表 2 张卡片、遮罩隐藏；
+4. 按报告模板生成《24001010829-齐英伊-三级项目报告.docx》：封面 + 一、项目需求和实现（信息表）+ 二、页面截图与说明（22 组截图，每图下附小字截图方法）+ 三、AI 使用说明与项目总结，共 26 页。）
+```
