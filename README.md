@@ -27,8 +27,8 @@
 
 ## 核心功能
 
-- 前台 10 页：首页、店铺列表、店铺详情、菜品详情、搜索、AI 探店路线、登录、注册、个人中心、关于
-- 后台 9 页：管理端首页、登录、仪表盘、店铺/菜品/分类/用户/评论管理
+- 前台 12 页：首页、店铺列表、店铺详情、菜品详情、帖子详情、搜索、AI 探店路线、登录、注册、个人中心、关于、数据库说明
+- 后台 8 页：管理端首页、登录、仪表盘、店铺/菜品/分类/用户/评论管理
 - 路线算法：时间窗 + 预算 + 口味偏好约束下的贪心最近邻 + 2-opt 局部优化
 - 仪表盘：3 个 ECharts 图表，全部由 SQL 聚合接口驱动
 - 个人中心提供“管理端入口”，进入管理端首页
@@ -38,12 +38,14 @@
 ```
 .
 ├── frontend/               # 前端（express.static 托管）
-│   ├── index.html          # 首页
+│   ├── index.html          # 首页（大众点评风格：轮播 + 分类 + 帖子 feed）
 │   ├── shop-list.html      # 店铺列表
 │   ├── shop-detail.html    # 店铺详情
 │   ├── dish-detail.html    # 菜品详情
+│   ├── post-detail.html    # 帖子详情（feed 卡片落地页）
 │   ├── search.html         # 搜索
 │   ├── ai-route.html       # AI 探店路线
+│   ├── database.html       # 数据统计说明
 │   ├── login.html / register.html / profile.html / about.html
 │   ├── admin/              # 后台管理页面
 │   ├── css/  js/  fonts/  images/  libs/
@@ -88,3 +90,56 @@ npm start
 ```
 
 5. 浏览器访问 http://localhost:9829
+
+## 前台页面清单
+
+| 序号 | 页面文件 | 页面名称 | 层级 | 主要功能 |
+| --- | --- | --- | --- | --- |
+| 1 | index.html | 首页 | 一级 | 轮播、分类入口、帖子 feed、城市切换、搜索 |
+| 2 | shop-list.html | 店铺列表 | 二级 | 分类筛选、关键词、排序、分页 |
+| 3 | shop-detail.html | 店铺详情 | 三级 | URL 传参 id、店铺信息、菜品、评论、收藏 |
+| 4 | dish-detail.html | 菜品详情 | 三级 | URL 传参 id、菜品详情与所属店铺 |
+| 5 | post-detail.html | 帖子详情 | 三级 | URL 传参 id、帖子正文、作者、关联店铺 |
+| 6 | login.html | 登录 | — | 表单校验、图形验证码、token 保存 |
+| 7 | register.html | 注册 | — | 表单校验、用户名唯一性 |
+| 8 | profile.html | 个人中心 | — | 用户信息、收藏、我的评论、退出登录 |
+| 9 | search.html | 搜索结果 | — | 关键词搜索、结果过滤、搜索历史 |
+| 10 | ai-route.html | AI 探店路线 | — | 参数选择、路线生成、Canvas 地图 |
+| 11 | about.html | 关于我们 | — | 静态内容、项目信息 |
+| 12 | database.html | 数据说明 | — | 数据库表与统计信息 |
+
+## JavaScript 效果与动画一览
+
+| 编号 | 类型 | 效果 | 用途 | 触发方式 |
+| --- | --- | --- | --- | --- |
+| 1 | JS | 轮播图 | 首页精选海报自动切换 | 自动 4s + 箭头/指示点点击，hover 暂停 |
+| 2 | JS | 本地存储 | 记住城市、搜索历史、收藏状态 | localStorage 读写 |
+| 3 | JS | 搜索过滤 | 搜索页与列表页关键词筛选 | 输入框 input / 回车 |
+| 4 | JS | 表单校验 | 登录、注册、后台表单 | submit 事件 + 正则 |
+| 5 | JS | 列表分页 | 前台列表与后台列表 | 点击页码 |
+| 6 | JS | 收藏切换 | 店铺详情与个人中心 | 点击爱心按钮 |
+| 7 | 动画 | transition | 卡片 hover、轮播滑动、按钮反馈 | 0.25s ~ 0.45s ease |
+| 8 | 动画 | animation | 轮播指示点呼吸 | 1.6s ease-in-out infinite |
+| 9 | 动画 | Canvas | AI 路线地图与登录图形验证码 | requestAnimationFrame / 绘制 |
+
+## 接口清单（摘要，详见 backend/qi_interface.md）
+
+| 分类 | 接口 | 方法 |
+| --- | --- | --- |
+| 分类 | /api/categories | GET |
+| 店铺 | /api/shops、/api/shops/search、/api/shops/:id | GET |
+| 菜品 | /api/dishes/:id | GET |
+| 帖子 | /api/feed、/api/feed/:id | GET |
+| 评论 | /api/shops/:id/comments | GET / POST |
+| 收藏 | /api/favorites、/api/favorites/:shopId | GET / POST / DELETE |
+| 用户 | /api/user/register、/api/user/login、/api/user/profile | POST / GET |
+| AI | /api/ai/route、/api/routes、/api/routes/:id | POST / GET |
+| 后台 | /api/admin/login、/api/admin/stat/overview | POST / GET |
+| 后台实体 | /api/admin/shops、dishes、categories、users、comments | GET / POST / PUT / DELETE |
+
+所有接口统一响应格式：`{ "code": 0, "msg": "ok", "data": {...} }`；后台接口需在请求头携带 `Authorization: Bearer <token>`，未登录返回 401。
+
+## 页面相似度说明
+
+首页（index.html）高精度还原大众点评 PC 端首页（参考站点 https://m.dianping.com/）：顶栏 logo 与"发现好去处"、城市选择、分类九宫格、帖子 feed 卡片结构均按参考截图还原；参考截图见 `docs/reference/`。其余页面按项目自有风格实现。
+
