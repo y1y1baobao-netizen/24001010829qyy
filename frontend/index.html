@@ -3,156 +3,105 @@
 <head>
   <!--
   姓名：齐英伊 | 学号：24001010829
-  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-  文件说明：食刻（shike-food）首页，包含轮播、分类入口、推荐店铺、热门榜单与 AI 探店入口
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：大众点评风格首页，顶部增加固定站内导航栏；分类与推荐笔记均从后端真实数据动态渲染，整体按屏幕宽度等比缩放
   -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>食刻 shike-food | 城市美食探索与 AI 探店路线规划</title>
-  <link rel="stylesheet" href="css/qi_common.css" />
+  <title>大众点评</title>
+  <link rel="icon" href="favicon.ico" />
   <link rel="stylesheet" href="css/qi_index.css" />
 </head>
-<body data-nav="index">
-  <header id="qi-header"></header>
-
-  <main class="qi-main qi-index-main">
-    <!-- 首屏：搜索 + 轮播 -->
-    <section class="qi-hero">
-      <canvas id="qi-hero-canvas" class="qi-hero-canvas"></canvas>
-      <div class="qi-container qi-hero-inner">
-        <div class="qi-hero-left">
-          <h1 class="qi-hero-title">今天，去吃点好的</h1>
-          <p class="qi-hero-sub">成都 · 重庆 双城 10 家精选店铺，AI 帮你把路线、时间与预算一次安排好</p>
-          <form class="qi-hero-search" id="qi-hero-search" autocomplete="off">
-            <img class="qi-hero-search-icon" src="images/icon-search.svg" alt="" />
-            <input type="text" id="qi-hero-kw" maxlength="30" placeholder="搜店铺、搜招牌菜、搜口味，如：火锅 / 玉林 / 冒菜" />
-            <button type="submit" class="qi-btn qi-btn-primary qi-hero-search-btn">搜索</button>
-          </form>
-          <div class="qi-hero-keywords">
-            <span>热搜</span>
-            <a href="search.html?kw=火锅">火锅</a>
-            <a href="search.html?kw=咖啡">咖啡</a>
-            <a href="search.html?kw=冒菜">冒菜</a>
-            <a href="search.html?kw=甜品">甜品</a>
-            <a href="ai-route.html">AI 探店路线</a>
-          </div>
-        </div>
-
-        <div class="qi-hero-banner" id="qi-banner">
-          <div class="qi-banner-track" id="qi-banner-track">
-            <a class="qi-banner-slide qi-active" href="shop-list.html?taste=火锅">
-              <img src="images/banner-1.jpg" alt="成都火锅探店" />
-              <div class="qi-banner-caption">
-                <p class="qi-banner-tag">本周主题</p>
-                <h2 class="qi-banner-title">一口红汤，煮热整座城</h2>
-                <p class="qi-banner-desc">精选 4 家成都老火锅，评分 4.5 以上</p>
-              </div>
-            </a>
-            <a class="qi-banner-slide" href="ai-route.html">
-              <img src="images/banner-2.jpg" alt="AI 探店路线规划" />
-              <div class="qi-banner-caption">
-                <p class="qi-banner-tag">AI 探店</p>
-                <h2 class="qi-banner-title">4 小时，吃遍一条街</h2>
-                <p class="qi-banner-desc">算法排路线，AI 写建议，不走回头路</p>
-              </div>
-            </a>
-            <a class="qi-banner-slide" href="shop-list.html?taste=咖啡">
-              <img src="images/banner-3.jpg" alt="城市咖啡地图" />
-              <div class="qi-banner-caption">
-                <p class="qi-banner-tag">午后时光</p>
-                <h2 class="qi-banner-title">把下午交给一杯咖啡</h2>
-                <p class="qi-banner-desc">玉林、太古里周边的安静角落</p>
-              </div>
-            </a>
-          </div>
-          <button type="button" class="qi-banner-arrow qi-banner-prev" id="qi-banner-prev" aria-label="上一张">‹</button>
-          <button type="button" class="qi-banner-arrow qi-banner-next" id="qi-banner-next" aria-label="下一张">›</button>
-          <div class="qi-banner-dots" id="qi-banner-dots">
-            <button type="button" class="qi-banner-dot qi-active" data-index="0"></button>
-            <button type="button" class="qi-banner-dot" data-index="1"></button>
-            <button type="button" class="qi-banner-dot" data-index="2"></button>
-          </div>
-        </div>
+<body>
+  <!-- 站内顶部导航：始终固定在页面最上方，与其他页面保持一致 -->
+  <nav class="qi-dp-topnav" aria-label="站点导航">
+    <div class="qi-dp-topnav-inner">
+      <a class="qi-dp-topnav-logo" href="index.html">
+        <img src="images/logo.svg" alt="食刻" />
+        <span>食刻</span>
+        <small>城市美食探索</small>
+      </a>
+      <div class="qi-dp-topnav-links">
+        <a class="qi-active" href="index.html">首页</a>
+        <a href="shop-list.html">店铺列表</a>
+        <a href="search.html">搜索</a>
+        <a href="ai-route.html">AI探店</a>
+        <a href="about.html">关于</a>
+        <a href="profile.html">我的</a>
       </div>
-    </section>
+    </div>
+  </nav>
 
-    <!-- 分类入口 -->
-    <section class="qi-container qi-section">
-      <div class="qi-section-title">
-        想吃什么
-        <a class="qi-section-more" href="shop-list.html">全部店铺 →</a>
-      </div>
-      <div class="qi-cat-grid" id="qi-cat-grid"></div>
-    </section>
+  <div class="qi-dp-shell" id="qi-dp-shell">
+    <header class="qi-dp-header">
+      <a class="qi-dp-logo" href="index.html" aria-label="大众点评首页">
+        <svg class="qi-dp-svg qi-dp-logo-icon" aria-hidden="true"><use href="#icon-dazhongdianping"></use></svg>
+        <span class="qi-dp-logo-text">
+          <strong>大众点评</strong>
+          <small>发现好去处</small>
+        </span>
+      </a>
 
-    <!-- 推荐店铺 + 热门榜单 -->
-    <section class="qi-container qi-section qi-home-split">
-      <div class="qi-home-left">
-        <div class="qi-section-title">
-          为你推荐
-          <a class="qi-section-more" href="shop-list.html?sort=rating">更多推荐 →</a>
-        </div>
-        <div class="qi-home-grid" id="qi-home-grid"></div>
-      </div>
-      <aside class="qi-home-rank qi-card">
-        <div class="qi-rank-head">
-          <h2 class="qi-rank-title">热门榜单</h2>
-          <span class="qi-rank-sub">评分优先 · 实时更新</span>
-        </div>
-        <ol class="qi-rank-list" id="qi-rank-list"></ol>
-        <a class="qi-rank-more" href="shop-list.html?sort=rating">查看完整榜单 →</a>
-      </aside>
-    </section>
+      <a class="qi-dp-city" id="qi-dp-city-btn" href="javascript:;" aria-haspopup="true" aria-expanded="false">
+        <svg class="qi-dp-svg qi-dp-city-pin" aria-hidden="true"><use href="#icon-dingwei"></use></svg>
+        <span id="qi-dp-city-text">上海</span>
+        <i class="qi-dp-city-arrow" aria-hidden="true"></i>
+      </a>
+      <!-- 城市选择下拉菜单 -->
+      <div class="qi-dp-city-menu" id="qi-dp-city-menu" role="listbox"></div>
 
-    <!-- AI 探店入口 -->
-    <section class="qi-container qi-section">
-      <div class="qi-ai-entry">
-        <div class="qi-ai-entry-text">
-          <span class="qi-ai-entry-badge">AI 探店管家</span>
-          <h2 class="qi-ai-entry-title">告诉我时间与预算，<br />剩下的交给食刻</h2>
-          <p class="qi-ai-entry-desc">按营业时间窗筛选候选店铺，用加权评分贪心排序，再用 2-opt 缩短总路程，最后让 AI 把每一站串成一段顺路的推荐。</p>
-          <div class="qi-ai-entry-actions">
-            <a class="qi-btn qi-btn-primary" href="ai-route.html">立即规划路线</a>
-            <a class="qi-btn qi-btn-ghost" href="about.html">了解算法</a>
-          </div>
-        </div>
-        <div class="qi-ai-entry-visual" aria-hidden="true">
-          <div class="qi-ai-orbit">
-            <span class="qi-ai-node qi-ai-node-1">1</span>
-            <span class="qi-ai-node qi-ai-node-2">2</span>
-            <span class="qi-ai-node qi-ai-node-3">3</span>
-            <span class="qi-ai-core"><img src="images/icon-ai.svg" alt="" /></span>
-          </div>
-        </div>
-      </div>
-    </section>
+      <form class="qi-dp-search" id="qi-dp-search" action="search.html" method="get" role="search">
+        <input id="qi-dp-search-input" name="kw" type="text" maxlength="40" placeholder="输入商户名、地点或菜品" autocomplete="off" />
+        <button type="submit" aria-label="搜索">
+          <svg class="qi-dp-svg" aria-hidden="true"><use href="#icon-sousuo"></use></svg>
+        </button>
+      </form>
 
-    <!-- 服务保障 -->
-    <section class="qi-container qi-section">
-      <div class="qi-service-strip">
-        <div class="qi-service-item">
-          <img src="images/icon-star.svg" alt="" />
-          <div><strong>真实评分</strong><p>基于用户评价与人均消费整理</p></div>
-        </div>
-        <div class="qi-service-item">
-          <img src="images/icon-time.svg" alt="" />
-          <div><strong>时间窗校验</strong><p>按营业时间安排到店，不扑空</p></div>
-        </div>
-        <div class="qi-service-item">
-          <img src="images/icon-location.svg" alt="" />
-          <div><strong>顺路不折返</strong><p>贪心 + 2-opt，路线更紧凑</p></div>
-        </div>
-        <div class="qi-service-item">
-          <img src="images/icon-heart.svg" alt="" />
-          <div><strong>收藏与记录</strong><p>收藏店铺、留下评论与路线</p></div>
-        </div>
-      </div>
-    </section>
-  </main>
+      <nav class="qi-dp-nav" aria-label="顶部导航">
+        <a href="shop-list.html">商户服务</a>
+        <a href="about.html">关于我们</a>
+      </nav>
 
-  <footer id="qi-footer"></footer>
+      <a class="qi-dp-user" href="profile.html">
+        <span class="qi-dp-user-crown" aria-hidden="true">♛</span>
+        <span>贤礼谦...</span>
+      </a>
+      <a class="qi-dp-app" href="ai-route.html">去APP查看更多内容</a>
+    </header>
 
-  <script src="js/qi_common.js"></script>
+    <main class="qi-dp-main">
+      <!-- 精选轮播：3 张本地海报，自动播放 + 左右箭头 + 呼吸指示点，由 qi_index.js 渲染 -->
+      <section class="qi-dp-banner" id="qi-dp-banner" aria-label="精选活动轮播">
+        <div class="qi-dp-banner-track" id="qi-dp-banner-track"></div>
+        <button class="qi-dp-banner-arrow qi-dp-banner-prev" id="qi-dp-banner-prev" type="button" aria-label="上一张">&lsaquo;</button>
+        <button class="qi-dp-banner-arrow qi-dp-banner-next" id="qi-dp-banner-next" type="button" aria-label="下一张">&rsaquo;</button>
+        <div class="qi-dp-banner-dots" id="qi-dp-banner-dots"></div>
+      </section>
+
+      <!-- 10 个大众点评分类：由 qi_index.js 从 /categories 动态渲染，链接带 categoryId -->
+      <section class="qi-dp-categories" id="qi-dp-categories" aria-label="热门分类"></section>
+
+      <!-- 推荐笔记：由 qi_index.js 从 /feed 取真实帖子渲染，每张卡片跳到帖子详情页 -->
+      <section class="qi-dp-feed" id="qi-dp-feed" aria-label="推荐内容"></section>
+    </main>
+
+    <!-- 页脚：保证每页结构完整（页头 / 主体 / 页脚） -->
+    <footer class="qi-dp-footer">
+      <p class="qi-dp-footer-title">食刻 · 城市美食探索与 AI 探店路线规划平台</p>
+      <p class="qi-dp-footer-sites">
+        <a href="index.html">首页</a>
+        <a href="shop-list.html">店铺列表</a>
+        <a href="search.html">搜索</a>
+        <a href="ai-route.html">AI 探店</a>
+        <a href="about.html">关于我们</a>
+        <a href="profile.html">个人中心</a>
+      </p>
+      <p class="qi-dp-footer-copy">大连东软信息学院《高级网页设计I》三级项目 · 齐英伊 24001010829</p>
+      <p class="qi-dp-footer-copy">本站内容仅用于课程教学演示，数据均来自本地数据库</p>
+    </footer>
+  </div>
+
+  <script src="fonts/iconfont.js"></script>
   <script src="js/qi_index.js"></script>
 </body>
 </html>
