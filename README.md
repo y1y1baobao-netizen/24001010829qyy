@@ -10,6 +10,8 @@
 - 项目类别：自选（三级项目）
 - 项目英文名：shike-food
 - 访问地址：http://localhost:9829
+- 代码仓库：https://github.com/y1y1baobao-netizen/24001010829qyy （Public，可 clone）
+- 提交规范：Conventional Commits（`feat` / `fix` / `docs` / `chore` + scope）
 
 ## 项目简介
 
