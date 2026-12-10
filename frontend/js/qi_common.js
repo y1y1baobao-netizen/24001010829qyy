@@ -14,6 +14,7 @@
   var QI_NAV_LIST = [
     { key: 'index', name: '首页', href: 'index.html' },
     { key: 'shop-list', name: '店铺列表', href: 'shop-list.html' },
+    { key: 'map', name: '美食地图', href: 'map.html' },
     { key: 'search', name: '搜索', href: 'search.html' },
     { key: 'ai-route', name: 'AI探店', href: 'ai-route.html' },
     { key: 'about', name: '关于', href: 'about.html' },
@@ -321,6 +322,7 @@
       '<ul class="qi-footer-links">' +
       '<li><a href="index.html">首页</a></li>' +
       '<li><a href="shop-list.html">店铺列表</a></li>' +
+      '<li><a href="map.html">美食地图</a></li>' +
       '<li><a href="search.html">美食搜索</a></li>' +
       '<li><a href="ai-route.html">AI 探店</a></li>' +
       '<li><a href="about.html">关于我们</a></li>' +
@@ -427,6 +429,26 @@
     }, false);
   }
 
+  /* ==================== PWA 离线缓存 ==================== */
+  function qiRegisterSW() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+    navigator.serviceWorker.register('/sw.js').then(function (reg) {
+      console.log('[PWA] Service Worker 注册成功，作用域：' + reg.scope);
+    }).catch(function (err) {
+      console.error('[PWA] Service Worker 注册失败', err);
+    });
+  }
+
+  // 各页面统一注入 PWA 清单，避免逐个页面手写 link 标签
+  function qiInjectManifest() {
+    if (document.querySelector('link[rel="manifest"]')) return;
+    var link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = '/manifest.json';
+    document.head.appendChild(link);
+  }
+
   /* ==================== 自动初始化 ==================== */
   function qiAutoInit() {
     if (document.getElementById('qi-header')) {
@@ -436,6 +458,8 @@
       qiRenderFooter();
     }
     qiBindScroll();
+    qiInjectManifest();
+    qiRegisterSW();
   }
 
   /* ==================== 导出到 window ==================== */

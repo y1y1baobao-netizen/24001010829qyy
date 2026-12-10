@@ -1,0 +1,387 @@
+@charset "utf-8";
+/*
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+文件说明：城市美食地图页样式，包含筛选侧栏、Canvas 舞台、悬浮提示与结果卡片网格
+*/
+
+/* ==================== 1. 头部 ==================== */
+.qi-map-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 28px 0 20px;
+}
+
+.qi-map-hero-title {
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+.qi-map-hero-sub {
+  margin-top: 8px;
+  max-width: 620px;
+  color: var(--qi-sub);
+  font-size: 13px;
+}
+
+.qi-map-hero-stats {
+  display: flex;
+  gap: 28px;
+}
+
+.qi-map-hero-stat {
+  text-align: right;
+}
+
+.qi-map-hero-stat strong {
+  display: block;
+  font-size: 24px;
+  color: var(--qi-primary);
+  line-height: 1.2;
+}
+
+.qi-map-hero-stat span {
+  font-size: 12px;
+  color: var(--qi-sub);
+}
+
+/* ==================== 2. 主体布局 ==================== */
+.qi-map-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.qi-map-side {
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+  padding: 18px;
+}
+
+.qi-map-block + .qi-map-block {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--qi-border);
+}
+
+.qi-map-block-title {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+/* 分类胶囊 */
+.qi-map-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.qi-map-chip {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--qi-border);
+  background: #fafafa;
+  font-size: 12px;
+  color: var(--qi-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.qi-map-chip:hover {
+  border-color: var(--qi-primary);
+  color: var(--qi-primary);
+}
+
+.qi-map-chip-active {
+  background: var(--qi-primary);
+  border-color: var(--qi-primary);
+  color: #fff;
+}
+
+.qi-map-chip-active:hover {
+  color: #fff;
+}
+
+/* 下拉 */
+.qi-map-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: var(--qi-sub);
+}
+
+.qi-map-field select {
+  flex: 1;
+  max-width: 150px;
+  padding: 6px 8px;
+  border: 1px solid var(--qi-border);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.qi-map-field select:focus {
+  border-color: var(--qi-primary);
+}
+
+.qi-map-reset {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 0;
+  border-radius: 6px;
+  border: 1px solid var(--qi-border);
+  background: #fafafa;
+  font-size: 13px;
+  color: var(--qi-sub);
+  transition: all 0.2s ease;
+}
+
+.qi-map-reset:hover {
+  border-color: var(--qi-primary);
+  color: var(--qi-primary);
+  background: var(--qi-primary-light);
+}
+
+/* 图例 */
+.qi-map-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qi-map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--qi-sub);
+}
+
+.qi-map-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.qi-map-legend-count {
+  margin-left: auto;
+  color: #bbb;
+}
+
+/* 洞察 */
+.qi-map-insight {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--qi-sub);
+  line-height: 1.7;
+}
+
+.qi-map-insight b {
+  color: var(--qi-text);
+}
+
+/* ==================== 3. Canvas 舞台 ==================== */
+.qi-map-stage {
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+  padding: 14px;
+}
+
+.qi-map-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fbfcfd;
+}
+
+#qi-map-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+/* 悬浮提示 */
+.qi-map-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  min-width: 168px;
+  max-width: 240px;
+  padding: 10px 12px;
+  background: rgba(28, 30, 34, 0.94);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 5;
+}
+
+.qi-map-tip-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.qi-map-tip-name {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.qi-map-tip-row {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.qi-map-tip-tag {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+}
+
+.qi-map-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--qi-sub);
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.qi-map-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+/* ==================== 4. 结果列表 ==================== */
+.qi-map-results {
+  margin: 26px 0 40px;
+}
+
+.qi-map-results-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.qi-map-results-title {
+  font-size: 18px;
+}
+
+.qi-map-results-count {
+  font-size: 12px;
+  color: var(--qi-sub);
+}
+
+.qi-map-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.qi-map-card {
+  display: block;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.qi-map-card:hover,
+.qi-map-card-active {
+  transform: translateY(-4px);
+  box-shadow: var(--qi-shadow-hover);
+}
+
+.qi-map-card-active {
+  outline: 2px solid var(--qi-primary);
+}
+
+.qi-map-card-cover {
+  position: relative;
+  height: 132px;
+  background: #eee;
+  overflow: hidden;
+}
+
+.qi-map-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.qi-map-card:hover .qi-map-card-cover img {
+  transform: scale(1.06);
+}
+
+.qi-map-card-cat {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 11px;
+}
+
+.qi-map-card-body {
+  padding: 10px 12px 12px;
+}
+
+.qi-map-card-name {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qi-map-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--qi-sub);
+}
+
+.qi-map-card-score {
+  color: var(--qi-primary);
+  font-weight: 700;
+}
+
+.qi-map-card-addr {
+  margin-top: 4px;
+  font-size: 12px;
+  color: #aaa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

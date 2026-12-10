@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-10 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻城市美食地图页，使用 Canvas 2D 自绘店铺分布、分类图例、悬浮提示与筛选联动
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>城市美食地图 | 食刻 · 城市美食探索</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/qi_common.css" />
+  <link rel="stylesheet" href="css/qi_map.css" />
+</head>
+<body data-nav="map">
+  <header id="qi-header"></header>
+
+  <main class="qi-main">
+    <div class="qi-container">
+      <section class="qi-map-hero">
+        <div>
+          <h1 class="qi-map-hero-title">城市美食地图</h1>
+          <p class="qi-map-hero-sub">一张图看清全城店铺分布：按分类、价位与评分筛选，鼠标悬停查看详情，点击气泡直达店铺主页。</p>
+        </div>
+        <div class="qi-map-hero-stats">
+          <div class="qi-map-hero-stat"><strong id="qi-map-hero-count">--</strong><span>当前店铺</span></div>
+          <div class="qi-map-hero-stat"><strong id="qi-map-hero-rating">--</strong><span>平均评分</span></div>
+          <div class="qi-map-hero-stat"><strong id="qi-map-hero-cost">--</strong><span>平均人均</span></div>
+        </div>
+      </section>
+
+      <section class="qi-map-layout">
+        <aside class="qi-map-side">
+          <div class="qi-map-block">
+            <h2 class="qi-map-block-title">分类筛选</h2>
+            <div class="qi-map-chips" id="qi-map-categories">
+              <span class="qi-map-chip qi-map-chip-active" data-cat="0">全部</span>
+            </div>
+          </div>
+
+          <div class="qi-map-block">
+            <h2 class="qi-map-block-title">消费与评分</h2>
+            <label class="qi-map-field">
+              <span>人均消费</span>
+              <select id="qi-map-cost">
+                <option value="0">不限</option>
+                <option value="1">50 元以内</option>
+                <option value="2">50 - 100 元</option>
+                <option value="3">100 - 200 元</option>
+                <option value="4">200 元以上</option>
+              </select>
+            </label>
+            <label class="qi-map-field">
+              <span>最低评分</span>
+              <select id="qi-map-rating">
+                <option value="0">不限</option>
+                <option value="4.5">4.5 分以上</option>
+                <option value="4.8">4.8 分以上</option>
+              </select>
+            </label>
+            <button class="qi-map-reset" id="qi-map-reset" type="button">重置全部筛选</button>
+          </div>
+
+          <div class="qi-map-block">
+            <h2 class="qi-map-block-title">图例</h2>
+            <ul class="qi-map-legend" id="qi-map-legend"></ul>
+          </div>
+
+          <div class="qi-map-block">
+            <h2 class="qi-map-block-title">分布洞察</h2>
+            <ul class="qi-map-insight" id="qi-map-insight">
+              <li>加载中…</li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="qi-map-stage">
+          <div class="qi-map-canvas-wrap" id="qi-map-canvas-wrap">
+            <canvas id="qi-map-canvas"></canvas>
+            <div class="qi-map-tip" id="qi-map-tip"></div>
+            <div class="qi-map-empty" id="qi-map-empty" hidden>当前筛选条件下没有店铺，试试放宽条件</div>
+          </div>
+          <p class="qi-map-hint" id="qi-map-hint">提示：圆点大小代表评分，颜色代表分类；点击圆点进入店铺详情。</p>
+        </div>
+      </section>
+
+      <section class="qi-map-results">
+        <div class="qi-map-results-head">
+          <h2 class="qi-map-results-title">地图内店铺</h2>
+          <span class="qi-map-results-count" id="qi-map-count">--</span>
+        </div>
+        <div class="qi-map-grid" id="qi-map-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="qi-footer"></footer>
+
+  <script src="js/qi_common.js"></script>
+  <script src="js/qi_map.js"></script>
+</body>
+</html>
