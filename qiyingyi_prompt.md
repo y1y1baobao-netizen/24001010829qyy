@@ -266,3 +266,10 @@
 2. 2.1.3 改为「店铺详情 / 菜品详情 / 帖子详情」各一张完整整页截图，不再切段：店铺详情 5.6 英寸宽单独占一页，菜品详情与帖子详情 4.7 英寸宽同页排列；
 3. 图下说明改为“每页一张完整截图（不切段）”，并重新导出 PDF（20 页）。）
 ```
+## 2026-12-13（十六次） | 大模型：DeepSeek-V4.1-Flash
+
+```text
+项目目录结构截图在vscode里截，直接给我图片就行不用改报告
+
+（处理：用 Windows API 把 VSCode 窗口置前并最大化，在资源管理器里展开 backend（controllers / middleware / models / node_modules / routes / scripts / services / sql / utils / .env / app.js / db.js / package.json / qi_database.md / qi_interface.md）、docs、frontend/admin 等层级后截屏，裁出侧栏区域并按 2.6 倍放大，输出 docs/report/images/17-project-tree-vscode.png（561×2022）；报告文件未做任何改动。）
+```
