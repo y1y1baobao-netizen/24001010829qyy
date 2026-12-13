@@ -1,8 +1,9 @@
 @charset "utf-8";
 /*
 姓名：齐英伊 | 学号：24001010829
-时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-文件说明：食刻店铺详情页样式（头部大图与信息、店铺介绍、招牌菜品、用户评价、相关推荐，PC 定宽 1200px）
+时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻店铺详情页样式（头部大图与信息、店铺介绍、招牌菜品、用户评价、相关推荐，PC 定宽 1200px）；
+          新增吸顶区块 Tab 导航、图片灯箱与收藏心跳动画
 */
 
 /* ==================== 1. 骨架屏与错误状态 ==================== */
@@ -525,4 +526,137 @@
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* ===== 2026-12-13 新增交互 ===== */
+
+/* ---------- 7.1 吸顶区块 Tab 导航 ---------- */
+.qi-detail-tabs {
+  position: sticky;
+  top: 64px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0 10px;
+  background: #fff;
+  border-radius: var(--qi-radius);
+  box-shadow: var(--qi-shadow);
+}
+
+.qi-detail-tab {
+  position: relative;
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  color: var(--qi-text);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.qi-detail-tab:hover {
+  color: var(--qi-primary);
+}
+
+.qi-detail-tab.qi-active {
+  color: var(--qi-primary);
+  font-weight: 700;
+}
+
+.qi-detail-tab.qi-active::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 2px;
+  background: var(--qi-primary);
+  border-radius: 1px;
+}
+
+.qi-detail-tab--disabled {
+  color: #c4c4c4;
+  cursor: not-allowed;
+}
+
+.qi-detail-tab--disabled:hover {
+  color: #c4c4c4;
+}
+
+/* ---------- 7.2 图片灯箱 ---------- */
+body.qi-no-scroll {
+  overflow: hidden;
+}
+
+.qi_shop_hero_media img,
+.qi-dish-card .qi-cover img {
+  cursor: zoom-in;
+}
+
+.qi-lightbox {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.qi-lightbox--open {
+  display: flex;
+  animation: qi_fade_up 0.25s ease both;
+}
+
+.qi-lightbox-img {
+  display: block;
+  max-width: 86vw;
+  max-height: 84vh;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 14px 46px rgba(0, 0, 0, 0.45);
+  object-fit: contain;
+}
+
+.qi-lightbox-close {
+  position: fixed;
+  right: 36px;
+  top: 28px;
+  width: 38px;
+  height: 38px;
+  font-size: 16px;
+  line-height: 38px;
+  color: #fff;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.qi-lightbox-close:hover {
+  background: var(--qi-primary);
+}
+
+/* ---------- 7.3 收藏心跳动画 ---------- */
+.qi-fav-beat {
+  animation: qi_fav_beat 0.6s ease;
+}
+
+@keyframes qi_fav_beat {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.16);
+  }
+  60% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
 }

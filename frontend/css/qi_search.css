@@ -1,8 +1,9 @@
 @charset "utf-8";
 /*
 姓名：齐英伊 | 学号：24001010829
-时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-文件说明：食刻搜索页样式（搜索横幅、热门搜索、搜索历史、结果列表，PC 定宽 1200px）
+时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻搜索页样式（搜索横幅、热门搜索、搜索历史、结果列表，PC 定宽 1200px）；
+          新增结果关键词高亮与结果统计文案样式
 */
 
 /* ==================== 1. 搜索横幅 ==================== */
@@ -252,4 +253,19 @@
 
 .qi-search-empty-actions {
   margin-top: 18px;
+}
+
+/* ===== 2026-12-13 新增交互 ===== */
+
+/* 结果统计与关键词高亮 */
+.qi-result-count strong {
+  color: var(--qi-primary);
+  font-size: 15px;
+}
+
+.qi-kw-mark {
+  padding: 0 1px;
+  color: var(--qi-primary);
+  background: #ffe8dc;
+  border-radius: 2px;
 }

@@ -1,8 +1,9 @@
 @charset "utf-8";
 /*
 姓名：齐英伊 | 学号：24001010829
-时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-文件说明：食刻店铺列表页样式（筛选区 + 店铺卡片网格 + 分页，PC 定宽 1200px）
+时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻店铺列表页样式（筛选区 + 店铺卡片网格 + 分页，PC 定宽 1200px）；
+          新增关键词搜索框、关键词高亮、网格/列表视图、卡片快捷预览弹层与回到顶部按钮
 */
 
 /* ==================== 1. 页头标题 ==================== */
@@ -258,4 +259,354 @@
 /* ==================== 5. 分页补充 ==================== */
 #qi-list-page {
   min-height: 36px;
+}
+
+/* ===== 2026-12-13 新增交互 ===== */
+
+/* ---------- 5.1 关键词搜索框 ---------- */
+.qi-list-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.qi-list-search {
+  display: flex;
+  align-items: center;
+  width: 460px;
+  height: 42px;
+  padding: 0 6px 0 14px;
+  background: #fff;
+  border: 1px solid var(--qi-border);
+  border-radius: 21px;
+  box-shadow: var(--qi-shadow);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.qi-list-search:focus-within {
+  border-color: var(--qi-primary);
+  box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.12);
+}
+
+.qi-list-search-icon {
+  flex: 0 0 auto;
+  margin-right: 8px;
+  font-size: 17px;
+  color: #c7b3a8;
+}
+
+.qi-list-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  font-size: 14px;
+  border: 0;
+  background: transparent;
+}
+
+.qi-list-search input::placeholder {
+  color: #bbb;
+}
+
+.qi-list-search .qi-btn {
+  flex: 0 0 auto;
+  margin-left: 8px;
+  border-radius: 15px;
+}
+
+.qi-list-search-clear {
+  flex: 0 0 auto;
+  margin-left: 6px;
+  padding: 0 8px;
+  font-size: 13px;
+  line-height: 30px;
+  color: var(--qi-sub);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.qi-list-search-clear:hover {
+  color: var(--qi-primary);
+  text-decoration: underline;
+}
+
+.qi-list-search-tip {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.qi-list-sub-kw {
+  color: var(--qi-primary);
+  font-weight: 400;
+}
+
+.qi-kw-mark {
+  padding: 0 1px;
+  color: var(--qi-primary);
+  background: #ffe8dc;
+  border-radius: 2px;
+}
+
+/* ---------- 5.2 视图切换 ---------- */
+.qi-filter-foot-right {
+  display: flex;
+  align-items: center;
+}
+
+.qi-view-switch {
+  display: flex;
+  align-items: center;
+  margin-right: 16px;
+  padding: 2px;
+  background: #f7f7f7;
+  border-radius: 16px;
+}
+
+.qi-view-btn {
+  height: 26px;
+  padding: 0 12px;
+  font-size: 12px;
+  line-height: 26px;
+  color: var(--qi-sub);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.qi-view-btn:hover {
+  color: var(--qi-primary);
+}
+
+.qi-view-btn.qi-active {
+  color: #fff;
+  background: var(--qi-primary);
+  box-shadow: 0 3px 10px rgba(255, 90, 31, 0.25);
+}
+
+/* ---------- 5.3 卡片快捷查看按钮 ---------- */
+.qi-shop-card-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.qi-card-preview {
+  height: 26px;
+  padding: 0 12px;
+  font-size: 12px;
+  line-height: 24px;
+  color: var(--qi-primary);
+  background: var(--qi-primary-light);
+  border: 1px solid #ffd9c7;
+  border-radius: 13px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.qi-card-preview:hover {
+  color: #fff;
+  background: var(--qi-primary);
+  border-color: var(--qi-primary);
+}
+
+/* ---------- 5.4 列表视图 ---------- */
+.qi-shop-grid--list {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.qi-shop-grid--list .qi-shop-card {
+  display: flex;
+  align-items: stretch;
+}
+
+.qi-shop-grid--list .qi-shop-card:hover {
+  transform: translateY(-2px);
+}
+
+.qi-shop-grid--list .qi-shop-card .qi-cover {
+  flex: 0 0 260px;
+  height: 176px;
+}
+
+.qi-shop-grid--list .qi-shop-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 14px 20px 12px;
+}
+
+.qi-shop-grid--list .qi-shop-card-name {
+  font-size: 18px;
+}
+
+.qi-shop-grid--list .qi-shop-card-summary {
+  height: auto;
+  line-height: 22px;
+}
+
+.qi-shop-grid--list .qi-shop-card-foot {
+  margin-top: 6px;
+}
+
+/* ---------- 5.5 快捷预览弹层 ---------- */
+body.qi-no-scroll {
+  overflow: hidden;
+}
+
+.qi-preview-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.qi-preview-mask--open {
+  display: flex;
+  animation: qi_fade_up 0.25s ease both;
+}
+
+.qi-preview-card {
+  position: relative;
+  display: flex;
+  width: 760px;
+  max-height: 82vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.qi-preview-close {
+  position: absolute;
+  right: 12px;
+  top: 10px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  line-height: 30px;
+  color: #fff;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.qi-preview-close:hover {
+  background: var(--qi-primary);
+}
+
+.qi-preview-body {
+  display: flex;
+  width: 100%;
+}
+
+.qi-preview-cover {
+  flex: 0 0 300px;
+  height: 340px;
+  overflow: hidden;
+  background: #ededed;
+  border-radius: 12px 0 0 12px;
+}
+
+.qi-preview-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qi-preview-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 24px 26px 22px;
+}
+
+.qi-preview-cat {
+  display: inline-block;
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 22px;
+  color: var(--qi-primary);
+  background: var(--qi-primary-light);
+  border-radius: 11px;
+}
+
+.qi-preview-name {
+  margin-top: 10px;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+.qi-preview-stars {
+  margin-top: 8px;
+}
+
+.qi-preview-meta {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--qi-sub);
+}
+
+.qi-preview-meta-label {
+  display: inline-block;
+  width: 38px;
+  color: #aaa;
+}
+
+.qi-preview-tags {
+  margin-top: 12px;
+}
+
+.qi-preview-summary {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #555;
+}
+
+.qi-preview-info .qi-btn {
+  margin-top: 16px;
+}
+
+/* ---------- 5.6 回到顶部（本页自带文字版，隐藏公共图标按钮避免重叠） ---------- */
+.qi-back-top {
+  display: none !important;
+}
+
+.qi-list-backtop {
+  position: fixed;
+  right: 32px;
+  bottom: 48px;
+  z-index: 800;
+  height: 42px;
+  padding: 0 18px;
+  font-size: 13px;
+  color: #fff;
+  background: var(--qi-primary);
+  border-radius: 21px;
+  box-shadow: 0 6px 18px rgba(255, 90, 31, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease, background 0.3s ease;
+}
+
+.qi-list-backtop--show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.qi-list-backtop:hover {
+  background: var(--qi-primary-dark);
 }

@@ -3,8 +3,9 @@
 <head>
   <!--
   姓名：齐英伊 | 学号：24001010829
-  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-  文件说明：食刻（shike-food）店铺详情页，展示店铺信息、菜品、评论与同分类推荐
+  时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻（shike-food）店铺详情页，展示店铺信息、菜品、评论与同分类推荐；
+            新增吸顶区块 Tab 导航、图片灯箱与收藏心跳动画
   -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -25,11 +26,22 @@
         <span class="qi-breadcrumb-current">店铺详情</span>
       </nav>
 
+      <div class="qi-detail-tabs qi-hidden" id="qi-detail-tabs">
+        <button type="button" class="qi-detail-tab qi-active" data-target="qi-section-overview">概览</button>
+        <button type="button" class="qi-detail-tab" data-target="qi-section-dishes">菜品</button>
+        <button type="button" class="qi-detail-tab" data-target="qi-section-comments">评价</button>
+      </div>
+
       <div id="qi_shop_root">
         <div class="qi-loading qi_shop_loading"></div>
       </div>
     </div>
   </main>
+
+  <div class="qi-lightbox" id="qi-lightbox">
+    <button type="button" class="qi-lightbox-close" id="qi-lightbox-close" title="关闭">✕</button>
+    <img class="qi-lightbox-img" id="qi-lightbox-img" src="" alt="" />
+  </div>
 
   <footer id="qi-footer"></footer>
 

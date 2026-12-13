@@ -1,13 +1,17 @@
 /*
 姓名：齐英伊 | 学号：24001010829
-时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-文件说明：食刻店铺详情页脚本，负责店铺信息展示、收藏切换、菜品与相关店铺渲染、评论分页加载与发表评价
+时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻店铺详情页脚本，负责店铺信息展示、收藏切换、菜品与相关店铺渲染、评论分页加载与发表评价；
+          新增吸顶区块 Tab 导航（滚动同步高亮）、封面与菜品图片灯箱、收藏心跳动画
 */
 
 (function () {
   'use strict';
 
   var QI_COMMENT_SIZE = 5;
+  var QI_TAB_STICKY_TOP = 64;
+  var QI_TAB_HEIGHT = 48;
+  var QI_FAV_BEAT_MS = 620;
 
   var qiShopId = 0;
   var qiShop = null;
@@ -192,19 +196,19 @@
       '</div>' +
       '</div>' +
 
-      '<section class="qi_shop_section">' +
+      '<section class="qi_shop_section" id="qi-section-overview">' +
       '<h2 class="qi-section-title">店铺介绍</h2>' +
       '<div class="qi_shop_content">' + qiTextToBr(shop.content || shop.summary || '暂无详细介绍') + '</div>' +
       '</section>' +
 
-      '<section class="qi_shop_section">' +
+      '<section class="qi_shop_section" id="qi-section-dishes">' +
       '<h2 class="qi-section-title">招牌菜品</h2>' +
       (dishHtml
         ? '<div class="qi_shop_dish_grid">' + dishHtml + '</div>'
         : '<p class="qi_shop_empty_tip">这家店还没有上传菜品</p>') +
       '</section>' +
 
-      '<section class="qi_shop_section">' +
+      '<section class="qi_shop_section" id="qi-section-comments">' +
       '<h2 class="qi-section-title">用户评价<span class="qi_comment_total" id="qi-comment-total">共 0 条</span></h2>' +
       '<div class="qi_comment_list" id="qi-comment-list"></div>' +
       '<div class="qi_comment_more qi-hidden" id="qi-comment-more-wrap">' +
@@ -226,8 +230,135 @@
 
     qiRenderCommentForm();
     qiBindEvents();
+    qiInitDetailTabs(dishes.length > 0);
     qiLoadFavoriteState();
     qiLoadComments(1, true);
+  }
+
+  /* ==================== 区块 Tab 导航 ==================== */
+  function qiInitDetailTabs(hasDishes) {
+    var host = document.getElementById('qi-detail-tabs');
+    if (!host) return;
+    host.classList.remove('qi-hidden');
+
+    var btns = host.querySelectorAll('.qi-detail-tab');
+    for (var i = 0; i < btns.length; i++) {
+      var target = btns[i].getAttribute('data-target');
+      var section = target ? document.getElementById(target) : null;
+      if (!section) {
+        btns[i].classList.add('qi-hidden');
+        continue;
+      }
+      if (target === 'qi-section-dishes' && !hasDishes) {
+        btns[i].classList.add('qi-detail-tab--disabled');
+        btns[i].setAttribute('disabled', 'disabled');
+        btns[i].title = '这家店还没有上传菜品';
+      }
+    }
+
+    host.onclick = function (e) {
+      var btn = e.target.closest('.qi-detail-tab');
+      if (!btn || btn.disabled) return;
+      var id = btn.getAttribute('data-target');
+      var section = id ? document.getElementById(id) : null;
+      if (!section) return;
+      var top = section.getBoundingClientRect().top + window.pageYOffset -
+        (QI_TAB_STICKY_TOP + QI_TAB_HEIGHT + 8);
+      if ('scrollBehavior' in document.documentElement.style) {
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      } else {
+        window.scrollTo(0, top);
+      }
+      qiSetActiveTab(id);
+      console.log('[店铺详情] Tab 跳转到', id);
+    };
+
+    qiBindTabScrollSync();
+  }
+
+  function qiSetActiveTab(id) {
+    var btns = document.querySelectorAll('#qi-detail-tabs .qi-detail-tab');
+    for (var i = 0; i < btns.length; i++) {
+      if (btns[i].getAttribute('data-target') === id) {
+        btns[i].classList.add('qi-active');
+      } else {
+        btns[i].classList.remove('qi-active');
+      }
+    }
+  }
+
+  function qiBindTabScrollSync() {
+    var ticking = false;
+    var raf = window.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      raf(function () {
+        var line = QI_TAB_STICKY_TOP + QI_TAB_HEIGHT + 12;
+        var ids = ['qi-section-overview', 'qi-section-dishes', 'qi-section-comments'];
+        var current = ids[0];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (!el) continue;
+          if (el.getBoundingClientRect().top <= line) current = ids[i];
+        }
+        qiSetActiveTab(current);
+        ticking = false;
+      });
+    }, false);
+  }
+
+  /* ==================== 图片灯箱 ==================== */
+  function qiOpenLightbox(src, alt) {
+    if (!src) return;
+    var box = document.getElementById('qi-lightbox');
+    var img = document.getElementById('qi-lightbox-img');
+    if (!box || !img) return;
+    img.src = src;
+    img.alt = alt || '店铺图片';
+    box.classList.add('qi-lightbox--open');
+    document.body.classList.add('qi-no-scroll');
+  }
+
+  function qiCloseLightbox() {
+    var box = document.getElementById('qi-lightbox');
+    if (!box) return;
+    box.classList.remove('qi-lightbox--open');
+    document.body.classList.remove('qi-no-scroll');
+  }
+
+  function qiBindLightbox() {
+    if (!qiRootEl) return;
+    qiRootEl.addEventListener('click', function (e) {
+      var img = e.target.closest('.qi_shop_hero_media img, .qi-dish-card .qi-cover img');
+      if (!img) return;
+      e.preventDefault();
+      e.stopPropagation();
+      qiOpenLightbox(img.getAttribute('src'), img.getAttribute('alt'));
+    });
+    var box = document.getElementById('qi-lightbox');
+    if (box) {
+      box.onclick = function (e) {
+        if (e.target === box) qiCloseLightbox();
+      };
+    }
+    var closeBtn = document.getElementById('qi-lightbox-close');
+    if (closeBtn) closeBtn.onclick = qiCloseLightbox;
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (box && box.classList.contains('qi-lightbox--open')) qiCloseLightbox();
+    });
+  }
+
+  /* 收藏按钮心跳动画（不改变原有收藏逻辑） */
+  function qiPlayFavBeat(btn) {
+    if (!btn) return;
+    btn.classList.remove('qi-fav-beat');
+    void btn.offsetWidth;
+    btn.classList.add('qi-fav-beat');
+    setTimeout(function () {
+      btn.classList.remove('qi-fav-beat');
+    }, QI_FAV_BEAT_MS);
   }
 
   /* ==================== 评价表单 ==================== */
@@ -473,6 +604,7 @@
       }
       qiFavOn = !qiFavOn;
       qiUpdateFavBtn();
+      qiPlayFavBeat(btn);
       console.log('[店铺详情] 收藏状态切换为', qiFavOn, res.data);
       qiToast(qiFavOn ? '已收藏该店铺' : '已取消收藏', 'success');
     });
@@ -506,6 +638,7 @@
     }
     qiShopId = parseInt(raw, 10);
     qiRenderSkeleton();
+    qiBindLightbox();
 
     qiApi('/shops/' + qiShopId).then(function (res) {
       if (!res || res.code !== 0 || !res.data || !res.data.shop) {

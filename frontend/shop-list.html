@@ -9,8 +9,9 @@
 </head>
 <!--
 姓名：齐英伊 | 学号：24001010829
-时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-文件说明：食刻店铺列表页，支持分类、口味、排序筛选与分页浏览
+时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻店铺列表页，支持分类、口味、排序筛选与分页浏览；新增关键词搜索、关键词高亮、
+          网格/列表视图切换、卡片快捷预览弹层与回到顶部按钮
 -->
 <body data-nav="shop-list">
   <header id="qi-header"></header>
@@ -31,6 +32,16 @@
         <div class="qi-list-count">共 <strong id="qi-list-total">--</strong> 家店铺</div>
       </div>
 
+      <div class="qi-list-toolbar">
+        <div class="qi-list-search">
+          <span class="qi-list-search-icon">⌕</span>
+          <input type="text" id="qi-list-search-input" maxlength="40" placeholder="搜店名 / 菜品 / 标签" autocomplete="off" />
+          <button type="button" class="qi-btn qi-btn-primary qi-btn-sm" id="qi-list-search-btn">搜索</button>
+          <button type="button" class="qi-list-search-clear" id="qi-list-search-clear">清除</button>
+        </div>
+        <p class="qi-list-search-tip">输入关键词后自动搜索，按回车可立即查询</p>
+      </div>
+
       <section class="qi-filter-card">
         <div class="qi-filter-row">
           <span class="qi-filter-label">分类</span>
@@ -46,7 +57,13 @@
         </div>
         <div class="qi-filter-foot">
           <span class="qi-filter-summary" id="qi-filter-summary">当前：全部分类 · 全部口味 · 默认排序</span>
-          <button type="button" class="qi-filter-reset" id="qi-filter-reset">重置筛选</button>
+          <div class="qi-filter-foot-right">
+            <div class="qi-view-switch" id="qi-view-switch">
+              <button type="button" class="qi-view-btn qi-active" data-view="grid">▦ 网格</button>
+              <button type="button" class="qi-view-btn" data-view="list">☰ 列表</button>
+            </div>
+            <button type="button" class="qi-filter-reset" id="qi-filter-reset">重置筛选</button>
+          </div>
         </div>
       </section>
 
@@ -54,6 +71,15 @@
       <div id="qi-list-page"></div>
     </div>
   </main>
+
+  <div class="qi-preview-mask" id="qi-preview-mask">
+    <div class="qi-preview-card" role="dialog" aria-modal="true" aria-label="店铺快速预览">
+      <button type="button" class="qi-preview-close" id="qi-preview-close" title="关闭">✕</button>
+      <div class="qi-preview-body" id="qi-preview-body"></div>
+    </div>
+  </div>
+
+  <button type="button" class="qi-list-backtop" id="qi-list-backtop">↑ 回到顶部</button>
 
   <footer id="qi-footer"></footer>
 

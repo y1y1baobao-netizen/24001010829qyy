@@ -1,17 +1,30 @@
 /*
 姓名：齐英伊 | 学号：24001010829
-时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
-文件说明：食刻搜索页脚本，负责关键词搜索、搜索历史 localStorage 管理与结果分页渲染
+时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
+文件说明：食刻搜索页脚本，负责关键词搜索、搜索历史 localStorage 管理与结果分页渲染；
+          新增热门搜索词条、历史记录标签化展示与结果标题/卡片关键词高亮
 */
 
 (function () {
   'use strict';
 
   var QI_HISTORY_KEY = 'qi_search_history';
-  var QI_HOT_WORDS = ['火锅', '咖啡', '冒菜', '甜品', '日料', '烧烤', '玉林', '太古里'];
+  var QI_HOT_WORDS = ['火锅', '川菜', '咖啡', '甜品', '日料', '烧烤'];
   var QI_PAGE_SIZE = 8;
 
   var qiState = { kw: '', page: 1, total: 0 };
+
+  /* 先转义再高亮，避免关键词夹带 HTML 造成 XSS */
+  function qiHighlight(text, kw) {
+    var safe = qiEscapeHtml(text === null || text === undefined ? '' : text);
+    var key = String(kw || '').trim();
+    if (!key) return safe;
+    var escKey = qiEscapeHtml(key).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var reg = new RegExp(escKey, 'gi');
+    return safe.replace(reg, function (hit) {
+      return '<mark class="qi-kw-mark">' + hit + '</mark>';
+    });
+  }
 
   /* ==================== 搜索历史 ==================== */
   function qiGetHistory() {
@@ -81,8 +94,8 @@
       '<span class="qi-search-badge">' + qiEscapeHtml(shop.category_name || '美食') + '</span>' +
       '</div>' +
       '<div class="qi-shop-card-body">' +
-      '<h3 class="qi-shop-card-name">' + qiEscapeHtml(shop.name) + '</h3>' +
-      '<p class="qi-shop-card-summary">' + qiEscapeHtml(shop.summary || '') + '</p>' +
+      '<h3 class="qi-shop-card-name">' + qiHighlight(shop.name, qiState.kw) + '</h3>' +
+      '<p class="qi-shop-card-summary">' + qiHighlight(shop.summary || '', qiState.kw) + '</p>' +
       '<div class="qi-shop-card-meta">' +
       '<span>' + qiRenderStars(shop.rating) + '</span>' +
       '<span class="qi-search-cost">人均<strong>¥' + qiFormatMoney(shop.avg_cost) + '</strong></span>' +
@@ -116,8 +129,9 @@
       host.innerHTML = '';
       return;
     }
-    host.innerHTML = '<h2 class="qi-result-title">搜索「<em>' + qiEscapeHtml(qiState.kw) + '</em>」</h2>' +
-      '<span class="qi-result-count">共找到 <strong>' + qiState.total + '</strong> 家店铺</span>';
+    host.innerHTML = '<h2 class="qi-result-title">搜索「' + qiHighlight(qiState.kw, qiState.kw) + '」</h2>' +
+      '<span class="qi-result-count">找到 <strong>' + qiState.total + '</strong> 家与“' +
+      qiEscapeHtml(qiState.kw) + '”相关的店铺</span>';
   }
 
   function qiShowSkeleton() {
