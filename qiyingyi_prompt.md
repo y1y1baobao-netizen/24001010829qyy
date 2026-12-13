@@ -273,3 +273,13 @@
 
 （处理：用 Windows API 把 VSCode 窗口置前并最大化，在资源管理器里展开 backend（controllers / middleware / models / node_modules / routes / scripts / services / sql / utils / .env / app.js / db.js / package.json / qi_database.md / qi_interface.md）、docs、frontend/admin 等层级后截屏，裁出侧栏区域并按 2.6 倍放大，输出 docs/report/images/17-project-tree-vscode.png（561×2022）；报告文件未做任何改动。）
 ```
+## 2026-12-13（十七次） | 大模型：DeepSeek-V4.1-Flash
+
+```text
+你把有用的都展示出来
+
+（处理：VSCode 资源管理器一屏放不下完整目录树，改为输出两张实拍图：
+1. 17-project-tree-vscode.png——backend 展开（controllers、middleware、models、node_modules、routes、scripts、services、sql、utils、.env、app.js、db.js、package.json、qi_database.md、qi_interface.md）+ docs + frontend/admin 8 个页面 + css/fonts/images/js/libs；
+2. 17-project-tree-vscode-2.png——.trae、docs、frontend 全部子目录与 admin 8 页、根目录 about.html～register.html 等页面文件。
+两张均为 VSCode 窗口实拍后裁剪放大，报告文件未改动。）
+```
