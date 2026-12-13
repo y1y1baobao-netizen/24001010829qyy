@@ -12,6 +12,7 @@ node_modules/
 项目说明.txt
 *.docx
 *.doc
+*.pdf
 
 # 本地运行时日志与进程文件
 *.log
