@@ -98,14 +98,14 @@ npm start
 | 序号 | 页面文件 | 页面名称 | 层级 | 主要功能 |
 | --- | --- | --- | --- | --- |
 | 1 | index.html | 首页 | 一级 | 分类入口、帖子 feed、城市切换、搜索 |
-| 2 | shop-list.html | 店铺列表 | 二级 | 分类筛选、关键词、排序、分页 |
-| 3 | shop-detail.html | 店铺详情 | 三级 | URL 传参 id、店铺信息、菜品、评论、收藏 |
+| 2 | shop-list.html | 店铺列表 | 二级 | 关键词搜索与高亮、分类/口味/排序筛选、网格/列表切换、快速预览弹层、分页、回到顶部 |
+| 3 | shop-detail.html | 店铺详情 | 三级 | URL 传参 id、Tab 锚点导航、图片灯箱、店铺信息、菜品、评论、收藏动画 |
 | 4 | dish-detail.html | 菜品详情 | 三级 | URL 传参 id、菜品详情与所属店铺 |
 | 5 | post-detail.html | 帖子详情 | 三级 | URL 传参 id、帖子正文、作者、关联店铺 |
 | 6 | login.html | 登录 | — | 表单校验、图形验证码、token 保存 |
 | 7 | register.html | 注册 | — | 表单校验、用户名唯一性 |
 | 8 | profile.html | 个人中心 | — | 用户信息、收藏、我的评论、退出登录 |
-| 9 | search.html | 搜索结果 | — | 关键词搜索、结果过滤、搜索历史 |
+| 9 | search.html | 搜索结果 | — | 关键词搜索、结果过滤、热门搜索、搜索历史、关键词高亮 |
 | 10 | ai-route.html | AI 探店路线 | — | 参数选择、路线生成、Canvas 地图 |
 | 11 | about.html | 关于我们 | — | 静态内容、项目信息 |
 | 12 | database.html | 数据说明 | — | 数据库表与统计信息 |
@@ -127,6 +127,9 @@ npm start
 | 10 | 扩展 | Canvas 2D 自绘地图 | 28 家店铺按 x/y 坐标映射成散点，分类着色、评分决定半径，支持悬浮高亮与点击跳转 | 自定义坐标系 + 命中检测 |
 | 11 | 扩展 | Service Worker | 全站离线缓存（stale-while-revalidate），断网仍可打开已访问页面 | manifest.json + sw.js 注册 |
 | 12 | 扩展 | Web Speech API | AI 路线页"语音朗读"，把站点顺序与 AI 建议合成为中文语音播报 | speechSynthesis + SpeechSynthesisUtterance |
+| 13 | JS | 关键词高亮与视图切换 | 列表页命中词打高亮、网格/列表视图切换并记忆 | input 防抖 350ms / 点击切换 |
+| 14 | JS | 弹层与灯箱 | 卡片快捷预览弹层、详情页图片放大灯箱 | 点击触发，ESC / 点遮罩关闭 |
+| 15 | JS | 滚动监听 | 详情页 Tab 吸顶与滚动高亮、列表页回到顶部 | scroll + IntersectionObserver |
 
 ## 接口清单（摘要，详见 backend/qi_interface.md）
 

@@ -446,3 +446,37 @@ kw=火锅&page=1&size=8
 | frontend/ai-route.html | 口味 chip 从 8 个美食扩为"十一大类 + 美食细项"共 ~22 个 |
 | frontend/js/qi_ai_route.js | qiBindTastes 从单 host 改为批量绑定所有 .qi-ai-chips |
 | frontend/css/qi_ai_route.css | 新增 .qi-ai-chip-group-title 样式 |
+
+---
+
+### 修改：GET /api/shops（新增 kw 关键词参数）
+
+- 接口路径：`/api/shops`
+- HTTP 方法：GET
+- 修改时间：2026-12-13
+- 请求参数（新增 `kw`，可与分类/口味/排序叠加）：
+
+```text
+GET /api/shops?page=1&size=8&categoryId=1&taste=火锅&sort=rating&kw=火锅
+```
+
+| 参数 | 必填 | 说明 |
+| --- | --- | --- |
+| kw | 否 | 关键词，匹配店铺名称 / 简介 / 标签（LIKE 模糊匹配） |
+
+- 响应格式（示例，节选）：
+
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "total": 2,
+    "page": 1,
+    "size": 3,
+    "list": [
+      { "id": 9, "name": "山城老灶火锅", "rating": 4.7, "avg_cost": 118, "tags": "火锅,重庆,牛油" }
+    ]
+  }
+}
+```
