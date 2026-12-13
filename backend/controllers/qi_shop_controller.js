@@ -21,19 +21,21 @@ async function qiGetCategories(qi_req, qi_res) {
   return qiOk(qi_res, qi_list);
 }
 
-// GET /api/shops?page=1&size=8&categoryId=&taste=&sort=default
+// GET /api/shops?page=1&size=8&categoryId=&taste=&sort=default&kw=
 async function qiGetShops(qi_req, qi_res) {
   const { qi_page, qi_size, qi_offset } = qiPageParams(qi_req.query, 8);
   const qi_category_id = parseInt(qi_req.query.categoryId, 10) || null;
   const qi_taste = qi_req.query.taste ? String(qi_req.query.taste).trim() : '';
   const qi_sort = qi_req.query.sort === 'rating' ? 'rating' : 'default';
+  const qi_kw = qi_req.query.kw ? String(qi_req.query.kw).trim() : '';
 
   const qi_result = await qi_shop_model.qiShopList({
     qi_offset,
     qi_size,
     qi_category_id,
     qi_taste,
-    qi_sort
+    qi_sort,
+    qi_kw
   });
 
   return qiOk(qi_res, {

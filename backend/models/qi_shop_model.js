@@ -22,7 +22,7 @@ async function qiCategoryList() {
 }
 
 // 店铺分页列表
-async function qiShopList({ qi_offset, qi_size, qi_category_id, qi_taste, qi_sort }) {
+async function qiShopList({ qi_offset, qi_size, qi_category_id, qi_taste, qi_sort, qi_kw }) {
   const qi_where = ['s.status = 1'];
   const qi_params = [];
 
@@ -33,6 +33,11 @@ async function qiShopList({ qi_offset, qi_size, qi_category_id, qi_taste, qi_sor
   if (qi_taste) {
     qi_where.push('s.tags LIKE ?');
     qi_params.push(qiLike(qi_taste));
+  }
+  // 关键词：名称 / 简介 / 标签 任一匹配
+  if (qi_kw) {
+    qi_where.push('(s.name LIKE ? OR s.summary LIKE ? OR s.tags LIKE ?)');
+    qi_params.push(qiLike(qi_kw), qiLike(qi_kw), qiLike(qi_kw));
   }
 
   const qi_where_sql = 'WHERE ' + qi_where.join(' AND ');
