@@ -578,6 +578,25 @@
     var btn = document.getElementById('qi-shop-fav');
     if (btn) btn.disabled = true;
 
+    // 离线模式：写入 IndexedDB 队列，联网后由 qi_common.js 自动同步
+    if (!navigator.onLine && typeof qiOfflineEnqueue === 'function') {
+      var qiOffAction = qiFavOn ? 'remove' : 'add';
+      qiOfflineEnqueue(qiShopId, qiOffAction).then(function () {
+        qiFavBusy = false;
+        if (btn) btn.disabled = false;
+        qiFavOn = !qiFavOn;
+        qiUpdateFavBtn();
+        qiPlayFavBeat(btn);
+        qiToast('当前离线，操作已缓存，联网后自动同步', 'success');
+      }).catch(function (qiErr) {
+        qiFavBusy = false;
+        if (btn) btn.disabled = false;
+        console.error('[店铺详情] 离线收藏缓存失败', qiErr);
+        qiToast('离线缓存失败，请稍后重试', 'error');
+      });
+      return;
+    }
+
     var request;
     if (qiFavOn) {
       request = qiApi('/favorites/' + qiShopId, { method: 'DELETE' });

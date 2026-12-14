@@ -17,6 +17,7 @@
     { key: 'map', name: '美食地图', href: 'map.html' },
     { key: 'search', name: '搜索', href: 'search.html' },
     { key: 'ai-route', name: 'AI探店', href: 'ai-route.html' },
+    { key: 'taste', name: '口味画像', href: 'taste.html' },
     { key: 'about', name: '关于', href: 'about.html' },
     { key: 'profile', name: '我的', href: 'profile.html' },
     { key: 'database', name: '数据库调试', href: 'database.html' }
@@ -449,6 +450,314 @@
     document.head.appendChild(link);
   }
 
+  /* ==================== 离线收藏队列（IndexedDB + 联网自动同步） ==================== */
+  var QI_OFFLINE_DB = 'qi_shike_offline';
+  var QI_OFFLINE_STORE = 'favorites';
+  var qiOfflineTipEl = null;
+
+  function qiOfflineOpen() {
+    return new Promise(function (qiResolve, qiReject) {
+      if (!window.indexedDB) {
+        qiReject(new Error('浏览器不支持 IndexedDB'));
+        return;
+      }
+      var qiReq = window.indexedDB.open(QI_OFFLINE_DB, 1);
+      qiReq.onupgradeneeded = function () {
+        var qiDb = qiReq.result;
+        if (!qiDb.objectStoreNames.contains(QI_OFFLINE_STORE)) {
+          qiDb.createObjectStore(QI_OFFLINE_STORE, { keyPath: 'id', autoIncrement: true });
+        }
+      };
+      qiReq.onsuccess = function () { qiResolve(qiReq.result); };
+      qiReq.onerror = function () { qiReject(qiReq.error); };
+    });
+  }
+
+  // 读取全部待同步操作
+  function qiOfflineAll() {
+    return qiOfflineOpen().then(function (qiDb) {
+      return new Promise(function (qiResolve, qiReject) {
+        var qiTx = qiDb.transaction(QI_OFFLINE_STORE, 'readonly');
+        var qiReq = qiTx.objectStore(QI_OFFLINE_STORE).getAll();
+        qiReq.onsuccess = function () { qiResolve(qiReq.result || []); };
+        qiReq.onerror = function () { qiReject(qiReq.error); };
+      });
+    });
+  }
+
+  // 删除已同步的记录
+  function qiOfflineRemove(qiIds) {
+    return qiOfflineOpen().then(function (qiDb) {
+      return new Promise(function (qiResolve, qiReject) {
+        var qiTx = qiDb.transaction(QI_OFFLINE_STORE, 'readwrite');
+        var qiStore = qiTx.objectStore(QI_OFFLINE_STORE);
+        qiIds.forEach(function (qiId) { qiStore.delete(qiId); });
+        qiTx.oncomplete = function () { qiResolve(); };
+        qiTx.onerror = function () { qiReject(qiTx.error); };
+      });
+    });
+  }
+
+  // 离线时写入队列：qiOfflineEnqueue(shopId, 'add' | 'remove')
+  function qiOfflineEnqueue(qiShopId, qiAction) {
+    return qiOfflineOpen().then(function (qiDb) {
+      return new Promise(function (qiResolve, qiReject) {
+        var qiTx = qiDb.transaction(QI_OFFLINE_STORE, 'readwrite');
+        qiTx.objectStore(QI_OFFLINE_STORE).add({
+          shopId: Number(qiShopId),
+          action: qiAction === 'remove' ? 'remove' : 'add',
+          createdAt: Date.now()
+        });
+        qiTx.oncomplete = function () {
+          console.log('[离线队列] 已缓存操作', qiShopId, qiAction);
+          qiResolve();
+        };
+        qiTx.onerror = function () { qiReject(qiTx.error); };
+      });
+    }).then(function () {
+      return qiOfflineRefreshBadge();
+    });
+  }
+
+  // 左下角待同步提示条
+  function qiOfflineBadge(qiCount) {
+    if (!document.body) return;
+    if (!qiOfflineTipEl) {
+      qiOfflineTipEl = document.createElement('div');
+      qiOfflineTipEl.className = 'qi-offline-tip';
+      document.body.appendChild(qiOfflineTipEl);
+    }
+    if (qiCount > 0) {
+      qiOfflineTipEl.textContent = (navigator.onLine ? '正在同步离线收藏…' : '当前离线') +
+        ' · 待同步 ' + qiCount + ' 条';
+      qiOfflineTipEl.classList.add('qi-offline-tip-show');
+    } else {
+      qiOfflineTipEl.classList.remove('qi-offline-tip-show');
+    }
+  }
+
+  function qiOfflineRefreshBadge() {
+    return qiOfflineAll().then(function (qiItems) {
+      qiOfflineBadge(qiItems.length);
+      return qiItems.length;
+    }).catch(function (qiErr) {
+      console.error('[离线队列] 读取失败', qiErr);
+      return 0;
+    });
+  }
+
+  // 逐条同步到后端
+  function qiOfflineSyncOne(qiItem) {
+    var qiToken = qiGetToken();
+    var qiUrl = qiItem.action === 'remove'
+      ? '/api/favorites/' + qiItem.shopId
+      : '/api/favorites';
+    var qiOptions = {
+      method: qiItem.action === 'remove' ? 'DELETE' : 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + qiToken }
+    };
+    if (qiItem.action !== 'remove') qiOptions.body = JSON.stringify({ shopId: qiItem.shopId });
+
+    return fetch(qiUrl, qiOptions)
+      .then(function (qiRes) { return qiRes.json(); })
+      .then(function (qiBody) {
+        // 成功、已收藏（1003）、未收藏（404）都视为该操作已完成
+        var qiDone = qiBody && (qiBody.code === 0 || qiBody.code === 1003 || qiBody.code === 404);
+        console.log('[离线队列] 同步结果', qiItem, qiBody);
+        return qiDone ? qiItem.id : null;
+      })
+      .catch(function (qiErr) {
+        console.error('[离线队列] 同步失败', qiItem, qiErr);
+        return null;
+      });
+  }
+
+  // 联网后自动同步队列
+  function qiOfflineFlush() {
+    if (!navigator.onLine || !qiGetToken()) return Promise.resolve(0);
+    return qiOfflineAll().then(function (qiItems) {
+      if (!qiItems.length) {
+        qiOfflineBadge(0);
+        return 0;
+      }
+      console.log('[离线队列] 开始同步 ' + qiItems.length + ' 条');
+      return qiItems.reduce(function (qiPrev, qiItem) {
+        return qiPrev.then(function (qiDoneIds) {
+          return qiOfflineSyncOne(qiItem).then(function (qiDoneId) {
+            if (qiDoneId) qiDoneIds.push(qiDoneId);
+            return qiDoneIds;
+          });
+        });
+      }, Promise.resolve([])).then(function (qiDoneIds) {
+        return qiOfflineRemove(qiDoneIds).then(function () {
+          qiOfflineBadge(0);
+          if (qiDoneIds.length) qiToast('已同步 ' + qiDoneIds.length + ' 条离线收藏', 'success');
+          return qiDoneIds.length;
+        });
+      });
+    }).catch(function (qiErr) {
+      console.error('[离线队列] 同步异常', qiErr);
+      return 0;
+    });
+  }
+
+  function qiOfflineInit() {
+    if (!window.indexedDB) return;
+    qiOfflineRefreshBadge();
+    window.addEventListener('online', function () {
+      qiToast('网络已恢复，开始同步离线收藏', 'info');
+      qiOfflineFlush();
+    });
+    window.addEventListener('offline', function () {
+      qiToast('已进入离线模式，收藏会先存到本地', 'info');
+      qiOfflineRefreshBadge();
+    });
+  }
+
+  /* ==================== 全局命令面板（Ctrl / ⌘ + K） ==================== */
+  var qiPaletteEl = null;
+  var qiPaletteItems = [];
+  var qiPaletteIndex = 0;
+  var qiPaletteShops = null;
+
+  function qiPaletteBuildItems(qiKeyword) {
+    var qiKw = (qiKeyword || '').trim().toLowerCase();
+    var qiItems = [];
+    QI_NAV_LIST.forEach(function (qiItem) {
+      qiItems.push({ type: '页面', title: qiItem.name, desc: qiItem.href, href: qiItem.href });
+    });
+    [
+      { title: '个人中心', href: 'profile.html' },
+      { title: '登录', href: 'login.html' },
+      { title: '注册', href: 'register.html' },
+      { title: '管理后台', href: 'admin/login.html' }
+    ].forEach(function (qiItem) {
+      qiItems.push({ type: '页面', title: qiItem.title, desc: qiItem.href, href: qiItem.href });
+    });
+    (qiPaletteShops || []).forEach(function (qiShop) {
+      qiItems.push({
+        type: '店铺',
+        title: qiShop.name,
+        desc: (qiShop.category_name || '') + ' · 人均 ' + (qiShop.avg_cost || 0) + ' 元',
+        href: 'shop-detail.html?id=' + qiShop.id
+      });
+    });
+    if (!qiKw) return qiItems.slice(0, 12);
+    return qiItems.filter(function (qiItem) {
+      return (qiItem.title + ' ' + (qiItem.desc || '')).toLowerCase().indexOf(qiKw) > -1;
+    }).slice(0, 12);
+  }
+
+  function qiPaletteRender(qiKeyword) {
+    qiPaletteItems = qiPaletteBuildItems(qiKeyword);
+    if (qiPaletteIndex >= qiPaletteItems.length) qiPaletteIndex = 0;
+    var qiList = qiPaletteEl.querySelector('.qi-palette-list');
+    if (!qiPaletteItems.length) {
+      qiList.innerHTML = '<li class="qi-palette-empty">没有匹配的页面或店铺</li>';
+      return;
+    }
+    qiList.innerHTML = qiPaletteItems.map(function (qiItem, qiIdx) {
+      return '<li class="qi-palette-item' + (qiIdx === qiPaletteIndex ? ' qi-palette-on' : '') +
+        '" data-idx="' + qiIdx + '">' +
+        '<span class="qi-palette-type qi-palette-type-' + (qiItem.type === '店铺' ? 'shop' : 'page') + '">' + qiItem.type + '</span>' +
+        '<span class="qi-palette-title">' + qiEscapeHtml(qiItem.title) + '</span>' +
+        '<span class="qi-palette-desc">' + qiEscapeHtml(qiItem.desc || '') + '</span>' +
+        '</li>';
+    }).join('');
+  }
+
+  function qiPaletteGo() {
+    var qiItem = qiPaletteItems[qiPaletteIndex];
+    if (!qiItem) return;
+    qiPaletteClose();
+    location.href = qiItem.href;
+  }
+
+  function qiPaletteOpen() {
+    if (!qiPaletteEl) return;
+    qiPaletteEl.hidden = false;
+    qiPaletteIndex = 0;
+    var qiInput = qiPaletteEl.querySelector('.qi-palette-input');
+    qiInput.value = '';
+    qiPaletteRender('');
+    setTimeout(function () { qiInput.focus(); }, 30);
+    if (qiPaletteShops === null) {
+      fetch('/api/shops?size=100')
+        .then(function (qiRes) { return qiRes.json(); })
+        .then(function (qiBody) {
+          qiPaletteShops = (qiBody && qiBody.code === 0 && qiBody.data && qiBody.data.list) ? qiBody.data.list : [];
+          console.log('[命令面板] 店铺索引就绪，共 ' + qiPaletteShops.length + ' 家');
+          if (!qiPaletteEl.hidden) qiPaletteRender(qiPaletteEl.querySelector('.qi-palette-input').value);
+        })
+        .catch(function (qiErr) {
+          qiPaletteShops = [];
+          console.error('[命令面板] 店铺索引加载失败', qiErr);
+        });
+    }
+  }
+
+  function qiPaletteClose() {
+    if (qiPaletteEl) qiPaletteEl.hidden = true;
+  }
+
+  function qiPaletteInit() {
+    if (!document.body || document.getElementById('qi-palette')) return;
+    qiPaletteEl = document.createElement('div');
+    qiPaletteEl.className = 'qi-palette';
+    qiPaletteEl.id = 'qi-palette';
+    qiPaletteEl.hidden = true;
+    qiPaletteEl.innerHTML = '<div class="qi-palette-mask"></div>' +
+      '<div class="qi-palette-box" role="dialog" aria-label="命令面板">' +
+      '<input class="qi-palette-input" type="text" placeholder="搜索页面或店铺…" autocomplete="off" />' +
+      '<ul class="qi-palette-list"></ul>' +
+      '<p class="qi-palette-foot"><span>↑ ↓ 选择</span><span>Enter 打开</span><span>Esc 关闭</span><span>Ctrl / ⌘ + K 唤起</span></p>' +
+      '</div>';
+    document.body.appendChild(qiPaletteEl);
+
+    qiPaletteEl.querySelector('.qi-palette-mask').addEventListener('click', qiPaletteClose);
+    var qiInput = qiPaletteEl.querySelector('.qi-palette-input');
+    qiInput.addEventListener('input', function () {
+      qiPaletteIndex = 0;
+      qiPaletteRender(qiInput.value);
+    });
+    qiPaletteEl.querySelector('.qi-palette-list').addEventListener('click', function (qiEvent) {
+      var qiRow = qiEvent.target.closest('.qi-palette-item');
+      if (!qiRow) return;
+      qiPaletteIndex = Number(qiRow.getAttribute('data-idx')) || 0;
+      qiPaletteGo();
+    });
+
+    document.addEventListener('keydown', function (qiEvent) {
+      var qiIsCmdK = (qiEvent.ctrlKey || qiEvent.metaKey) && (qiEvent.key === 'k' || qiEvent.key === 'K');
+      if (qiIsCmdK) {
+        qiEvent.preventDefault();
+        if (qiPaletteEl.hidden) qiPaletteOpen(); else qiPaletteClose();
+        return;
+      }
+      if (qiPaletteEl.hidden) return;
+      if (qiEvent.key === 'Escape') {
+        qiEvent.preventDefault();
+        qiPaletteClose();
+      } else if (qiEvent.key === 'ArrowDown') {
+        qiEvent.preventDefault();
+        if (qiPaletteItems.length) {
+          qiPaletteIndex = (qiPaletteIndex + 1) % qiPaletteItems.length;
+          qiPaletteRender(qiPaletteEl.querySelector('.qi-palette-input').value);
+        }
+      } else if (qiEvent.key === 'ArrowUp') {
+        qiEvent.preventDefault();
+        if (qiPaletteItems.length) {
+          qiPaletteIndex = (qiPaletteIndex - 1 + qiPaletteItems.length) % qiPaletteItems.length;
+          qiPaletteRender(qiPaletteEl.querySelector('.qi-palette-input').value);
+        }
+      } else if (qiEvent.key === 'Enter') {
+        qiEvent.preventDefault();
+        qiPaletteGo();
+      }
+    });
+    console.log('[命令面板] 已就绪：Ctrl / ⌘ + K 可随时唤起');
+  }
+
   /* ==================== 自动初始化 ==================== */
   function qiAutoInit() {
     if (document.getElementById('qi-header')) {
@@ -460,6 +769,8 @@
     qiBindScroll();
     qiInjectManifest();
     qiRegisterSW();
+    qiOfflineInit();
+    qiPaletteInit();
   }
 
   /* ==================== 导出到 window ==================== */
@@ -483,6 +794,10 @@
   window.qiRequireLogin = qiRequireLogin;
   window.qiFormatMoney = qiFormatMoney;
   window.qiImgFallback = qiImgFallback;
+  window.qiOfflineEnqueue = qiOfflineEnqueue;
+  window.qiOfflineFlush = qiOfflineFlush;
+  window.qiOfflineRefreshBadge = qiOfflineRefreshBadge;
+  window.qiPaletteOpen = qiPaletteOpen;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', qiAutoInit);

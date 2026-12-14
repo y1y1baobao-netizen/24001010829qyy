@@ -1303,3 +1303,158 @@ table {
     transform: translateY(0);
   }
 }
+
+/* ==================== 全局命令面板（Ctrl / ⌘ + K） ==================== */
+.qi-palette {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.qi-palette[hidden] {
+  display: none;
+}
+
+.qi-palette-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.42);
+  backdrop-filter: blur(2px);
+  animation: qi_palette_fade 0.16s ease-out;
+}
+
+.qi-palette-box {
+  position: relative;
+  width: 620px;
+  max-width: calc(100% - 48px);
+  margin: 120px auto 0;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  animation: qi_palette_pop 0.18s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.qi-palette-input {
+  width: 100%;
+  padding: 18px 22px;
+  font-size: 16px;
+  font-family: var(--qi-font);
+  color: var(--qi-text);
+  border: none;
+  border-bottom: 1px solid var(--qi-border);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.qi-palette-list {
+  max-height: 380px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.qi-palette-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.qi-palette-item.qi-palette-on {
+  background: var(--qi-primary-light);
+}
+
+.qi-palette-type {
+  flex-shrink: 0;
+  width: 40px;
+  padding: 2px 0;
+  font-size: 11px;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.qi-palette-type-page {
+  color: #5b7bc4;
+  background: #eef3ff;
+}
+
+.qi-palette-type-shop {
+  color: var(--qi-primary);
+  background: var(--qi-primary-light);
+}
+
+.qi-palette-title {
+  font-size: 14px;
+  color: var(--qi-text);
+}
+
+.qi-palette-desc {
+  flex: 1;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--qi-sub);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.qi-palette-empty {
+  padding: 26px 0;
+  font-size: 13px;
+  color: var(--qi-sub);
+  text-align: center;
+}
+
+.qi-palette-foot {
+  display: flex;
+  gap: 16px;
+  margin: 0;
+  padding: 10px 18px;
+  font-size: 11px;
+  color: var(--qi-sub);
+  background: #fafafa;
+  border-top: 1px solid var(--qi-border);
+}
+
+@keyframes qi_palette_fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes qi_palette_pop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==================== 离线收藏待同步提示 ==================== */
+.qi-offline-tip {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  z-index: 900;
+  padding: 9px 16px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(34, 34, 34, 0.9);
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.qi-offline-tip.qi-offline-tip-show {
+  opacity: 1;
+  transform: translateY(0);
+}
