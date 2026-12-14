@@ -480,3 +480,83 @@ GET /api/shops?page=1&size=8&categoryId=1&taste=火锅&sort=rating&kw=火锅
   }
 }
 ```
+---
+
+## GET /api/recommend/taste
+
+口味画像：依据当前登录用户的收藏与评价行为，生成五维口味雷达、品类偏好权重与价位习惯。
+
+- 接口路径：`/api/recommend/taste`
+- HTTP 方法：`GET`
+- 请求头：`Authorization: Bearer <token>`
+- 请求参数：无
+- 响应格式（示例）：
+
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "cold_start": false,
+    "radar": [
+      { "name": "麻辣重口", "value": 56 },
+      { "name": "清淡养生", "value": 46 },
+      { "name": "甜品咖啡", "value": 58 },
+      { "name": "性价比", "value": 70 },
+      { "name": "口碑热度", "value": 94 }
+    ],
+    "summary": {
+      "favorite_count": 3,
+      "comment_count": 4,
+      "top_category": "美食",
+      "top_tags": ["火锅", "川菜", "甜品"],
+      "avg_cost": 118,
+      "price_band": "100 - 200 元"
+    },
+    "category_rank": [{ "name": "美食", "weight": 7 }, { "name": "甜品", "weight": 3 }]
+  }
+}
+```
+
+- 修改时间：2026-12-14
+
+## GET /api/recommend/personal
+
+个性化推荐：对全部在架店铺按「标签相似度 40% + 品类偏好 20% + 评分 25% + 价位匹配 15%」加权打分，排除已收藏店铺，返回带理由的推荐列表。
+
+- 接口路径：`/api/recommend/personal`
+- HTTP 方法：`GET`
+- 请求头：`Authorization: Bearer <token>`
+- 请求参数：
+
+| 参数 | 必填 | 说明 |
+| --- | --- | --- |
+| size | 否 | 返回条数，默认 8，范围 1 - 20 |
+
+- 响应格式（示例，节选）：
+
+```json
+{
+  "code": 0,
+  "msg": "ok",
+  "data": {
+    "cold_start": false,
+    "avg_cost": 118,
+    "total": 8,
+    "list": [
+      {
+        "id": 3,
+        "name": "陈麻婆川菜馆",
+        "category_name": "美食",
+        "avg_cost": 96,
+        "rating": 4.8,
+        "score": 95.6,
+        "matched_tags": ["川菜", "家常"],
+        "reasons": ["口味标签「川菜、家常」与你常吃的一致", "人均 96 元贴近你的 118 元习惯"]
+      }
+    ]
+  }
+}
+```
+
+- 修改时间：2026-12-14

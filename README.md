@@ -21,7 +21,7 @@
 
 | 层次 | 技术 |
 | --- | --- |
-| 前端 | 原生 HTML、CSS、JavaScript、Canvas 2D、本地 ECharts、Web Speech API、Service Worker（PWA） |
+| 前端 | 原生 HTML、CSS、JavaScript、Canvas 2D、本地 ECharts、Web Speech API、Service Worker（PWA）、IndexedDB |
 | 后端 | Node.js + Express（RESTful + MVC，接口前缀 `/api/`，端口 9829） |
 | 数据库 | MySQL（库名 `qi_shike_food`） |
 | AI | DashScope OpenAI 兼容接口（qwen-turbo），密钥仅存后端 `.env` |
@@ -29,7 +29,8 @@
 
 ## 核心功能
 
-- 前台 13 页：首页、店铺列表、**城市美食地图**、店铺详情、菜品详情、帖子详情、搜索、AI 探店路线、登录、注册、个人中心、关于、数据库说明
+- 前台 14 页：首页、店铺列表、**城市美食地图**、**口味画像**、店铺详情、菜品详情、帖子详情、搜索、AI 探店路线、登录、注册、个人中心、关于、数据库说明
+- 扩展功能 6 项：Canvas 自绘美食地图、PWA 离线缓存、AI 路线语音播报、口味画像与个性化推荐、IndexedDB 离线收藏队列、全局命令面板（Ctrl / ⌘ + K）
 - 后台 8 页：管理端首页、登录、仪表盘、店铺/菜品/分类/用户/评论管理
 - 路线算法：时间窗 + 预算 + 口味偏好约束下的贪心最近邻 + 2-opt 局部优化
 - 仪表盘：3 个 ECharts 图表，全部由 SQL 聚合接口驱动
@@ -110,6 +111,7 @@ npm start
 | 11 | about.html | 关于我们 | — | 静态内容、项目信息 |
 | 12 | database.html | 数据说明 | — | 数据库表与统计信息 |
 | 13 | map.html | 城市美食地图 | — | Canvas 自绘店铺分布、分类/价位/评分筛选联动、悬浮提示 |
+| 14 | taste.html | 口味画像 | — | 五维口味雷达（Canvas 动画）、品类权重、个性化推荐与理由 |
 
 ## JavaScript 效果与动画一览
 
@@ -130,6 +132,9 @@ npm start
 | 13 | JS | 关键词高亮与视图切换 | 列表页命中词打高亮、网格/列表视图切换并记忆 | input 防抖 350ms / 点击切换 |
 | 14 | JS | 弹层与灯箱 | 卡片快捷预览弹层、详情页图片放大灯箱 | 点击触发，ESC / 点遮罩关闭 |
 | 15 | JS | 滚动监听 | 详情页 Tab 吸顶与滚动高亮、列表页回到顶部 | scroll + IntersectionObserver |
+| 16 | 扩展 | 口味画像与推荐 | 读取收藏/评价构建五维雷达（麻辣/清淡/甜味/性价比/口碑），再按标签 40% + 品类 20% + 评分 25% + 价位 15% 加权打分并生成推荐理由 | /api/recommend/taste + /api/recommend/personal |
+| 17 | 扩展 | 离线收藏队列 | 断网时收藏操作写入 IndexedDB，online 事件触发后逐条上报后端并提示同步结果 | IndexedDB + online/offline 事件 |
+| 18 | 扩展 | 全局命令面板 | 任意页面 Ctrl / ⌘ + K 唤起，检索页面与全部店铺，↑↓ 选择、Enter 打开、Esc 关闭 | keydown + 本地索引
 
 ## 接口清单（摘要，详见 backend/qi_interface.md）
 

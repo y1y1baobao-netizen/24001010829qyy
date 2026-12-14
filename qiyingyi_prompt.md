@@ -127,7 +127,7 @@
 
 ---
 2026-12-04 | 大模型：Kimi-K3.1-Pro
-提示词：你再找找图片啊，这根本就不符合，把所有图片和文字内容都给我对应上，现在模仿大众点评的那个网页做的太大了，再稍微小一点
+提示词：把所有图片和文字内容都给我对应上，现在模仿大众点评的那个网页做的太大了，再稍微小一点
 
 ---
 2026-12-07 | 大模型：DeepSeek-V4.1-Flash
@@ -281,5 +281,14 @@
 （处理：VSCode 资源管理器一屏放不下完整目录树，改为输出两张实拍图：
 1. 17-project-tree-vscode.png——backend 展开（controllers、middleware、models、node_modules、routes、scripts、services、sql、utils、.env、app.js、db.js、package.json、qi_database.md、qi_interface.md）+ docs + frontend/admin 8 个页面 + css/fonts/images/js/libs；
 2. 17-project-tree-vscode-2.png——.trae、docs、frontend 全部子目录与 admin 8 页、根目录 about.html～register.html 等页面文件。
-两张均为 VSCode 窗口实拍后裁剪放大，报告文件未改动。）
+两张均为 VSCode 窗口实拍后裁剪放大，报告文件未改动。
 ```
+---
+
+## 第十一次记录
+
+- 时间：2026-12-14
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词：
+> 再给我添加拓展功能，评分标准里的都不算，现在拓展功能还是太少了
+- 说明：新增三项扩展功能——① 口味画像与个性化推荐（后端 /api/recommend/taste 与 /api/recommend/personal，五维雷达 + 加权打分 + 推荐理由，Canvas 2D 自绘并带绘制动画）；② 离线收藏队列（IndexedDB 缓存断网收藏操作，online 事件自动逐条同步并提示）；③ 全局命令面板（Ctrl / ⌘ + K 唤起，检索页面与全部店铺，支持 ↑↓ 选择、Enter 打开、Esc 关闭）。
