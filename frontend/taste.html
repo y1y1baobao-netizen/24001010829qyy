@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：口味画像与个性化推荐页，Canvas 2D 自绘五维口味雷达图，展示依据收藏与评价行为生成的画像与推荐结果
+  -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的口味画像 | 食刻 · 城市美食探索</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/qi_common.css" />
+  <link rel="stylesheet" href="css/qi_taste.css" />
+</head>
+<body data-nav="taste">
+  <header id="qi-header"></header>
+
+  <main class="qi-main">
+    <div class="qi-container">
+      <section class="qi-taste-hero">
+        <div>
+          <h1 class="qi-taste-hero-title">我的口味画像</h1>
+          <p class="qi-taste-hero-sub">系统读取你的收藏与评价记录，构建五维口味雷达，再对全城在架店铺加权打分，给出带理由的个性化推荐。</p>
+        </div>
+        <div class="qi-taste-hero-actions">
+          <button class="qi-taste-btn" id="qi-taste-refresh" type="button">重新计算</button>
+          <a class="qi-taste-btn qi-taste-btn-ghost" href="shop-list.html">去逛逛</a>
+        </div>
+      </section>
+
+      <section class="qi-taste-empty" id="qi-taste-login" hidden>
+        <h2>登录后才能生成口味画像</h2>
+        <p>画像依据你的收藏与评价记录计算，请先登录（测试账号：foodie_lin / 123456）。</p>
+        <a class="qi-taste-btn" href="login.html?redirect=taste.html">去登录</a>
+      </section>
+
+      <section class="qi-taste-layout" id="qi-taste-body" hidden>
+        <aside class="qi-taste-card">
+          <div class="qi-taste-card-head">
+            <h2 class="qi-taste-card-title">五维口味雷达</h2>
+            <span class="qi-taste-tag" id="qi-taste-mode">基于行为数据</span>
+          </div>
+          <div class="qi-taste-canvas-wrap">
+            <canvas id="qi-taste-canvas"></canvas>
+            <div class="qi-taste-tip" id="qi-taste-tip" hidden></div>
+          </div>
+          <ul class="qi-taste-dims" id="qi-taste-dims"></ul>
+
+          <div class="qi-taste-summary">
+            <div class="qi-taste-summary-item"><strong id="qi-taste-fav">0</strong><span>收藏店铺</span></div>
+            <div class="qi-taste-summary-item"><strong id="qi-taste-cmt">0</strong><span>发表评价</span></div>
+            <div class="qi-taste-summary-item"><strong id="qi-taste-cost">--</strong><span>习惯人均</span></div>
+          </div>
+          <p class="qi-taste-band" id="qi-taste-band">常去价位：--</p>
+          <div class="qi-taste-tags" id="qi-taste-tags"></div>
+        </aside>
+
+        <div class="qi-taste-main">
+          <section class="qi-taste-card">
+            <h2 class="qi-taste-card-title">品类偏好权重</h2>
+            <ul class="qi-taste-rank" id="qi-taste-rank"></ul>
+          </section>
+
+          <section class="qi-taste-card qi-taste-reco">
+            <div class="qi-taste-card-head">
+              <h2 class="qi-taste-card-title">为你推荐</h2>
+              <span class="qi-taste-reco-hint" id="qi-taste-reco-hint">按匹配度排序</span>
+            </div>
+            <div class="qi-taste-list" id="qi-taste-list"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="qi-footer"></footer>
+
+  <script src="js/qi_common.js"></script>
+  <script src="js/qi_taste.js"></script>
+</body>
+</html>

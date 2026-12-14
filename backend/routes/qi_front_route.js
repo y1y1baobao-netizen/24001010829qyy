@@ -10,6 +10,7 @@ const qi_shop_controller = require('../controllers/qi_shop_controller');
 const qi_comment_controller = require('../controllers/qi_comment_controller');
 const qi_user_controller = require('../controllers/qi_user_controller');
 const qi_favorite_controller = require('../controllers/qi_favorite_controller');
+const qi_recommend_controller = require('../controllers/qi_recommend_controller');
 
 const qi_router = express.Router();
 
@@ -43,5 +44,9 @@ qi_router.get('/user/comments', qiAuth, qi_user_controller.qiMyComments);
 qi_router.get('/favorites', qiAuth, qi_favorite_controller.qiFavoriteList);
 qi_router.post('/favorites', qiAuth, qi_favorite_controller.qiFavoriteCreate);
 qi_router.delete('/favorites/:shopId', qiAuth, qi_favorite_controller.qiFavoriteDelete);
+
+// 口味画像与个性化推荐（扩展功能）
+qi_router.get('/recommend/taste', qiAuth, qi_recommend_controller.qiTasteProfile);
+qi_router.get('/recommend/personal', qiAuth, qi_recommend_controller.qiPersonalRecommend);
 
 module.exports = qi_router;

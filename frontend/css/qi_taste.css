@@ -1,0 +1,386 @@
+/*
+姓名：齐英伊 | 学号：24001010829
+时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
+文件说明：口味画像与个性化推荐页样式——双栏布局、五维雷达画布、品类权重条与推荐卡片
+*/
+
+.qi-taste-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  color: #fff;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #ff5a1f 0%, #ff8a3d 48%, #ffb56b 100%);
+  box-shadow: 0 10px 26px rgba(255, 90, 31, 0.24);
+}
+
+.qi-taste-hero-title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.qi-taste-hero-sub {
+  margin: 0;
+  max-width: 720px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.qi-taste-hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.qi-taste-btn {
+  display: inline-block;
+  padding: 9px 20px;
+  font-size: 14px;
+  color: var(--qi-primary);
+  background: #fff;
+  border: 1px solid #fff;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.qi-taste-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+
+.qi-taste-btn-ghost {
+  color: #fff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.qi-taste-empty {
+  padding: 48px;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--qi-shadow);
+}
+
+.qi-taste-empty h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.qi-taste-empty p {
+  margin: 0 0 20px;
+  color: var(--qi-sub);
+}
+
+.qi-taste-empty .qi-taste-btn {
+  color: #fff;
+  background: var(--qi-primary);
+  border-color: var(--qi-primary);
+}
+
+.qi-taste-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.qi-taste-card {
+  padding: 22px 24px 24px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--qi-shadow);
+}
+
+.qi-taste-card + .qi-taste-card {
+  margin-top: 20px;
+}
+
+.qi-taste-layout > .qi-taste-card {
+  width: 440px;
+  flex-shrink: 0;
+}
+
+.qi-taste-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qi-taste-card-title {
+  margin: 0 0 14px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--qi-text);
+}
+
+.qi-taste-card-head .qi-taste-card-title {
+  margin-bottom: 0;
+}
+
+.qi-taste-tag {
+  padding: 3px 10px;
+  font-size: 12px;
+  color: var(--qi-primary);
+  background: var(--qi-primary-light);
+  border-radius: 10px;
+}
+
+.qi-taste-canvas-wrap {
+  position: relative;
+  margin-top: 14px;
+}
+
+.qi-taste-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 320px;
+}
+
+.qi-taste-tip {
+  position: absolute;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #fff;
+  background: rgba(34, 34, 34, 0.86);
+  border-radius: 6px;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translate(-50%, -140%);
+}
+
+.qi-taste-dims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qi-taste-dims li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--qi-sub);
+  background: #fafafa;
+  border: 1px solid var(--qi-border);
+  border-radius: 14px;
+}
+
+.qi-taste-dims b {
+  color: var(--qi-primary);
+  font-size: 13px;
+}
+
+.qi-taste-summary {
+  display: flex;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--qi-border);
+}
+
+.qi-taste-summary-item {
+  flex: 1;
+  text-align: center;
+}
+
+.qi-taste-summary-item strong {
+  display: block;
+  font-size: 22px;
+  color: var(--qi-primary);
+}
+
+.qi-taste-summary-item span {
+  font-size: 12px;
+  color: var(--qi-sub);
+}
+
+.qi-taste-band {
+  margin: 14px 0 8px;
+  font-size: 13px;
+  color: var(--qi-sub);
+}
+
+.qi-taste-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.qi-taste-tags em {
+  padding: 4px 10px;
+  font-size: 12px;
+  font-style: normal;
+  color: var(--qi-primary);
+  background: var(--qi-primary-light);
+  border-radius: 12px;
+}
+
+.qi-taste-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.qi-taste-rank {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qi-taste-rank li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.qi-taste-rank li:last-child {
+  margin-bottom: 0;
+}
+
+.qi-taste-rank-name {
+  width: 96px;
+  color: var(--qi-text);
+}
+
+.qi-taste-rank-bar {
+  flex: 1;
+  height: 8px;
+  background: #f2f2f2;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.qi-taste-rank-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ff5a1f, #ffb56b);
+  transition: width 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.qi-taste-rank-val {
+  width: 34px;
+  text-align: right;
+  color: var(--qi-sub);
+}
+
+.qi-taste-reco-hint {
+  font-size: 12px;
+  color: var(--qi-sub);
+}
+
+.qi-taste-list {
+  margin-top: 14px;
+}
+
+.qi-taste-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--qi-border);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.qi-taste-item + .qi-taste-item {
+  margin-top: 12px;
+}
+
+.qi-taste-item:hover {
+  border-color: var(--qi-primary);
+  box-shadow: var(--qi-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.qi-taste-item-cover {
+  width: 108px;
+  height: 82px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f2f2f2;
+}
+
+.qi-taste-item-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qi-taste-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.qi-taste-item-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.qi-taste-item-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--qi-text);
+  text-decoration: none;
+}
+
+.qi-taste-item-name:hover {
+  color: var(--qi-primary);
+}
+
+.qi-taste-score {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--qi-primary);
+}
+
+.qi-taste-score b {
+  font-size: 17px;
+}
+
+.qi-taste-item-meta {
+  margin: 6px 0 8px;
+  font-size: 12px;
+  color: var(--qi-sub);
+}
+
+.qi-taste-item-reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.qi-taste-item-reasons span {
+  padding: 3px 8px;
+  font-size: 11px;
+  color: #8a4b16;
+  background: #fff6ec;
+  border-radius: 10px;
+}
+
+.qi-taste-item-reasons span.qi-taste-reason-hot {
+  color: var(--qi-primary);
+  background: var(--qi-primary-light);
+}
+
+.qi-taste-loading {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--qi-sub);
+  font-size: 13px;
+}
