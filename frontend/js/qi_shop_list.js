@@ -95,6 +95,7 @@
       '</div>' +
       '<div class="qi-shop-card-foot">' +
       '<button type="button" class="qi-card-preview" data-preview-id="' + qiEscapeHtml(shop.id) + '">快速查看</button>' +
+      '<button type="button" class="qi-card-compare" data-compare-id="' + qiEscapeHtml(shop.id) + '">加入对比</button>' +
       '</div>' +
       '</div>' +
       '</a>';
@@ -309,6 +310,7 @@
           qiState.kw ? '没有找到与「' + qiState.kw + '」相关的店铺' : '暂无符合条件的店铺',
           qiState.kw ? '试试更短的关键词，或点击清除后重新筛选' : '试试取消口味标签或切换分类');
         if (qiPageEl) qiPageEl.innerHTML = '';
+        qiLoadScatter();
         return;
       }
 
@@ -319,6 +321,8 @@
       }
       qiGridEl.innerHTML = html;
       qiApplyView();
+      qiSyncCompareButtons();
+      qiLoadScatter();
 
       qiRenderPagination(document.querySelector('#qi-list-page'), qiState.total, qiState.page,
         QI_PAGE_SIZE, function (p) {
@@ -403,9 +407,15 @@
       };
     }
 
-    /* 关键词搜索：输入防抖 350ms，回车立即查询 */
+    /* 关键词搜索：输入防抖 350ms，回车立即查询；同时触发联想下拉 */
     if (qiSearchInputEl) {
       qiSearchInputEl.oninput = function () {
+        var val = qiSearchInputEl.value.trim();
+        if (qiSuggestTimer) clearTimeout(qiSuggestTimer);
+        qiSuggestTimer = setTimeout(function () {
+          qiSuggestTimer = null;
+          qiFetchSuggest(val);
+        }, QI_SUGGEST_DEBOUNCE);
         if (qiSearchTimer) clearTimeout(qiSearchTimer);
         qiSearchTimer = setTimeout(function () {
           qiSearchTimer = null;
@@ -413,8 +423,28 @@
         }, QI_KW_DEBOUNCE);
       };
       qiSearchInputEl.onkeydown = function (e) {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          if (qiSuggestList.length) {
+            e.preventDefault();
+            qiMoveSuggest(e.key === 'ArrowDown' ? 1 : -1);
+            return;
+          }
+        }
+        if (e.key === 'Escape') {
+          qiCloseSuggest();
+          return;
+        }
         if (e.key !== 'Enter') return;
         e.preventDefault();
+        if (qiSuggestTimer) {
+          clearTimeout(qiSuggestTimer);
+          qiSuggestTimer = null;
+        }
+        if (qiSuggestIndex > -1 && qiSuggestList[qiSuggestIndex]) {
+          qiUseSuggest(qiSuggestList[qiSuggestIndex]);
+          return;
+        }
+        qiCloseSuggest();
         if (qiSearchTimer) {
           clearTimeout(qiSearchTimer);
           qiSearchTimer = null;
@@ -467,9 +497,16 @@
       };
     }
 
-    /* 卡片快捷预览 */
+    /* 卡片快捷预览 + 多店对比 */
     if (qiGridEl) {
       qiGridEl.onclick = function (e) {
+        var cmpBtn = e.target.closest('.qi-card-compare');
+        if (cmpBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          qiToggleCompare(cmpBtn.getAttribute('data-compare-id'));
+          return;
+        }
         var previewBtn = e.target.closest('.qi-card-preview');
         if (!previewBtn) return;
         e.preventDefault();
@@ -493,8 +530,13 @@
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;
       if (mask && mask.classList.contains('qi-preview-mask--open')) qiClosePreview();
+      qiCloseCompare();
+      qiCloseSuggest();
     });
 
+    qiBindSuggest();
+    qiBindCompare();
+    qiBindScatter();
     qiBindBackTop();
   }
 
@@ -539,6 +581,343 @@
         window.scrollTo(0, 0);
       }
     };
+  }
+
+  /* ==================== 搜索联想（扩展功能） ==================== */
+  var QI_SUGGEST_DEBOUNCE = 220;
+  var qiSuggestTimer = null;
+  var qiSuggestEl = null;
+  var qiSuggestList = [];
+  var qiSuggestIndex = -1;
+
+  function qiCloseSuggest() {
+    if (!qiSuggestEl) return;
+    qiSuggestEl.hidden = true;
+    qiSuggestEl.innerHTML = '';
+    qiSuggestList = [];
+    qiSuggestIndex = -1;
+  }
+
+  function qiRenderSuggest(list, kw) {
+    if (!qiSuggestEl) return;
+    qiSuggestList = list || [];
+    if (!qiSuggestList.length) {
+      qiCloseSuggest();
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < qiSuggestList.length; i++) {
+      var s = qiSuggestList[i];
+      html += '<button type="button" class="qi-suggest-item' + (i === qiSuggestIndex ? ' qi-suggest-item--on' : '') +
+        '" data-suggest-id="' + qiEscapeHtml(s.id) + '">' +
+        '<span class="qi-suggest-name">' + qiHighlight(s.name, kw) + '</span>' +
+        '<span class="qi-suggest-meta">' + qiEscapeHtml(s.category_name || '美食') +
+        ' · 人均¥' + qiFormatMoney(s.avg_cost) + ' · ' + (Number(s.rating) || 0).toFixed(1) + ' 分</span>' +
+        '</button>';
+    }
+    qiSuggestEl.innerHTML = html;
+    qiSuggestEl.hidden = false;
+  }
+
+  function qiFetchSuggest(kw) {
+    if (!kw) {
+      qiCloseSuggest();
+      return;
+    }
+    qiApi('/shops?size=6&kw=' + encodeURIComponent(kw)).then(function (res) {
+      if (!res || res.code !== 0 || !res.data) {
+        console.error('[店铺列表] 联想查询失败', res);
+        qiCloseSuggest();
+        return;
+      }
+      qiRenderSuggest((res.data.list || []).slice(0, 6), kw);
+    });
+  }
+
+  function qiMoveSuggest(step) {
+    if (!qiSuggestList.length) return;
+    qiSuggestIndex += step;
+    if (qiSuggestIndex < 0) qiSuggestIndex = qiSuggestList.length - 1;
+    if (qiSuggestIndex >= qiSuggestList.length) qiSuggestIndex = 0;
+    qiRenderSuggest(qiSuggestList, qiSearchInputEl ? qiSearchInputEl.value.trim() : '');
+  }
+
+  function qiUseSuggest(shop) {
+    if (!shop) return;
+    if (qiSearchInputEl) qiSearchInputEl.value = shop.name;
+    qiCloseSuggest();
+    qiState.kw = shop.name;
+    qiState.page = 1;
+    qiUpdateUrl();
+    qiLoadShops();
+    console.log('[店铺列表] 使用联想结果', shop.name);
+  }
+
+  function qiBindSuggest() {
+    qiSuggestEl = document.getElementById('qi-list-suggest');
+    if (!qiSuggestEl || !qiSearchInputEl) return;
+
+    qiSuggestEl.onclick = function (e) {
+      var btn = e.target.closest('.qi-suggest-item');
+      if (!btn) return;
+      var id = btn.getAttribute('data-suggest-id');
+      for (var i = 0; i < qiSuggestList.length; i++) {
+        if (String(qiSuggestList[i].id) === String(id)) {
+          qiUseSuggest(qiSuggestList[i]);
+          return;
+        }
+      }
+    };
+
+    document.addEventListener('click', function (e) {
+      if (!qiSuggestEl || qiSuggestEl.hidden) return;
+      if (qiSuggestEl.contains(e.target) || e.target === qiSearchInputEl) return;
+      qiCloseSuggest();
+    });
+  }
+
+  /* ==================== 多店对比（扩展功能） ==================== */
+  var QI_COMPARE_MAX = 3;
+  var qiCompareList = [];
+
+  function qiCompareHas(id) {
+    for (var i = 0; i < qiCompareList.length; i++) {
+      if (String(qiCompareList[i].id) === String(id)) return true;
+    }
+    return false;
+  }
+
+  function qiFindShop(id) {
+    for (var i = 0; i < qiState.list.length; i++) {
+      if (String(qiState.list[i].id) === String(id)) return qiState.list[i];
+    }
+    for (var j = 0; j < qiCompareList.length; j++) {
+      if (String(qiCompareList[j].id) === String(id)) return qiCompareList[j];
+    }
+    return null;
+  }
+
+  function qiToggleCompare(id) {
+    var shop = qiFindShop(id);
+    if (!shop) return;
+    var idx = -1;
+    for (var i = 0; i < qiCompareList.length; i++) {
+      if (String(qiCompareList[i].id) === String(id)) idx = i;
+    }
+    if (idx > -1) {
+      qiCompareList.splice(idx, 1);
+    } else {
+      if (qiCompareList.length >= QI_COMPARE_MAX) {
+        qiToast('最多同时对比 ' + QI_COMPARE_MAX + ' 家店铺', 'info');
+        return;
+      }
+      qiCompareList.push(shop);
+    }
+    qiRenderCompareBar();
+    qiSyncCompareButtons();
+  }
+
+  function qiSyncCompareButtons() {
+    var btns = document.querySelectorAll('.qi-card-compare');
+    for (var i = 0; i < btns.length; i++) {
+      var on = qiCompareHas(btns[i].getAttribute('data-compare-id'));
+      btns[i].classList.toggle('qi-card-compare--on', on);
+      btns[i].textContent = on ? '已加入对比' : '加入对比';
+    }
+  }
+
+  function qiRenderCompareBar() {
+    var bar = document.getElementById('qi-compare-bar');
+    var countEl = document.getElementById('qi-compare-count');
+    var chipsEl = document.getElementById('qi-compare-chips');
+    if (!bar) return;
+    if (countEl) countEl.textContent = String(qiCompareList.length);
+    if (chipsEl) {
+      var html = '';
+      for (var i = 0; i < qiCompareList.length; i++) {
+        html += '<span class="qi-compare-chip">' + qiEscapeHtml(qiCompareList[i].name) +
+          '<button type="button" class="qi-compare-chip-del" data-compare-del="' +
+          qiEscapeHtml(qiCompareList[i].id) + '" title="移除">✕</button></span>';
+      }
+      chipsEl.innerHTML = html;
+    }
+    bar.hidden = qiCompareList.length === 0;
+  }
+
+  function qiCompareRow(label, fn) {
+    var html = '<tr><th>' + label + '</th>';
+    for (var i = 0; i < qiCompareList.length; i++) {
+      html += '<td>' + fn(qiCompareList[i]) + '</td>';
+    }
+    return html + '</tr>';
+  }
+
+  function qiOpenCompare() {
+    var mask = document.getElementById('qi-compare-mask');
+    var body = document.getElementById('qi-compare-body');
+    if (!mask || !body) return;
+    if (qiCompareList.length < 2) {
+      qiToast('至少选择 2 家店铺才能对比', 'info');
+      return;
+    }
+    var head = '<tr><th>项目</th>';
+    for (var i = 0; i < qiCompareList.length; i++) {
+      head += '<td class="qi-compare-shop">' + qiEscapeHtml(qiCompareList[i].name) + '</td>';
+    }
+    head += '</tr>';
+
+    var html = '<h3 class="qi-compare-title">店铺对比（' + qiCompareList.length + ' 家）</h3>' +
+      '<table class="qi-compare-table">' + head +
+      qiCompareRow('分类', function (s) { return qiEscapeHtml(s.category_name || '美食'); }) +
+      qiCompareRow('评分', function (s) { return qiRenderStars(s.rating) + ' ' + (Number(s.rating) || 0).toFixed(1); }) +
+      qiCompareRow('人均', function (s) { return '¥' + qiFormatMoney(s.avg_cost); }) +
+      qiCompareRow('营业时间', function (s) { return qiTimeText(s.open_time) + ' - ' + qiTimeText(s.close_time); }) +
+      qiCompareRow('建议停留', function (s) { return (Number(s.stay_minutes) || 60) + ' 分钟'; }) +
+      qiCompareRow('地址', function (s) { return qiEscapeHtml(s.address || '待补充'); }) +
+      qiCompareRow('标签', function (s) { return qiEscapeHtml(String(s.tags || '').split(',').slice(0, 3).join(' · ') || '—'); }) +
+      qiCompareRow('详情', function (s) {
+        return '<a class="qi-btn qi-btn-ghost qi-btn-sm" href="shop-detail.html?id=' +
+          encodeURIComponent(s.id) + '">查看</a>';
+      }) +
+      '</table>';
+    body.innerHTML = html;
+    mask.classList.add('qi-compare-mask--open');
+    document.body.classList.add('qi-no-scroll');
+  }
+
+  function qiCloseCompare() {
+    var mask = document.getElementById('qi-compare-mask');
+    if (!mask) return;
+    mask.classList.remove('qi-compare-mask--open');
+    document.body.classList.remove('qi-no-scroll');
+  }
+
+  function qiBindCompare() {
+    var openBtn = document.getElementById('qi-compare-open');
+    if (openBtn) openBtn.onclick = qiOpenCompare;
+    var clearBtn = document.getElementById('qi-compare-clear');
+    if (clearBtn) {
+      clearBtn.onclick = function () {
+        qiCompareList = [];
+        qiRenderCompareBar();
+        qiSyncCompareButtons();
+        qiToast('已清空对比列表', 'info');
+      };
+    }
+    var chips = document.getElementById('qi-compare-chips');
+    if (chips) {
+      chips.onclick = function (e) {
+        var del = e.target.closest('.qi-compare-chip-del');
+        if (!del) return;
+        qiToggleCompare(del.getAttribute('data-compare-del'));
+      };
+    }
+    var mask = document.getElementById('qi-compare-mask');
+    if (mask) {
+      mask.onclick = function (e) {
+        if (e.target === mask) qiCloseCompare();
+      };
+    }
+    var closeBtn = document.getElementById('qi-compare-close');
+    if (closeBtn) closeBtn.onclick = qiCloseCompare;
+  }
+
+  /* ==================== 人均 × 评分散点图（扩展功能，ECharts 本地依赖） ==================== */
+  var qiScatterChart = null;
+
+  function qiScatterQuery() {
+    var qs = '?page=1&size=100';
+    if (qiState.categoryId) qs += '&categoryId=' + encodeURIComponent(qiState.categoryId);
+    if (qiState.taste) qs += '&taste=' + encodeURIComponent(qiState.taste);
+    if (qiState.kw) qs += '&kw=' + encodeURIComponent(qiState.kw);
+    return qs;
+  }
+
+  function qiRenderScatter(list) {
+    if (!qiScatterChart) return;
+    var points = [];
+    for (var i = 0; i < list.length; i++) {
+      var s = list[i];
+      points.push([Number(s.avg_cost) || 0, Number(s.rating) || 0, s.name, s.id]);
+    }
+    qiScatterChart.setOption({
+      grid: { left: 56, right: 24, top: 24, bottom: 44 },
+      tooltip: {
+        trigger: 'item',
+        formatter: function (p) {
+          return p.data[2] + '<br/>人均 ¥' + p.data[0] + ' · 评分 ' + p.data[1];
+        }
+      },
+      xAxis: {
+        name: '人均（元）',
+        nameTextStyle: { color: '#8a8a8a' },
+        axisLine: { lineStyle: { color: '#e2e2e2' } },
+        axisLabel: { color: '#8a8a8a' },
+        splitLine: { lineStyle: { color: '#f2f2f2' } }
+      },
+      yAxis: {
+        name: '评分',
+        min: 3.5,
+        max: 5,
+        nameTextStyle: { color: '#8a8a8a' },
+        axisLine: { lineStyle: { color: '#e2e2e2' } },
+        axisLabel: { color: '#8a8a8a' },
+        splitLine: { lineStyle: { color: '#f2f2f2' } }
+      },
+      series: [{
+        type: 'scatter',
+        data: points,
+        symbolSize: function (v) {
+          return 10 + (v[1] - 3.5) * 16;
+        },
+        itemStyle: {
+          color: 'rgba(255, 90, 31, 0.72)',
+          borderColor: '#ff5a1f',
+          borderWidth: 1
+        },
+        emphasis: { itemStyle: { color: '#ff5a1f' } }
+      }]
+    }, true);
+  }
+
+  function qiLoadScatter() {
+    if (!qiScatterChart) return;
+    qiApi('/shops' + qiScatterQuery()).then(function (res) {
+      if (!res || res.code !== 0 || !res.data) {
+        console.error('[店铺列表] 散点图数据加载失败', res);
+        return;
+      }
+      var list = res.data.list || [];
+      qiRenderScatter(list);
+      var desc = document.getElementById('qi-scatter-desc');
+      if (desc) desc.textContent = '共 ' + list.length + ' 家 · 圆点越大表示评分越高，点击圆点可快速查看';
+    });
+  }
+
+  function qiBindScatter() {
+    var host = document.getElementById('qi-scatter-chart');
+    if (!host) return;
+    if (typeof echarts === 'undefined') {
+      console.error('[店铺列表] ECharts 未加载，散点图不可用');
+      return;
+    }
+    qiScatterChart = echarts.init(host);
+    qiScatterChart.on('click', function (p) {
+      if (p && p.data && p.data[3] !== undefined) qiOpenPreview(p.data[3]);
+    });
+    window.addEventListener('resize', function () {
+      if (qiScatterChart) qiScatterChart.resize();
+    });
+    var toggle = document.getElementById('qi-scatter-toggle');
+    if (toggle) {
+      toggle.onclick = function () {
+        var body = document.getElementById('qi-scatter-body');
+        if (!body) return;
+        body.hidden = !body.hidden;
+        toggle.textContent = body.hidden ? '展开' : '收起';
+        if (!body.hidden) qiScatterChart.resize();
+      };
+    }
   }
 
   /* ==================== 初始化 ==================== */

@@ -6,13 +6,13 @@
   <title>店铺列表 | 食刻 · 城市美食探索</title>
   <link rel="stylesheet" href="css/qi_common.css" />
   <link rel="stylesheet" href="css/qi_shop_list.css" />
+  <!--
+  姓名：齐英伊 | 学号：24001010829
+  时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
+  文件说明：食刻店铺列表页，支持分类、口味、排序筛选与分页浏览；新增关键词搜索、关键词高亮、
+            网格/列表视图切换、卡片快捷预览弹层与回到顶部按钮
+  -->
 </head>
-<!--
-姓名：齐英伊 | 学号：24001010829
-时间：2026-12-13 | 大模型：DeepSeek-V4.1-Flash
-文件说明：食刻店铺列表页，支持分类、口味、排序筛选与分页浏览；新增关键词搜索、关键词高亮、
-          网格/列表视图切换、卡片快捷预览弹层与回到顶部按钮
--->
 <body data-nav="shop-list">
   <header id="qi-header"></header>
 
@@ -38,8 +38,9 @@
           <input type="text" id="qi-list-search-input" maxlength="40" placeholder="搜店名 / 菜品 / 标签" autocomplete="off" />
           <button type="button" class="qi-btn qi-btn-primary qi-btn-sm" id="qi-list-search-btn">搜索</button>
           <button type="button" class="qi-list-search-clear" id="qi-list-search-clear">清除</button>
+          <div class="qi-suggest" id="qi-list-suggest" hidden></div>
         </div>
-        <p class="qi-list-search-tip">输入关键词后自动搜索，按回车可立即查询</p>
+        <p class="qi-list-search-tip">输入关键词后自动搜索，按回车可立即查询；输入时会给出店铺联想，↑↓ 选择、Esc 关闭</p>
       </div>
 
       <section class="qi-filter-card">
@@ -67,10 +68,41 @@
         </div>
       </section>
 
+      <!-- 人均 × 评分分布散点图：ECharts 本地依赖，点击圆点可直接打开快捷预览 -->
+      <section class="qi-scatter-card" id="qi-scatter-card">
+        <div class="qi-scatter-head">
+          <h2 class="qi-scatter-title">人均 × 评分 分布</h2>
+          <span class="qi-scatter-desc" id="qi-scatter-desc">全部店铺 · 圆点越大表示评分越高</span>
+          <button type="button" class="qi-scatter-toggle" id="qi-scatter-toggle">收起</button>
+        </div>
+        <div class="qi-scatter-body" id="qi-scatter-body">
+          <div class="qi-scatter-chart" id="qi-scatter-chart"></div>
+        </div>
+      </section>
+
       <div class="qi-shop-grid" id="qi-shop-grid"></div>
       <div id="qi-list-page"></div>
     </div>
   </main>
+
+  <!-- 多店对比：勾选后底部出现对比条，可打开对比表 -->
+  <div class="qi-compare-bar" id="qi-compare-bar" hidden>
+    <div class="qi-compare-bar-inner">
+      <span class="qi-compare-bar-title">已选 <strong id="qi-compare-count">0</strong> / 3 家</span>
+      <div class="qi-compare-chips" id="qi-compare-chips"></div>
+      <div class="qi-compare-actions">
+        <button type="button" class="qi-btn qi-btn-primary qi-btn-sm" id="qi-compare-open">开始对比</button>
+        <button type="button" class="qi-compare-clear" id="qi-compare-clear">清空</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="qi-compare-mask" id="qi-compare-mask">
+    <div class="qi-compare-card" role="dialog" aria-modal="true" aria-label="店铺对比">
+      <button type="button" class="qi-preview-close" id="qi-compare-close" title="关闭">✕</button>
+      <div class="qi-compare-body" id="qi-compare-body"></div>
+    </div>
+  </div>
 
   <div class="qi-preview-mask" id="qi-preview-mask">
     <div class="qi-preview-card" role="dialog" aria-modal="true" aria-label="店铺快速预览">
@@ -84,6 +116,7 @@
   <footer id="qi-footer"></footer>
 
   <script src="js/qi_common.js"></script>
+  <script src="libs/echarts.min.js"></script>
   <script src="js/qi_shop_list.js"></script>
 </body>
 </html>
