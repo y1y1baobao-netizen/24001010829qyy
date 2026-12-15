@@ -8,22 +8,17 @@
   'use strict';
 
   var qiCaptchaCode = '';
+  var qiCaptchaToken = '';
   var qiSubmitting = false;
 
-  function qiRandomCode() {
-    var code = '';
-    for (var i = 0; i < 4; i++) code += String(Math.floor(Math.random() * 10));
-    return code;
-  }
-
-  function qiDrawCaptcha() {
+  function qiDrawCaptcha(qi_code) {
     var canvas = document.getElementById('qi-register-captcha-canvas');
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
     var width = canvas.width;
     var height = canvas.height;
 
-    qiCaptchaCode = qiRandomCode();
+    qiCaptchaCode = String(qi_code || '');
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = '#fafafa';
     ctx.fillRect(0, 0, width, height);
@@ -56,10 +51,18 @@
     }
   }
 
+  // 验证码由后端生成，前端只负责绘制，token 随注册请求一并提交校验
   function qiRefreshCaptcha() {
-    qiDrawCaptcha();
     var input = document.getElementById('qi-register-captcha');
     if (input) input.value = '';
+    qiApi('/user/captcha').then(function (res) {
+      if (res && res.code === 0 && res.data) {
+        qiCaptchaToken = res.data.token;
+        qiDrawCaptcha(res.data.code);
+      } else {
+        console.error('[注册页] 验证码获取失败：', res);
+      }
+    });
   }
 
   function qiShowError(id, msg) {
@@ -148,7 +151,9 @@
       body: JSON.stringify({
         username: data.username,
         email: data.email,
-        password: data.password
+        password: data.password,
+        captchaToken: qiCaptchaToken,
+        captchaCode: captcha
       })
     }).then(function (res) {
       qiSubmitting = false;
@@ -181,7 +186,7 @@
       return;
     }
 
-    qiDrawCaptcha();
+    qiRefreshCaptcha();
 
     var canvas = document.getElementById('qi-register-captcha-canvas');
     if (canvas) canvas.onclick = qiRefreshCaptcha;

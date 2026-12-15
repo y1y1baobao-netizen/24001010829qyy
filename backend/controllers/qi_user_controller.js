@@ -10,9 +10,15 @@ const { qiSignToken } = require('../utils/qi_jwt');
 const qi_user_model = require('../models/qi_user_model');
 const qi_comment_model = require('../models/qi_comment_model');
 const { qiPageParams } = require('../utils/qi_paging');
+const { qiCreateCaptcha, qiVerifyCaptcha } = require('../utils/qi_captcha');
 
 const QI_USERNAME_RE = /^[A-Za-z0-9_]{4,20}$/;
 const QI_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// GET /api/user/captcha —— 生成图形验证码（token + 用于绘制的明文）
+async function qiCaptcha(qi_req, qi_res) {
+  return qiOk(qi_res, qiCreateCaptcha(), '验证码已生成');
+}
 
 // POST /api/user/register
 async function qiRegister(qi_req, qi_res) {
@@ -21,6 +27,9 @@ async function qiRegister(qi_req, qi_res) {
   const qi_email = String(qi_body.email || '').trim();
   const qi_password = String(qi_body.password || '');
 
+  if (!qiVerifyCaptcha(qi_body.captchaToken, qi_body.captchaCode)) {
+    return qiFail(qi_res, 1003, '验证码错误或已过期，请重新获取');
+  }
   if (!QI_USERNAME_RE.test(qi_username)) {
     return qiFail(qi_res, 1, '用户名需为 4~20 位字母、数字或下划线');
   }
@@ -63,6 +72,9 @@ async function qiLogin(qi_req, qi_res) {
   const qi_username = String(qi_body.username || '').trim();
   const qi_password = String(qi_body.password || '');
 
+  if (!qiVerifyCaptcha(qi_body.captchaToken, qi_body.captchaCode)) {
+    return qiFail(qi_res, 1003, '验证码错误或已过期，请重新获取');
+  }
   if (!qi_username || !qi_password) return qiFail(qi_res, 1002, '用户名或密码错误');
 
   const qi_user = await qi_user_model.qiUserByUsername(qi_username);
@@ -105,4 +117,4 @@ async function qiMyComments(qi_req, qi_res) {
   return qiOk(qi_res, { total: qi_total, page: qi_page, size: qi_size, list: qi_list });
 }
 
-module.exports = { qiRegister, qiLogin, qiProfile, qiMyComments };
+module.exports = { qiCaptcha, qiRegister, qiLogin, qiProfile, qiMyComments };

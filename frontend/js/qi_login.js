@@ -8,25 +8,18 @@
   'use strict';
 
   var qiCaptchaCode = '';
+  var qiCaptchaToken = '';
   var qiSubmitting = false;
 
   /* ==================== 图形验证码 ==================== */
-  function qiRandomCode() {
-    var code = '';
-    for (var i = 0; i < 4; i++) {
-      code += String(Math.floor(Math.random() * 10));
-    }
-    return code;
-  }
-
-  function qiDrawCaptcha() {
+  function qiDrawCaptcha(qi_code) {
     var canvas = document.getElementById('qi-login-captcha-canvas');
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
     var width = canvas.width;
     var height = canvas.height;
 
-    qiCaptchaCode = qiRandomCode();
+    qiCaptchaCode = String(qi_code || '');
 
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = '#fafafa';
@@ -67,10 +60,18 @@
     }
   }
 
+  // 从后端获取验证码（服务端生成并保存 token，前端只负责绘制）
   function qiRefreshCaptcha() {
-    qiDrawCaptcha();
     var input = document.getElementById('qi-login-captcha');
     if (input) input.value = '';
+    qiApi('/user/captcha').then(function (res) {
+      if (res && res.code === 0 && res.data) {
+        qiCaptchaToken = res.data.token;
+        qiDrawCaptcha(res.data.code);
+      } else {
+        console.error('[登录页] 验证码获取失败：', res);
+      }
+    });
   }
 
   /* ==================== 校验与提示 ==================== */
@@ -146,7 +147,12 @@
 
     qiApi('/user/login', {
       method: 'POST',
-      body: JSON.stringify({ username: username, password: password })
+      body: JSON.stringify({
+        username: username,
+        password: password,
+        captchaToken: qiCaptchaToken,
+        captchaCode: captcha
+      })
     }).then(function (res) {
       qiSubmitting = false;
       if (submitBtn) {
@@ -192,7 +198,7 @@
       return;
     }
 
-    qiDrawCaptcha();
+    qiRefreshCaptcha();
 
     var canvas = document.getElementById('qi-login-captcha-canvas');
     if (canvas) canvas.onclick = qiRefreshCaptcha;

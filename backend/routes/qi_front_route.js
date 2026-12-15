@@ -35,6 +35,7 @@ qi_router.post('/shops/:id/comments', qiAuth, qi_comment_controller.qiCreateShop
 qi_router.delete('/comments/:id', qiAuth, qi_comment_controller.qiDeleteComment);
 
 // 用户
+qi_router.get('/user/captcha', qi_user_controller.qiCaptcha);
 qi_router.post('/user/register', qi_user_controller.qiRegister);
 qi_router.post('/user/login', qi_user_controller.qiLogin);
 qi_router.get('/user/profile', qiAuth, qi_user_controller.qiProfile);
