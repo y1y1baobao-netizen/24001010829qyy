@@ -560,3 +560,78 @@ GET /api/shops?page=1&size=8&categoryId=1&taste=火锅&sort=rating&kw=火锅
 ```
 
 - 修改时间：2026-12-14
+---
+
+## 接口：GET /api/user/captcha
+
+- 接口路径：/api/user/captcha
+- HTTP 方法：GET
+- 请求参数：无
+- 响应格式（示例）：
+
+```json
+{
+  "code": 0,
+  "msg": "验证码已生成",
+  "data": {
+    "token": "7859f3938f034c6477f431f00e0b41df",
+    "code": "1773"
+  }
+}
+```
+
+- 说明：服务端生成 4 位数字验证码并保存在内存中，token 与明文一并返回（明文仅供前端 Canvas 绘制）；有效期 5 分钟、一次性使用。
+- 修改时间：2026-12-15
+
+## 接口：POST /api/user/login（新增验证码校验参数）
+
+- 接口路径：/api/user/login
+- HTTP 方法：POST
+- 请求参数（示例）：
+
+```json
+{
+  "username": "foodie_lin",
+  "password": "123456",
+  "captchaToken": "7859f3938f034c6477f431f00e0b41df",
+  "captchaCode": "1773"
+}
+```
+
+- 响应格式（示例）：
+
+```json
+{ "code": 0, "msg": "登录成功", "data": { "token": "eyJhbGciOi...", "user": { "id": 2, "username": "foodie_lin" } } }
+```
+
+- 失败响应（验证码错误或重复使用）：
+
+```json
+{ "code": 1003, "msg": "验证码错误或已过期，请重新获取", "data": null }
+```
+
+- 修改时间：2026-12-15
+
+## 接口：POST /api/user/register（新增验证码校验参数）
+
+- 接口路径：/api/user/register
+- HTTP 方法：POST
+- 请求参数（示例）：
+
+```json
+{
+  "username": "qi_test_user",
+  "email": "qi_test@example.com",
+  "password": "123456",
+  "captchaToken": "7859f3938f034c6477f431f00e0b41df",
+  "captchaCode": "1773"
+}
+```
+
+- 响应格式（示例）：
+
+```json
+{ "code": 0, "msg": "注册成功", "data": { "id": 12, "username": "qi_test_user" } }
+```
+
+- 修改时间：2026-12-15

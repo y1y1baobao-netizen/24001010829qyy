@@ -25,12 +25,12 @@
 | 后端 | Node.js + Express（RESTful + MVC，接口前缀 `/api/`，端口 9829） |
 | 数据库 | MySQL（库名 `qi_shike_food`） |
 | AI | DashScope OpenAI 兼容接口（qwen-turbo），密钥仅存后端 `.env` |
-| 鉴权 | JWT（用户 / 管理员两级角色）+ bcrypt 密码哈希 |
+| 鉴权 | JWT（用户 / 管理员两级角色）+ bcrypt 密码哈希 + 服务端图形验证码 |
 
 ## 核心功能
 
 - 前台 14 页：首页、店铺列表、**城市美食地图**、**口味画像**、店铺详情、菜品详情、帖子详情、搜索、AI 探店路线、登录、注册、个人中心、关于、数据库说明
-- 扩展功能 6 项：Canvas 自绘美食地图、PWA 离线缓存、AI 路线语音播报、口味画像与个性化推荐、IndexedDB 离线收藏队列、全局命令面板（Ctrl / ⌘ + K）
+- 扩展功能 9 项：Canvas 自绘美食地图、PWA 离线缓存、AI 路线语音播报、口味画像与个性化推荐、IndexedDB 离线收藏队列、全局命令面板（Ctrl / ⌘ + K）、搜索联想下拉、多店对比（最多 3 家）、列表页人均 × 评分 ECharts 散点图
 - 后台 8 页：管理端首页、登录、仪表盘、店铺/菜品/分类/用户/评论管理
 - 路线算法：时间窗 + 预算 + 口味偏好约束下的贪心最近邻 + 2-opt 局部优化
 - 仪表盘：3 个 ECharts 图表，全部由 SQL 聚合接口驱动
@@ -99,12 +99,12 @@ npm start
 | 序号 | 页面文件 | 页面名称 | 层级 | 主要功能 |
 | --- | --- | --- | --- | --- |
 | 1 | index.html | 首页 | 一级 | 分类入口、帖子 feed、城市切换、搜索 |
-| 2 | shop-list.html | 店铺列表 | 二级 | 关键词搜索与高亮、分类/口味/排序筛选、网格/列表切换、快速预览弹层、分页、回到顶部 |
+| 2 | shop-list.html | 店铺列表 | 二级 | 关键词搜索与高亮、搜索联想下拉、分类/口味/排序筛选、人均 × 评分散点图、多店对比（≤3 家）、网格/列表切换、快速预览弹层、分页、回到顶部 |
 | 3 | shop-detail.html | 店铺详情 | 三级 | URL 传参 id、Tab 锚点导航、图片灯箱、店铺信息、菜品、评论、收藏动画 |
 | 4 | dish-detail.html | 菜品详情 | 三级 | URL 传参 id、菜品详情与所属店铺 |
 | 5 | post-detail.html | 帖子详情 | 三级 | URL 传参 id、帖子正文、作者、关联店铺 |
-| 6 | login.html | 登录 | — | 表单校验、图形验证码、token 保存 |
-| 7 | register.html | 注册 | — | 表单校验、用户名唯一性 |
+| 6 | login.html | 登录 | — | 表单校验、服务端图形验证码（一次性 token 校验）、token 保存 |
+| 7 | register.html | 注册 | — | 表单校验、服务端图形验证码、用户名唯一性 |
 | 8 | profile.html | 个人中心 | — | 用户信息、收藏、我的评论、退出登录 |
 | 9 | search.html | 搜索结果 | — | 关键词搜索、结果过滤、热门搜索、搜索历史、关键词高亮 |
 | 10 | ai-route.html | AI 探店路线 | — | 参数选择、路线生成、Canvas 地图 |
@@ -134,7 +134,10 @@ npm start
 | 15 | JS | 滚动监听 | 详情页 Tab 吸顶与滚动高亮、列表页回到顶部 | scroll + IntersectionObserver |
 | 16 | 扩展 | 口味画像与推荐 | 读取收藏/评价构建五维雷达（麻辣/清淡/甜味/性价比/口碑），再按标签 40% + 品类 20% + 评分 25% + 价位 15% 加权打分并生成推荐理由 | /api/recommend/taste + /api/recommend/personal |
 | 17 | 扩展 | 离线收藏队列 | 断网时收藏操作写入 IndexedDB，online 事件触发后逐条上报后端并提示同步结果 | IndexedDB + online/offline 事件 |
-| 18 | 扩展 | 全局命令面板 | 任意页面 Ctrl / ⌘ + K 唤起，检索页面与全部店铺，↑↓ 选择、Enter 打开、Esc 关闭 | keydown + 本地索引
+| 18 | 扩展 | 全局命令面板 | 任意页面 Ctrl / ⌘ + K 唤起，检索页面与全部店铺，↑↓ 选择、Enter 打开、Esc 关闭 | keydown + 本地索引 |
+| 19 | 扩展 | 搜索联想下拉 | 列表页搜索框输入即请求 `/api/shops?kw=`，展示前 6 家匹配店铺（含评分与人均），支持 ↑↓ / Enter / Esc 键盘操作，220ms 防抖 | input 防抖 + keydown 组合键 |
+| 20 | 扩展 | 多店对比 | 卡片“加入对比”最多勾选 3 家，底部浮出对比条（可删除已选），弹层内以 8 行对比表逐项比较人均、评分、口味、营业时间、建议停留与地址 | 点击勾选 + 弹层表格渲染 |
+| 21 | 扩展 | 人均 × 评分散点图 | 列表页 ECharts 散点图，x 轴人均消费、y 轴评分（3.5~5），圆点大小映射评分，与当前筛选联动，点击圆点直接打开该店快捷预览，可一键收起 | 本地 echarts.min.js + 图表 click 事件 |
 
 ## 接口清单（摘要，详见 backend/qi_interface.md）
 
@@ -146,7 +149,7 @@ npm start
 | 帖子 | /api/feed、/api/feed/:id | GET |
 | 评论 | /api/shops/:id/comments | GET / POST |
 | 收藏 | /api/favorites、/api/favorites/:shopId | GET / POST / DELETE |
-| 用户 | /api/user/register、/api/user/login、/api/user/profile | POST / GET |
+| 用户 | /api/user/captcha、/api/user/register、/api/user/login、/api/user/profile | GET / POST |
 | AI | /api/ai/route、/api/routes、/api/routes/:id | POST / GET |
 | 后台 | /api/admin/login、/api/admin/stat/overview | POST / GET |
 | 后台实体 | /api/admin/shops、dishes、categories、users、comments | GET / POST / PUT / DELETE |
