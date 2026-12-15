@@ -4,19 +4,37 @@
 文件说明：食刻 PWA Service Worker，静态资源缓存优先、接口请求网络优先，支持离线打开已访问页面
 */
 
-var QI_SW_CACHE = 'qi-shike-static-v2';
+var QI_SW_CACHE = 'qi-shike-static-v3';
 var QI_SW_CORE = [
   '/index.html',
   '/map.html',
+  '/taste.html',
   '/shop-list.html',
+  '/shop-detail.html',
+  '/dish-detail.html',
+  '/post-detail.html',
+  '/search.html',
   '/ai-route.html',
   '/about.html',
+  '/profile.html',
   '/css/qi_common.css',
   '/css/qi_index.css',
   '/css/qi_map.css',
+  '/css/qi_taste.css',
+  '/css/qi_shop_list.css',
+  '/css/qi_shop_detail.css',
+  '/css/qi_search.css',
   '/js/qi_common.js',
   '/js/qi_index.js',
   '/js/qi_map.js',
+  '/js/qi_taste.js',
+  '/js/qi_shop_list.js',
+  '/js/qi_shop_detail.js',
+  '/js/qi_search.js',
+  '/js/qi_dish_detail.js',
+  '/js/qi_post_detail.js',
+  '/js/qi_profile.js',
+  '/js/qi_ai_route.js',
   '/images/logo.svg'
 ];
 
